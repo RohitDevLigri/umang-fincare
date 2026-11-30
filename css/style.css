@@ -906,6 +906,9 @@ details.faq-item .faq-body {
    MOBILE RESPONSIVE (TABLETS & PHONES)
    ========================================================================== */
 @media (max-width: 768px) {
+    .header-nav-bar {
+    display: none !important; 
+  }
   .header-top-badge { display: none; }
   .hdfc-style-brand-box { height: 36px; }
   .brand-logo-square { width: 36px; padding: 3px; }
@@ -1676,35 +1679,33 @@ details.faq-item .faq-body {
 }
 
 /* ==========================================================================
-   ROTATING CIRCULAR TEXT (FIXED FOR MOBILE FIT)
+   ROTATING TEXT AROUND HERO IMAGE (PERFECT FIX)
    ========================================================================== */
-.ad-banner-container {
+.hero-image-circle-container {
   position: relative;
-  width: 100%;
-  margin-top: 60px; 
-  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  margin: 0 auto;
 }
 
-/* गोल टेक्स्ट को बीच में फिट करने का सही तरीका */
+/* गोल घूमता हुआ टेक्स्ट */
 .rotating-text-wrapper {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 120%; /* बैनर से थोड़ा बड़ा */
-  max-width: 600px;
-  aspect-ratio: 1 / 1; /* इसे परफेक्ट गोल रखेगा */
-  z-index: 0;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 140%; /* इमेज से थोड़ा बाहर */
+  height: 140%;
+  z-index: 1; /* टेक्स्ट इमेज के पीछे रहेगा */
+  pointer-events: none; /* क्लिक करने में दिक्कत न हो */
 }
 
 .rotating-text-svg {
   width: 100%;
   height: 100%;
-  animation: spin-text 20s linear infinite;
+  animation: spin-text 20s linear infinite; /* 20 सेकंड में 360 डिग्री */
 }
 
 @keyframes spin-text {
@@ -1714,34 +1715,41 @@ details.faq-item .faq-body {
 
 .rotating-text-svg text {
   font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
   font-family: system-ui, -apple-system, sans-serif;
 }
 
-/* मोबाइल में गोल टेक्स्ट को और फिट करने के लिए */
+/* आदमी की इमेज */
+.hero-image-circle-container img {
+  position: relative;
+  z-index: 2; /* इमेज टेक्स्ट के ऊपर रहेगी */
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   MOBILE FIXES FOR HERO IMAGE & TEXT
+   ========================================================================== */
 @media (max-width: 768px) {
+  .hero-image-circle-container {
+    width: 180px; /* मोबाइल में इमेज का साइज फिक्स */
+    height: 180px;
+  }
+
+  .hero-image-circle-container img {
+    max-width: 180px;
+    max-height: 180px;
+    object-fit: contain;
+  }
+
   .rotating-text-wrapper {
-    width: 135%; /* मोबाइल में थोड़ा और बड़ा ताकि टेक्स्ट बाहर निकले */
-    max-width: 450px;
+    width: 240px; /* गोला इमेज से बड़ा रहेगा */
+    height: 240px;
   }
+
   .rotating-text-svg text {
-    font-size: 11px;
+    font-size: 11px; /* मोबाइल में फॉन्ट थोड़ा छोटा */
   }
-}
-
-/* एड इमेज और ओवरले को टेक्स्ट के ऊपर लाने के लिए z-index */
-.ad-banner-img {
-  z-index: 1 !important;
-  border-radius: var(--radius);
-}
-
-.ad-overlay {
-  z-index: 2 !important;
-  border-radius: var(--radius); 
-}
-
-/* FAB Button को हमेशा ऊपर और स्थिर रखने के लिए */
-.fab-container {
-  z-index: 10000 !important; 
 }
