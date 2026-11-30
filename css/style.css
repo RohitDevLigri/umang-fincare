@@ -1676,25 +1676,26 @@ details.faq-item .faq-body {
 }
 
 /* ==========================================================================
-   ROTATING CIRCULAR TEXT (HOME PAGE AD)
+   ROTATING CIRCULAR TEXT (FIXED FOR MOBILE FIT)
    ========================================================================== */
 .ad-banner-container {
   position: relative;
-  overflow: visible !important; /* टेक्स्ट बाहर निकल सके इसके लिए */
-  margin-top: 50px; /* ऊपर जगह बनाने के लिए */
-  margin-bottom: 20px;
+  width: 100%;
+  margin-top: 60px; 
+  margin-bottom: 40px;
 }
 
+/* गोल टेक्स्ट को बीच में फिट करने का सही तरीका */
 .rotating-text-wrapper {
   position: absolute;
-  top: -50px;
-  left: -50px;
-  right: -50px;
-  bottom: -50px;
-  width: calc(100% + 100px);
-  height: calc(100% + 100px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%; /* बैनर से थोड़ा बड़ा */
+  max-width: 600px;
+  aspect-ratio: 1 / 1; /* इसे परफेक्ट गोल रखेगा */
   z-index: 0;
-  pointer-events: none; /* ताकि बटन क्लिक करने में दिक्कत न आए */
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1712,16 +1713,27 @@ details.faq-item .faq-body {
 }
 
 .rotating-text-svg text {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
   font-family: system-ui, -apple-system, sans-serif;
 }
 
+/* मोबाइल में गोल टेक्स्ट को और फिट करने के लिए */
+@media (max-width: 768px) {
+  .rotating-text-wrapper {
+    width: 135%; /* मोबाइल में थोड़ा और बड़ा ताकि टेक्स्ट बाहर निकले */
+    max-width: 450px;
+  }
+  .rotating-text-svg text {
+    font-size: 11px;
+  }
+}
+
 /* एड इमेज और ओवरले को टेक्स्ट के ऊपर लाने के लिए z-index */
 .ad-banner-img {
   z-index: 1 !important;
-  border-radius: var(--radius); /* इमेज को गोल किनारे देने के लिए */
+  border-radius: var(--radius);
 }
 
 .ad-overlay {
@@ -1729,17 +1741,7 @@ details.faq-item .faq-body {
   border-radius: var(--radius); 
 }
 
-/* मोबाइल में घूमता टेक्स्ट थोड़ा और पास आए */
-@media (max-width: 768px) {
-  .rotating-text-wrapper {
-    top: -35px;
-    left: -35px;
-    right: -35px;
-    bottom: -35px;
-    width: calc(100% + 70px);
-    height: calc(100% + 70px);
-  }
-  .rotating-text-svg text {
-    font-size: 13px;
-  }
+/* FAB Button को हमेशा ऊपर और स्थिर रखने के लिए */
+.fab-container {
+  z-index: 10000 !important; 
 }
