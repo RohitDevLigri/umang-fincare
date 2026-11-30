@@ -906,8 +906,9 @@ details.faq-item .faq-body {
    MOBILE RESPONSIVE (TABLETS & PHONES)
    ========================================================================== */
 @media (max-width: 768px) {
-    .header-nav-bar {
-    display: none !important; 
+     .header-nav-bar {
+    background-color: transparent !important;
+    border-bottom: none !important;
   }
   .header-top-badge { display: none; }
   .hdfc-style-brand-box { height: 36px; }
@@ -916,7 +917,8 @@ details.faq-item .faq-body {
   .brand-tagline { font-size: 0.76rem; }
   /* मोबाइल में Call Now बाईं तरफ और हैमबर्गर दाईं तरफ */
   .header-nav-inner {
-    flex-direction: row-reverse; 
+    min-height: auto !important; /* 54px की हाइट हटा दी */
+    padding: 0 !important;
   }
   /* Arrows */
   .hdfc-arrow {
