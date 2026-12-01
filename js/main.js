@@ -242,3 +242,60 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
+// ==========================================
+// 5. CLIENT REVIEWS AUTO SLIDER
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+  const track = document.getElementById("reviewTrack");
+  if (!track) return; // अगर इस पेज पर स्लाइडर नहीं है तो रुक जाए
+
+  const cards = document.querySelectorAll(".review-card");
+  let currentIndex = 0;
+  const totalCards = cards.length;
+  const intervalTime = 2000; // 2 सेकंड
+
+  function showNextReview() {
+    // पुराने एक्टिव कार्ड से क्लास हटाएं
+    cards.forEach(card => card.classList.remove("active"));
+
+    // अगला इंडेक्स निकालें
+    currentIndex++;
+    if (currentIndex >= totalCards) {
+      currentIndex = 0; // वापस पहले कार्ड पर
+    }
+
+    // नए कार्ड को एक्टिव करें
+    cards[currentIndex].classList.add("active");
+
+    // स्लाइडर को मूव करें
+    const cardWidth = cards[0].offsetWidth;
+    const gap = 20; // CSS में दिया गया gap
+    const isMobile = window.innerWidth <= 768;
+
+    if (isMobile) {
+      track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
+    } else {
+      // डेस्कटॉप पर 3 कार्ड दिख रहे हैं, इसलिए हम बीच वाले कार्ड को सेंटर में रखेंगे
+      // या फिर एक-एक कार्ड आगे बढ़ाएंगे
+      if (currentIndex > totalCards - 3) {
+        // अगर आख़िरी कार्ड्स आ गए हैं तो लूप करें
+         track.style.transform = `translateX(0px)`;
+      } else {
+         track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
+      }
+    }
+  }
+
+  // हर 2 सेकंड में फंक्शन कॉल करें
+  let sliderInterval = setInterval(showNextReview, intervalTime);
+
+  // जब माउस कार्ड पर हो तो स्लाइडर रोक दें
+  track.addEventListener("mouseenter", () => {
+    clearInterval(sliderInterval);
+  });
+
+  // जब माउस हटे तो दोबारा चालू करें
+  track.addEventListener("mouseleave", () => {
+    sliderInterval = setInterval(showNextReview, intervalTime);
+  });
+});
