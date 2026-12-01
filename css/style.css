@@ -2099,3 +2099,205 @@ details.faq-item .faq-body {
     flex: 0 0 100% !important;
   }
 }
+/* ==========================================================================
+   SAATHI AI CHATBOT STYLES
+   ========================================================================== */
+.saathi-chat-container {
+  position: fixed;
+  bottom: 25px;
+  left: 20px; /* बाईं तरफ (ताकि WhatsApp FAB से न टकराए) */
+  z-index: 10000;
+}
+
+.saathi-chat-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tw-bounce 2s infinite;
+  transition: transform 0.3s;
+}
+
+.saathi-chat-btn:hover {
+  transform: scale(1.05);
+}
+
+.saathi-chat-window {
+  display: none; /* शुरुआत में छिपा रहेगा */
+  position: absolute;
+  bottom: 80px;
+  left: 0;
+  width: 350px;
+  height: 500px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+.saathi-chat-window.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.saathi-header {
+  background-color: var(--primary);
+  color: white;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.saathi-header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.saathi-avatar {
+  font-size: 1.5rem;
+  background: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.saathi-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.saathi-header span {
+  font-size: 0.8rem;
+  color: #a7f3d0;
+}
+
+.saathi-close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.saathi-messages {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.msg.bot {
+  background-color: white;
+  color: #1f2937;
+  align-self: flex-start;
+  border: 1px solid #e5e7eb;
+  border-bottom-left-radius: 0;
+}
+
+.msg.user {
+  background-color: var(--primary);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+}
+
+.saathi-input-area {
+  display: flex;
+  padding: 10px;
+  background-color: white;
+  border-top: 1px solid #e5e7eb;
+}
+
+.saathi-input-area input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  outline: none;
+}
+
+.saathi-input-area button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+/* Callback Form Styles */
+.saathi-callback-form {
+  display: none;
+  flex-direction: column;
+  padding: 15px;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  gap: 8px;
+}
+
+.saathi-callback-form input,
+.saathi-callback-form select,
+.saathi-callback-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: inherit;
+}
+
+.saathi-callback-form textarea {
+  resize: none;
+  height: 50px;
+}
+
+.saathi-send-btn {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+/* मोबाइल के लिए */
+@media (max-width: 480px) {
+  .saathi-chat-window {
+    width: calc(100vw - 40px);
+    height: 70vh;
+  }
+}

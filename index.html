@@ -640,6 +640,54 @@
       </svg>
     </button>
   </div>
+    <!-- SAATHI AI CHATBOT -->
+  <div class="saathi-chat-container">
+    <!-- Chat Window -->
+    <div class="saathi-chat-window" id="saathiChatWindow">
+      <div class="saathi-header">
+        <div class="saathi-header-info">
+          <div class="saathi-avatar">🤖</div>
+          <div>
+            <h4>Saathi AI</h4>
+            <span>Online</span>
+          </div>
+        </div>
+        <button class="saathi-close-btn" id="saathiCloseBtn">✕</button>
+      </div>
+      
+      <div class="saathi-messages" id="saathiMessages">
+        <!-- Messages will appear here -->
+      </div>
+
+      <!-- Callback Form (Hidden by default) -->
+      <div class="saathi-callback-form" id="saathiCallbackForm">
+        <h4>Request a Callback</h4>
+        <input type="text" id="cbName" placeholder="Full Name" required>
+        <input type="tel" id="cbPhone" placeholder="10-Digit Mobile Number" required>
+        <input type="email" id="cbEmail" placeholder="Email Address" required>
+        <select id="cbProduct">
+          <option value="">Select Product</option>
+          <option value="Home Loan">Home Loan</option>
+          <option value="Personal Loan">Personal Loan</option>
+          <option value="Vehicle Loan">Vehicle Loan</option>
+          <option value="Two-Wheeler Insurance">Two-Wheeler Insurance</option>
+          <option value="Four-Wheeler Insurance">Four-Wheeler Insurance</option>
+        </select>
+        <textarea id="cbMessage" placeholder="Any specific requirement? (Optional)"></textarea>
+        <button type="button" id="cbSubmitBtn" class="saathi-send-btn">Submit Request</button>
+      </div>
+
+      <div class="saathi-input-area">
+        <input type="text" id="saathiInput" placeholder="Type your question here..." autocomplete="off">
+        <button id="saathiSendBtn">➤</button>
+      </div>
+    </div>
+
+    <!-- Chat Button -->
+    <button class="saathi-chat-btn" id="saathiChatBtn">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+    </button>
+  </div>
     <script src="js/main.js"></script>
 </body>
 </html>

@@ -342,3 +342,204 @@ document.addEventListener("DOMContentLoaded", function () {
   whyUsTrack.addEventListener("mouseenter", () => clearInterval(whyUsInterval));
   whyUsTrack.addEventListener("mouseleave", () => whyUsInterval = setInterval(slideWhyUs, intervalTime));
 });
+// ==========================================
+// 7. SAATHI AI CHATBOT LOGIC
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+  const chatBtn = document.getElementById("saathiChatBtn");
+  const chatWindow = document.getElementById("saathiChatWindow");
+  const closeBtn = document.getElementById("saathiCloseBtn");
+  const sendBtn = document.getElementById("saathiSendBtn");
+  const userInput = document.getElementById("saathiInput");
+  const messagesContainer = document.getElementById("saathiMessages");
+  const callbackForm = document.getElementById("saathiCallbackForm");
+  const cbSubmitBtn = document.getElementById("cbSubmitBtn");
+
+  // अगर इस पेज पर चैटबॉक्स नहीं है, तो कोड रुक जाए
+  if (!chatBtn) return;
+
+  // आपका FAQ Data (जो Gemini ने दिया था)
+  const faqData = [
+    {
+      "keywords": ["hello", "hi", "namaste", "hey", "saathi", "help", "नमस्ते", "हैलो", "साथी", "मदद", "सहायता"],
+      "answer_en": "Namaste! Main Saathi AI hoon, Umang FinCare ka aapka apna financial assistant. Main aapko Home Loan, Personal Loan, Vehicle Loan aur Two/Four-Wheeler Insurance ki har zarurat mein guide kar sakta hoon. Bataiye, aaj hum aapki kya madad karein?",
+      "answer_hi": "नमस्ते! मैं साथी AI हूँ, उमंग फिनकेयर (Umang FinCare) का आपका अपना फाइनेंशियल असिस्टेंट। मैं आपको होम लोन, पर्सनल लोन, व्हीकल लोन और टू/फोर-व्हीलर इंश्योरेंस की हर ज़रूरत में गाइड कर सकता हूँ। बताइए, आज हम आपकी क्या मदद करें?"
+    },
+    {
+      "keywords": ["contact", "phone", "call", "whatsapp", "number", "baat karni hai", "संपर्क", "फोन", "कॉल", "व्हाट्सएप", "नंबर", "बात करनी है"],
+      "answer_en": "Aap humein seedha +91 94138 34194 par call ya WhatsApp kar sakte hain, ya phir Umangfincare@zohomail.in par email bhej sakte hain.",
+      "answer_hi": "आप हमें सीधा +91 94138 34194 पर कॉल या व्हाट्सएप कर सकते हैं, या फिर Umangfincare@zohomail.in पर ईमेल भेज सकते हैं।"
+    },
+    {
+      "keywords": ["home loan", "ghar ka loan", "होम लोन", "घर का लोन"],
+      "answer_en": "Home loan apply karna bahut aasan hai! Aap humein apni basic details aur property budget batayein, humari team top banks ke best offers compare karke aapse connect karegi.",
+      "answer_hi": "होम लोन के लिए आवेदन करना बहुत आसान है! आप हमें अपनी बेसिक डिटेल्स और प्रॉपर्टी का बजट बताएं, हमारी टीम टॉप बैंक्स के बेस्ट ऑफर्स कम्पेयर करके आपसे कनेक्ट करेगी।"
+    },
+    {
+      "keywords": ["personal loan", "pl", "पर्सनल लोन", "व्यक्तिगत ऋण"],
+      "answer_en": "Personal Loan ek 100% collateral-free loan hai. Aap ise shaadi, medical emergency, travel, ya kisi bhi personal zarurat ke liye turant use kar sakte hain.",
+      "answer_hi": "पर्सनल लोन एक 100% बिना गारंटी वाला लोन है। आप इसे शादी, मेडिकल इमरजेंसी, यात्रा या किसी भी निजी ज़रूरत के लिए तुरंत उपयोग कर सकते हैं।"
+    },
+    {
+      "keywords": ["car loan", "vehicle loan", "कार लोन", "गाड़ी का लोन"],
+      "answer_en": "New Car Loan mein select models aur strong credit profile par aapko car ki on-road price ka 90% se 100% tak funding mil sakti hai.",
+      "answer_hi": "नई कार लोन में चुनिंदा मॉडल्स और मजबूत क्रेडिट प्रोफाइल पर आपको कार की ऑन-रोड कीमत का 90% से 100% तक फंडिंग मिल सकती है।"
+    },
+    {
+      "keywords": ["insurance", "bima", "इंश्योरेंस", "बीमा"],
+      "answer_en": "Hum Two-Wheeler aur Four-Wheeler Insurance ke liye India ke top insurers se best quotes aur instant policy issuance dilate hain.",
+      "answer_hi": "हम टू-व्हीलर और फोर-व्हीलर इंश्योरेंस के लिए भारत की टॉप बीमा कंपनियों से बेस्ट कोट्स और तुरंत पॉलिसी जारी करवाते हैं।"
+    }
+    // यहाँ आप बाकी के सारे 50+ FAQs पेस्ट कर सकते हैं जो आपके पास JSON में हैं
+  ];
+
+  let awaitingCallbackConfirmation = false;
+
+  // चैट खोलें/बंद करें
+  chatBtn.addEventListener("click", () => {
+    chatWindow.classList.toggle("active");
+    if (chatWindow.classList.contains("active") && messagesContainer.innerHTML === "") {
+      addMessage("Namaste! Main Saathi AI hoon Har Zarurat Mein Aapke Saath. Main aapki kaise madad kar sakta hoon aaj?", "bot");
+    }
+  });
+
+  closeBtn.addEventListener("click", () => {
+    chatWindow.classList.remove("active");
+  });
+
+  // मैसेज भेजें
+  sendBtn.addEventListener("click", handleUserMessage);
+  userInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") handleUserMessage();
+  });
+
+  function handleUserMessage() {
+    const text = userInput.value.trim();
+    if (text === "") return;
+
+    // यूज़र का मैसेज दिखाएं
+    addMessage(text, "user");
+    userInput.value = "";
+
+    // बॉट का रिप्लाई लॉजिक (थोड़ी देर बाद)
+    setTimeout(() => {
+      processBotResponse(text);
+    }, 800);
+  }
+
+  function processBotResponse(userText) {
+    const lowerText = userText.toLowerCase();
+
+    // 1. अगर बॉट ने कॉलबैक पूछा था और यूज़र ने Yes/Haan कहा
+    if (awaitingCallbackConfirmation) {
+      if (lowerText.includes("yes") || lowerText.includes("haan") || lowerText.includes("हाँ") || lowerText.includes("ok")) {
+        addMessage("Great! Please fill the quick form below so our executive can call you back.", "bot");
+        callbackForm.style.display = "flex"; // फॉर्म खोलें
+        awaitingCallbackConfirmation = false;
+        return;
+      } else {
+        addMessage("No problem. How else can I help you today?", "bot");
+        awaitingCallbackConfirmation = false;
+        return;
+      }
+    }
+
+    // 2. भाषा पहचानें (हिंदी या इंग्लिश/हिंग्लिश)
+    const isHindi = /[\u0900-\u097F]/.test(userText);
+
+    // 3. FAQ में मैच खोजें
+    let matchedAnswer = null;
+
+    for (const faq of faqData) {
+      // चेक करें कि यूज़र के टेक्स्ट में कोई कीवर्ड है या नहीं
+      const hasKeyword = faq.keywords.some(kw => lowerText.includes(kw.toLowerCase()));
+      if (hasKeyword) {
+        matchedAnswer = isHindi ? faq.answer_hi : faq.answer_en;
+        break;
+      }
+    }
+
+    // 4. अगर जवाब मिल गया
+    if (matchedAnswer) {
+      addMessage(matchedAnswer, "bot");
+    } 
+    // 5. अगर जवाब नहीं मिला (Fallback)
+    else {
+      if (isHindi) {
+        addMessage("कृपया बेहतर सेवा के लिए हमारे एग्जीक्यूटिव से संपर्क करें। क्या मैं आपके लिए कॉल बैक की व्यवस्था कर सकता हूँ?", "bot");
+      } else {
+        addMessage("Please connect Our Exective For better Service. Can I arrange a call back request for you?", "bot");
+      }
+      awaitingCallbackConfirmation = true;
+    }
+  }
+
+  // चैट में मैसेज दिखाने का फंक्शन
+  function addMessage(text, sender) {
+    const msgDiv = document.createElement("div");
+    msgDiv.classList.add("msg", sender);
+    msgDiv.innerText = text;
+    messagesContainer.appendChild(msgDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }
+
+  // ==========================================
+  // कॉलबैक फॉर्म सबमिट करना (Web3Forms)
+  // ==========================================
+  if (cbSubmitBtn) {
+    cbSubmitBtn.addEventListener("click", function() {
+      const name = document.getElementById("cbName").value;
+      const phone = document.getElementById("cbPhone").value;
+      const email = document.getElementById("cbEmail").value;
+      const product = document.getElementById("cbProduct").value;
+      const message = document.getElementById("cbMessage").value;
+
+      // बेसिक वैलिडेशन
+      if (!name || !phone || !email) {
+        alert("Please fill Name, Phone, and Email.");
+        return;
+      }
+
+      cbSubmitBtn.innerText = "Sending...";
+      cbSubmitBtn.disabled = true;
+
+      // Web3Forms पर डेटा भेजें
+      const formData = new FormData();
+      formData.append("access_key", "593e056c-657f-4e15-aecc-515febafd6b3"); // ⚠️ यहाँ अपनी Key डालें
+      formData.append("subject", "New Callback Request from Saathi AI");
+      formData.append("name", name);
+      formData.append("phone", phone);
+      formData.append("email", email);
+      formData.append("product", product);
+      formData.append("message", message);
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          addMessage("Thank you! Aapki request mil gayi hai. Hamari team 24 ghante mein aapse sampark karegi.", "bot");
+          callbackForm.style.display = "none"; // फॉर्म छिपाएं
+          // फॉर्म खाली करें
+          document.getElementById("cbName").value = "";
+          document.getElementById("cbPhone").value = "";
+          document.getElementById("cbEmail").value = "";
+          document.getElementById("cbMessage").value = "";
+          cbSubmitBtn.innerText = "Submit Request";
+          cbSubmitBtn.disabled = false;
+        } else {
+          addMessage("Sorry, there was an error. Please try calling us directly.", "bot");
+          cbSubmitBtn.innerText = "Submit Request";
+          cbSubmitBtn.disabled = false;
+        }
+      })
+      .catch(error => {
+        addMessage("Network error. Please try again.", "bot");
+        cbSubmitBtn.innerText = "Submit Request";
+        cbSubmitBtn.disabled = false;
+      });
+    });
+  }
+});
