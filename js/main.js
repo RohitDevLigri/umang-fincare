@@ -299,3 +299,46 @@ document.addEventListener("DOMContentLoaded", function () {
     sliderInterval = setInterval(showNextReview, intervalTime);
   });
 });
+// ==========================================
+// 6. WHY CHOOSE US AUTO SLIDER
+// ==========================================
+document.addEventListener("DOMContentLoaded", function () {
+  const whyUsTrack = document.getElementById("whyUsTrack");
+  if (!whyUsTrack) return;
+
+  const whyUsCards = document.querySelectorAll(".why-us-card");
+  let whyUsIndex = 0;
+  const whyUsTotal = whyUsCards.length;
+  const intervalTime = 2500; // 2.5 सेकंड
+
+  function slideWhyUs() {
+    whyUsCards.forEach(card => card.classList.remove("active"));
+
+    whyUsIndex++;
+    if (whyUsIndex >= whyUsTotal) {
+      whyUsIndex = 0;
+    }
+
+    whyUsCards[whyUsIndex].classList.add("active");
+
+    const cardWidth = whyUsCards[0].offsetWidth;
+    const gap = 20;
+    const isMobile = window.innerWidth <= 768;
+
+    if (isMobile) {
+      whyUsTrack.style.transform = `translateX(-${whyUsIndex * (cardWidth + gap)}px)`;
+    } else {
+      if (whyUsIndex > whyUsTotal - 3) {
+        whyUsTrack.style.transform = `translateX(0px)`;
+      } else {
+        whyUsTrack.style.transform = `translateX(-${whyUsIndex * (cardWidth + gap)}px)`;
+      }
+    }
+  }
+
+  let whyUsInterval = setInterval(slideWhyUs, intervalTime);
+
+  // माउस ले जाने पर रोकें
+  whyUsTrack.addEventListener("mouseenter", () => clearInterval(whyUsInterval));
+  whyUsTrack.addEventListener("mouseleave", () => whyUsInterval = setInterval(slideWhyUs, intervalTime));
+});

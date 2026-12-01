@@ -1954,7 +1954,7 @@ details.faq-item .faq-body {
 }
 
 .dynamic-rev-card.active {
-  background-color: #f6b26b !important; /* Orange active color */
+  background-color: transparent !important; /* Orange active color */
   border-color: #e69b4a !important;
   transform: scale(1.02);
 }
@@ -1993,5 +1993,109 @@ details.faq-item .faq-body {
   .dynamic-rev-card {
     flex: 0 0 100% !important; /* Mobile: 1 card */
     min-height: 160px;
+  }
+}
+/* ==========================================================================
+   FIXED CLIENT REVIEWS (TRANSPARENT BACKGROUND)
+   ========================================================================== */
+.dynamic-rev-card {
+  /* ट्रांसपेरेंट बैकग्राउंड और हल्का बॉर्डर */
+  background-color: transparent !important; 
+  border: 1px solid rgba(15, 76, 129, 0.2) !important; 
+}
+
+.dynamic-rev-card.active {
+  /* एक्टिव कार्ड का रंग वैसा ही रहेगा */
+  background-color: transparent !important;
+  border-color: #e69b4a !important;
+  transform: scale(1.02);
+}
+
+.dynamic-rev-text { color: var(--text); }
+.dynamic-rev-card.active .dynamic-rev-text { color: #000; }
+.dynamic-rev-author strong { color: var(--primary); }
+.dynamic-rev-card.active .dynamic-rev-author strong { color: #111; }
+
+/* ==========================================================================
+   WHY CHOOSE US (AUTO SLIDER)
+   ========================================================================== */
+.why-us-section {
+  background-color: transparent; /* बैकग्राउंड ट्रांसपेरेंट */
+  padding: 50px 0;
+}
+
+.why-us-wrapper {
+  overflow: hidden !important;
+  width: 100% !important;
+  padding: 10px 0;
+  position: relative;
+}
+
+.why-us-track {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 20px !important;
+  transition: transform 0.5s ease-in-out;
+  will-change: transform;
+}
+
+.why-us-card {
+  flex: 0 0 calc(33.333% - 14px) !important; /* डेस्कटॉप पर 3 कार्ड */
+  background: linear-gradient(135deg, rgba(15, 76, 129, 0.03), rgba(22, 163, 74, 0.05)) !important;
+  border: 1px solid rgba(15, 76, 129, 0.1) !important;
+  border-radius: 12px !important;
+  padding: 24px !important;
+  text-align: center;
+  transition: all 0.5s ease;
+  min-height: 220px;
+}
+
+.why-us-card.active {
+  background: linear-gradient(135deg, rgba(15, 76, 129, 0.08), rgba(22, 163, 74, 0.1)) !important;
+  border-color: var(--primary) !important;
+  transform: scale(1.02);
+  box-shadow: 0 10px 20px rgba(15, 76, 129, 0.1);
+}
+
+.why-us-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 15px;
+  color: var(--primary);
+  /* आइकॉन के लिए हल्की फ्लोटिंग एनिमेशन */
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+.why-us-card.active .why-us-icon {
+  color: var(--accent); /* एक्टिव होने पर हरा रंग */
+}
+
+.why-us-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.why-us-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.why-us-card p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* मोबाइल के लिए (1 कार्ड) */
+@media (max-width: 768px) {
+  .why-us-card {
+    flex: 0 0 100% !important;
   }
 }
