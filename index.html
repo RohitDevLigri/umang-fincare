@@ -261,8 +261,6 @@
             </div>
           </div>
 
-     
-
           <!-- Slide 10 -->
           <div class="hdfc-slide slide-dark" style="background-color: #0f4c81;">
             <div class="hdfc-slide-top">
@@ -609,8 +607,9 @@
     </div>
   </footer>
 
- 
-   <!-- NEW FLOATING ACTION BUTTON (FAB) -->
+  <!-- ========================================== -->
+  <!-- FLOATING ACTION BUTTON (FAB) - RIGHT SIDE -->
+  <!-- ========================================== -->
   <div class="fab-container" id="fabContainer">
     <!-- Options (Hidden by default) -->
     <div class="fab-options">
@@ -640,54 +639,68 @@
       </svg>
     </button>
   </div>
-    <!-- SAATHI AI CHATBOT -->
-  <div class="saathi-chat-container">
-    <!-- Chat Window -->
-    <div class="saathi-chat-window" id="saathiChatWindow">
-      <div class="saathi-header">
-        <div class="saathi-header-info">
-          <div class="saathi-avatar">🤖</div>
-          <div>
-            <h4>Saathi AI</h4>
-            <span>Online</span>
-          </div>
-        </div>
-        <button class="saathi-close-btn" id="saathiCloseBtn">✕</button>
-      </div>
-      
-      <div class="saathi-messages" id="saathiMessages">
-        <!-- Messages will appear here -->
-      </div>
 
-      <!-- Callback Form (Hidden by default) -->
-      <div class="saathi-callback-form" id="saathiCallbackForm">
-        <h4>Request a Callback</h4>
-        <input type="text" id="cbName" placeholder="Full Name" required>
-        <input type="tel" id="cbPhone" placeholder="10-Digit Mobile Number" required>
-        <input type="email" id="cbEmail" placeholder="Email Address" required>
-        <select id="cbProduct">
-          <option value="">Select Product</option>
-          <option value="Home Loan">Home Loan</option>
-          <option value="Personal Loan">Personal Loan</option>
-          <option value="Vehicle Loan">Vehicle Loan</option>
-          <option value="Two-Wheeler Insurance">Two-Wheeler Insurance</option>
-          <option value="Four-Wheeler Insurance">Four-Wheeler Insurance</option>
-        </select>
-        <textarea id="cbMessage" placeholder="Any specific requirement? (Optional)"></textarea>
-        <button type="button" id="cbSubmitBtn" class="saathi-send-btn">Submit Request</button>
-      </div>
-
-      <div class="saathi-input-area">
-        <input type="text" id="saathiInput" placeholder="Type your question here..." autocomplete="off">
-        <button id="saathiSendBtn">➤</button>
-      </div>
+  <!-- ========================================== -->
+  <!-- SAATHI AI CHATBOT (LEFT SIDE) - NEW & CLEAN -->
+  <!-- ========================================== -->
+  <!-- AI Robot Icon (Left Side) -->
+  <div id="saathiBotCharacter" class="saathi-bot-char">
+    <div class="saathi-bubble" id="saathiBubble">Hello! 👋</div>
+    <div class="saathi-char-wrap">
+      <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-label="Saathi AI">
+        <line x1="60" y1="20" x2="60" y2="35" stroke="#0f4c81" stroke-width="4"/>
+        <circle cx="60" cy="16" r="7" fill="#16a34a">
+          <animate attributeName="r" values="7;9;7" dur="1.5s" repeatCount="indefinite"/>
+        </circle>
+        <rect x="25" y="35" width="70" height="55" rx="18" fill="#0f4c81"/>
+        <rect x="35" y="45" width="50" height="35" rx="10" fill="#e0f2fe"/>
+        <circle cx="48" cy="60" r="5" fill="#0f4c81">
+          <animate attributeName="cy" values="60;58;60" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="72" cy="60" r="5" fill="#0f4c81">
+          <animate attributeName="cy" values="60;58;60" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <path d="M48 72 Q60 80 72 72" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="35" y="95" width="50" height="35" rx="12" fill="#16a34a"/>
+        <rect x="18" y="100" width="15" height="8" rx="4" fill="#0f4c81"/>
+        <rect x="87" y="100" width="15" height="8" rx="4" fill="#0f4c81"/>
+        <rect x="87" y="95" width="10" height="18" rx="5" fill="#0f4c81">
+          <animateTransform attributeName="transform" type="rotate"
+            values="0 92 104; 20 92 104; -20 92 104; 0 92 104"
+            dur="1.2s" repeatCount="indefinite"/>
+        </rect>
+      </svg>
     </div>
-
-    <!-- Chat Button -->
-    <button class="saathi-chat-btn" id="saathiChatBtn">
-      <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
-    </button>
   </div>
-    <script src="js/main.js"></script>
+
+  <!-- AI Chat Window (Left Side) -->
+  <div id="saathiChatWindow" class="saathi-chat-window">
+    <div class="saathi-chat-header">
+      <span>Saathi AI</span>
+      <button id="saathiCloseBtn" aria-label="Close">×</button>
+    </div>
+    <div id="saathiMessages" class="saathi-messages"></div>
+    <div class="saathi-input-row">
+      <input type="text" id="saathiInput" placeholder="Apna sawaal likhein..." autocomplete="off">
+      <button id="saathiSendBtn">Send</button>
+    </div>
+    <div id="saathiCallbackForm" class="saathi-cb-form" style="display:none;">
+      <input type="text"  id="cbName"    placeholder="Your Name">
+      <input type="tel"   id="cbPhone"   placeholder="Mobile Number">
+      <input type="email" id="cbEmail"   placeholder="Email">
+      <select id="cbProduct">
+        <option value="">Select Product</option>
+        <option>Home Loan</option>
+        <option>Personal Loan</option>
+        <option>Vehicle Loan</option>
+        <option>Business Loan</option>
+        <option>Insurance</option>
+      </select>
+      <textarea id="cbMessage" placeholder="Message (optional)"></textarea>
+      <button type="button" id="cbSubmitBtn">Submit Request</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
