@@ -243,13 +243,14 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 // ==========================================
-// 5. CLIENT REVIEWS AUTO SLIDER
+// 5. CLIENT REVIEWS AUTO SLIDER (FIXED)
 // ==========================================
 document.addEventListener("DOMContentLoaded", function () {
   const track = document.getElementById("reviewTrack");
-  if (!track) return; // अगर इस पेज पर स्लाइडर नहीं है तो रुक जाए
+  if (!track) return; 
 
-  const cards = document.querySelectorAll(".review-card");
+  // नए क्लास नाम का इस्तेमाल किया है
+  const cards = document.querySelectorAll(".dynamic-rev-card");
   let currentIndex = 0;
   const totalCards = cards.length;
   const intervalTime = 2000; // 2 सेकंड
@@ -273,12 +274,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const isMobile = window.innerWidth <= 768;
 
     if (isMobile) {
+      // मोबाइल पर 1 कार्ड
       track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
     } else {
-      // डेस्कटॉप पर 3 कार्ड दिख रहे हैं, इसलिए हम बीच वाले कार्ड को सेंटर में रखेंगे
-      // या फिर एक-एक कार्ड आगे बढ़ाएंगे
+      // डेस्कटॉप पर 3 कार्ड
       if (currentIndex > totalCards - 3) {
-        // अगर आख़िरी कार्ड्स आ गए हैं तो लूप करें
          track.style.transform = `translateX(0px)`;
       } else {
          track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;

@@ -489,36 +489,125 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
   color: var(--muted);
 }
 
+/* ==========================================================================
+   NEW CLIENT REVIEWS SECTION (SLIDER)
+   ========================================================================== */
+.review-section {
+  background-color: var(--white);
+  padding-bottom: 60px;
+}
+
+.review-top-image {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.review-top-image img {
+  max-width: 250px; /* इमेज का साइज़ आप अपने हिसाब से बदल सकते हैं */
+  height: auto;
+  margin: 0 auto;
+}
+
+.overall-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.overall-rating .stars {
+  color: #f59e0b;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.overall-rating .rating-text {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #f59e0b;
+}
+
+/* Carousel Wrapper */
+.review-carousel-wrapper {
+  overflow: hidden;
+  width: 100%;
+  padding: 10px 0;
+  position: relative;
+}
+
+.review-carousel-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s ease-in-out;
+  will-change: transform;
+}
+
+/* Individual Review Card */
 .review-card {
+  flex: 0 0 calc(33.333% - 14px); /* डेस्कटॉप पर एक बार में 3 कार्ड दिखेंगे */
+  background-color: #fcf9f2; /* लाइट क्रीम कलर */
+  border: 1px solid #f0e6d2;
+  border-radius: 12px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-height: 180px;
+  transition: background-color 0.5s ease, transform 0.5s ease;
 }
 
-.review-stars {
-  color: #f59e0b;
-  font-size: 1.15rem;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
+/* एक्टिव (हाईलाइटेड) कार्ड */
+.review-card.active {
+  background-color: #f6b26b; /* ऑरेंज कलर */
+  border-color: #e69b4a;
+  transform: scale(1.02);
 }
 
 .review-text {
   font-size: 0.95rem;
-  color: var(--text);
-  margin-bottom: 16px;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  font-weight: 500;
 }
 
-.review-author strong {
+.review-card.active .review-text {
+  color: #000;
+}
+
+.review-author-info strong {
   display: block;
-  color: var(--primary);
-  font-size: 0.98rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111;
+  text-transform: uppercase;
 }
 
-.review-author span {
-  font-size: 0.85rem;
-  color: var(--muted);
+.review-author-info span {
+  display: block;
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 5px;
 }
 
+.card-stars {
+  color: #f59e0b;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* मोबाइल के लिए (1 कार्ड एक बार में) */
+@media (max-width: 768px) {
+  .review-card {
+    flex: 0 0 100%; /* मोबाइल पर 1 कार्ड */
+    min-height: 160px;
+  }
+  
+  .review-top-image img {
+    max-width: 180px;
+  }
+}
 /* ==========================================================================
    CTA BANNER
    ========================================================================== */
@@ -1792,5 +1881,117 @@ details.faq-item .faq-body {
 
   .rotating-text-svg text {
     font-size: 11px; /* मोबाइल में फॉन्ट थोड़ा छोटा */
+  }
+}
+/* ==========================================================================
+   FIXED CLIENT REVIEWS SLIDER
+   ========================================================================== */
+.review-section {
+  background-color: var(--white);
+  padding: 50px 0;
+}
+
+.review-top-image {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.review-top-image img {
+  max-width: 200px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.overall-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.overall-rating .stars {
+  color: #f59e0b;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.overall-rating .rating-text {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #f59e0b;
+}
+
+/* Carousel Wrapper */
+.dynamic-rev-wrapper {
+  overflow: hidden !important;
+  width: 100% !important;
+  padding: 10px 0;
+  position: relative;
+}
+
+/* Carousel Track - Flexbox force */
+.dynamic-rev-track {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 20px !important;
+  transition: transform 0.5s ease-in-out;
+  will-change: transform;
+}
+
+/* Individual Review Card */
+.dynamic-rev-card {
+  flex: 0 0 calc(33.333% - 14px) !important; /* Desktop: 3 cards */
+  background-color: #fcf9f2 !important; 
+  border: 1px solid #f0e6d2 !important;
+  border-radius: 12px !important;
+  padding: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-height: 180px;
+  transition: all 0.5s ease;
+}
+
+.dynamic-rev-card.active {
+  background-color: #f6b26b !important; /* Orange active color */
+  border-color: #e69b4a !important;
+  transform: scale(1.02);
+}
+
+.dynamic-rev-text {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.dynamic-rev-author strong {
+  display: block !important;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111;
+  text-transform: uppercase;
+}
+
+.dynamic-rev-author span {
+  display: block !important;
+  font-size: 0.8rem;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.dynamic-rev-stars {
+  color: #f59e0b;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  .dynamic-rev-card {
+    flex: 0 0 100% !important; /* Mobile: 1 card */
+    min-height: 160px;
   }
 }
