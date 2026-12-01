@@ -669,38 +669,77 @@ details.faq-item .faq-body {
 }
 
 /* ==========================================================================
-   OUR PARTNERS SECTION
+   OUR PARTNERS SECTION (INFINITE SCROLLING MARQUEE)
    ========================================================================== */
-.partners-grid {
-  display: grid !important;
-  grid-template-columns: repeat(5, 1fr) !important;
-  gap: 20px !important;
-  margin-top: 15px !important;
+.marquee-wrapper {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  padding: 15px 0;
+  /* दोनों तरफ हल्का सा सफेद शेड ताकि लोगो फेड होते हुए दिखें */
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
+.marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  /* 30 सेकंड में पूरा स्क्रॉल होगा */
+  animation: scroll-left 30s linear infinite;
+}
+
+/* जब माउस लोगो पर जाए तो स्क्रॉल रुक जाए */
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* एनिमेशन: दाएँ से बाएँ */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 10px)); /* -50% इसलिए क्योंकि लोगो डबल हैं, और 10px गैप का आधा */
+  }
+}
+
+/* पार्टनर लोगो का डिज़ाइन */
 .partner-logo {
-  background-color: var(--white) !important;
-  border: 1px solid var(--border) !important;
-  border-radius: 8px !important;
-  height: 80px !important; 
-  width: 100% !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 15px !important;
-  box-shadow: var(--shadow-sm) !important;
-  transition: transform var(--transition), box-shadow var(--transition) !important;
-}
-
-.partner-logo:hover {
-  transform: translateY(-3px) !important;
-  box-shadow: var(--shadow-md) !important;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  height: 80px;
+  width: 160px; /* फिक्स चौड़ाई ताकि स्क्रॉल करते समय सब बराबर दिखें */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0; /* सिकुड़ने से रोकने के लिए */
 }
 
 .partner-logo img {
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important; 
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain; 
+}
+
+/* मोबाइल में लोगो का साइज़ थोड़ा छोटा */
+@media (max-width: 768px) {
+  .partner-logo {
+    width: 120px;
+    height: 60px;
+    padding: 10px;
+  }
+  .marquee-track {
+    gap: 15px;
+    animation: scroll-left 20s linear infinite; /* मोबाइल में थोड़ा तेज़ */
+  }
+  @keyframes scroll-left {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-50% - 7.5px)); } 
+  }
 }
 
 /* ==========================================================================
