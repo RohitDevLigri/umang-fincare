@@ -209,12 +209,14 @@ document.addEventListener("DOMContentLoaded", function () {
    3. SKELETON LOADING ANIMATION
    ========================================== */
 document.addEventListener("DOMContentLoaded", function () {
-  const cards = document.querySelectorAll(".card");
+  const cards = Array.from(document.querySelectorAll(".card")).filter(function (card) {
+    return !card.querySelector("form") && !card.classList.contains("calc-panel");
+  });
   if (cards.length > 0) {
     cards.forEach(card => card.classList.add("is-loading"));
     setTimeout(() => {
       cards.forEach(card => card.classList.remove("is-loading"));
-    }, 2000); 
+    }, 350); 
   }
 });
 
@@ -253,28 +255,29 @@ document.addEventListener("DOMContentLoaded", function () {
   const intervalTime = 2000; 
 
   function showNextReview() {
+    if (totalCards === 0) return;
     cards.forEach(card => card.classList.remove("active"));
 
+    const isMobile = window.innerWidth <= 768;
+    const maxDesktopIndex = Math.max(0, totalCards - 3);
+
     currentIndex++;
-    if (currentIndex >= totalCards) {
-      currentIndex = 0; 
+    if (isMobile) {
+      if (currentIndex >= totalCards) {
+        currentIndex = 0; 
+      }
+    } else {
+      if (currentIndex > maxDesktopIndex) {
+        currentIndex = 0;
+      }
     }
 
     cards[currentIndex].classList.add("active");
 
     const cardWidth = cards[0].offsetWidth;
     const gap = 20; 
-    const isMobile = window.innerWidth <= 768;
 
-    if (isMobile) {
-      track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
-    } else {
-      if (currentIndex > totalCards - 3) {
-         track.style.transform = `translateX(0px)`;
-      } else {
-         track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
-      }
-    }
+    track.style.transform = `translateX(-${currentIndex * (cardWidth + gap)}px)`;
   }
 
   let sliderInterval = setInterval(showNextReview, intervalTime);
@@ -301,28 +304,29 @@ document.addEventListener("DOMContentLoaded", function () {
   const intervalTime = 2500; 
 
   function slideWhyUs() {
+    if (whyUsTotal === 0) return;
     whyUsCards.forEach(card => card.classList.remove("active"));
 
+    const isMobile = window.innerWidth <= 768;
+    const maxDesktopIndex = Math.max(0, whyUsTotal - 3);
+
     whyUsIndex++;
-    if (whyUsIndex >= whyUsTotal) {
-      whyUsIndex = 0;
+    if (isMobile) {
+      if (whyUsIndex >= whyUsTotal) {
+        whyUsIndex = 0;
+      }
+    } else {
+      if (whyUsIndex > maxDesktopIndex) {
+        whyUsIndex = 0;
+      }
     }
 
     whyUsCards[whyUsIndex].classList.add("active");
 
     const cardWidth = whyUsCards[0].offsetWidth;
     const gap = 20;
-    const isMobile = window.innerWidth <= 768;
 
-    if (isMobile) {
-      whyUsTrack.style.transform = `translateX(-${whyUsIndex * (cardWidth + gap)}px)`;
-    } else {
-      if (whyUsIndex > whyUsTotal - 3) {
-        whyUsTrack.style.transform = `translateX(0px)`;
-      } else {
-        whyUsTrack.style.transform = `translateX(-${whyUsIndex * (cardWidth + gap)}px)`;
-      }
-    }
+    whyUsTrack.style.transform = `translateX(-${whyUsIndex * (cardWidth + gap)}px)`;
   }
 
   let whyUsInterval = setInterval(slideWhyUs, intervalTime);
@@ -722,10 +726,25 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     let matched = null;
+    let bestScore = 0;
     for (const faq of faqData) {
       if (!faq || !Array.isArray(faq.keywords)) continue;
-      const hit = faq.keywords.some(kw => lower.includes(String(kw).toLowerCase()));
-      if (hit) { matched = isHindi ? faq.answer_hi : faq.answer_en; break; }
+      for (const rawKw of faq.keywords) {
+        const kw = String(rawKw).toLowerCase().trim();
+        if (!kw) continue;
+        let isMatch = false;
+        if (/^[\x00-\x7F]+$/.test(kw)) {
+          const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const regex = new RegExp("\\b" + escaped + "\\b", "i");
+          isMatch = regex.test(lower);
+        } else {
+          isMatch = lower.includes(kw);
+        }
+        if (isMatch && kw.length > bestScore) {
+          bestScore = kw.length;
+          matched = isHindi ? faq.answer_hi : faq.answer_en;
+        }
+      }
     }
 
     if (matched) {

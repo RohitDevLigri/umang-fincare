@@ -1006,31 +1006,6 @@ details.faq-item .faq-body {
 }
 
 /* ==========================================================================
-   FLOATING WHATSAPP BUTTON
-   ========================================================================== */
-.whatsapp-float {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 999;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: #25d366;
-  color: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
-  transition: transform var(--transition), background-color var(--transition);
-}
-
-.whatsapp-float:hover {
-  transform: scale(1.08);
-  background-color: #1ebe5d;
-}
-
-/* ==========================================================================
    MOBILE RESPONSIVE (TABLETS & PHONES)
    ========================================================================== */
 @media (max-width: 768px) {
@@ -1247,10 +1222,6 @@ details.faq-item .faq-body {
     object-fit: contain;
   }
 
-  .partners-grid {
-    grid-template-columns: repeat(3, 1fr) !important;
-  }
-
   /* ==========================================================================
      MOBILE AD BANNER (HDFC STYLE - PERFECT FIX)
      ========================================================================== */
@@ -1334,24 +1305,12 @@ details.faq-item .faq-body {
 /* ==========================================================================
    SMALL MOBILE BREAKPOINT (max-width: 480px)
    ========================================================================== */
-@media (max-width: 992px) {
-  .partners-grid {
-    grid-template-columns: repeat(4, 1fr) !important;
-  }
-}
-/* ==========================================================================
-   SMALL MOBILE BREAKPOINT (max-width: 480px)
-   ========================================================================== */
 @media (max-width: 480px) {
   .hero-content h1 { font-size: 1.6rem; }
   .hero-tagline { font-size: 1rem; }
   .hero-desc { font-size: 0.8rem; }
   .hero-actions .btn { font-size: 0.75rem; padding: 8px; }
 
-  .partners-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 10px !important;
-  }
   .partner-logo {
     height: 60px !important;
     padding: 8px !important;
@@ -1542,16 +1501,14 @@ details.faq-item .faq-body {
 
 /* जब कार्ड लोडिंग की अवस्था में हो */
 .card.is-loading {
-  background-color: #f1f5f9; /* हल्का ग्रे बैकग्राउंड */
+  background-color: #f8fafc; /* हल्का बैकग्राउंड */
   border-color: #e2e8f0;
-  animation: none; /* लोडिंग के समय फेड-अप रोक दें */
-  pointer-events: none; /* लोडिंग के समय क्लिक न हो */
 }
 
-/* लोडिंग के समय कार्ड के अंदर का सारा टेक्स्ट और इमेज छिपा दें */
+/* लोडिंग के समय कार्ड का कंटेंट विज़िबल और क्लिकेबल रहे */
 .card.is-loading * {
-  opacity: 0;
-  visibility: hidden;
+  opacity: 1;
+  visibility: visible;
 }
 
 /* शाइनिंग (Shimmer) इफेक्ट */
@@ -1565,11 +1522,12 @@ details.faq-item .faq-body {
   background: linear-gradient(
     90deg, 
     transparent 0%, 
-    rgba(255, 255, 255, 0.8) 50%, 
+    rgba(255, 255, 255, 0.5) 50%, 
     transparent 100%
   );
   background-size: 200% 100%;
   animation: shimmerEffect 1.5s infinite;
+  pointer-events: none;
   z-index: 10;
 }
 
@@ -1606,14 +1564,8 @@ details.faq-item .faq-body {
   box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); /* हरा ग्लो */
 }
 
-/* WhatsApp Button पर बाउंस इफेक्ट */
-.whatsapp-float {
-  animation: tw-bounce 2s infinite;
-}
-
 /* जब माउस (Hover) बटन पर जाए, तो एनिमेशन रुक जाए ताकि यूज़र आसानी से क्लिक कर सके */
-.btn-call:hover,
-.whatsapp-float:hover {
+.btn-call:hover {
   animation: none;
   transform: scale(1.05); /* हल्का सा ज़ूम इन */
 }
@@ -1654,9 +1606,6 @@ details.faq-item .faq-body {
     50% { transform: translateY(0); }
   }
   
-  .btn-call, .whatsapp-float {
-    animation: tw-bounce-mobile 2s infinite, wa-pulse 2s infinite;
-  }
   .btn-call {
     animation: tw-bounce-mobile 2s infinite, call-pulse 2s infinite;
   }
@@ -2102,76 +2051,6 @@ details.faq-item .faq-body {
 /* ==========================================================================
    SAATHI AI CHATBOT STYLES
    ========================================================================== */
-.saathi-chat-container {
-  position: fixed;
-  bottom: 25px;
-  left: 20px; /* बाईं तरफ (ताकि WhatsApp FAB से न टकराए) */
-  z-index: 10000;
-}
-
-.saathi-chat-btn {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background-color: var(--primary);
-  color: white;
-  border: none;
-  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.4);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: tw-bounce 2s infinite;
-  transition: transform 0.3s;
-}
-
-.saathi-chat-btn:hover {
-  transform: scale(1.05);
-}
-.saathi-header {
-  background-color: var(--primary);
-  color: white;
-  padding: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.saathi-header-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.saathi-avatar {
-  font-size: 1.5rem;
-  background: white;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.saathi-header h4 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.saathi-header span {
-  font-size: 0.8rem;
-  color: #a7f3d0;
-}
-
-.saathi-close-btn {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 1.2rem;
-  cursor: pointer;
-}
-
 .saathi-messages {
   flex: 1;
   padding: 15px;
@@ -2203,69 +2082,6 @@ details.faq-item .faq-body {
   color: white;
   align-self: flex-end;
   border-bottom-right-radius: 0;
-}
-
-.saathi-input-area {
-  display: flex;
-  padding: 10px;
-  background-color: white;
-  border-top: 1px solid #e5e7eb;
-}
-
-.saathi-input-area input {
-  flex: 1;
-  padding: 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 20px;
-  outline: none;
-}
-
-.saathi-input-area button {
-  background-color: var(--primary);
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  margin-left: 10px;
-  cursor: pointer;
-}
-
-/* Callback Form Styles */
-.saathi-callback-form {
-  display: none;
-  flex-direction: column;
-  padding: 15px;
-  background: white;
-  border-top: 1px solid #e5e7eb;
-  gap: 8px;
-}
-
-.saathi-callback-form input,
-.saathi-callback-form select,
-.saathi-callback-form textarea {
-  width: 100%;
-  padding: 8px 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-family: inherit;
-}
-
-.saathi-callback-form textarea {
-  resize: none;
-  height: 50px;
-}
-
-.saathi-send-btn {
-  background-color: var(--accent);
-  color: white;
-  border: none;
-  padding: 10px;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 5px;
 }
 
 /* मोबाइल के लिए */
