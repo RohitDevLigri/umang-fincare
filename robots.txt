@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://umang-fincare.onrender.com/sitemap.xml
