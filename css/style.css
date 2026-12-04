@@ -112,6 +112,7 @@ textarea {
   color: var(--white);
   border-color: var(--primary);
 }
+
 .btn-dark:hover {
   background-color: var(--primary-dark);
   border-color: var(--primary-dark);
@@ -322,7 +323,7 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
    NEW HERO SECTION (IMAGE + BUTTONS)
    ========================================================================== */
 .hero-section {
-  background-color: #f0f5fa; 
+  background-color: #f0f5fa;
   position: relative;
   padding: 40px 0 0 0;
   overflow: hidden;
@@ -345,7 +346,7 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
   align-items: center;
   justify-content: space-between;
   position: relative;
-  z-index: 2; 
+  z-index: 2;
 }
 
 .hero-content {
@@ -394,7 +395,7 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
 .hero-image-wrapper img {
   max-width: 110%;
   height: auto;
-  margin-bottom: -10px; 
+  margin-bottom: -10px;
   position: relative;
   z-index: 3;
 }
@@ -503,7 +504,8 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
 }
 
 .review-top-image img {
-  max-width: 250px; /* इमेज का साइज़ आप अपने हिसाब से बदल सकते हैं */
+  max-width: 250px;
+  /* इमेज का साइज़ आप अपने हिसाब से बदल सकते हैं */
   height: auto;
   margin: 0 auto;
 }
@@ -545,8 +547,10 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
 
 /* Individual Review Card */
 .review-card {
-  flex: 0 0 calc(33.333% - 14px); /* डेस्कटॉप पर एक बार में 3 कार्ड दिखेंगे */
-  background-color: #fcf9f2; /* लाइट क्रीम कलर */
+  flex: 0 0 calc(33.333% - 14px);
+  /* डेस्कटॉप पर एक बार में 3 कार्ड दिखेंगे */
+  background-color: #fcf9f2;
+  /* लाइट क्रीम कलर */
   border: 1px solid #f0e6d2;
   border-radius: 12px;
   padding: 24px;
@@ -559,7 +563,8 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
 
 /* एक्टिव (हाईलाइटेड) कार्ड */
 .review-card.active {
-  background-color: #f6b26b; /* ऑरेंज कलर */
+  background-color: #f6b26b;
+  /* ऑरेंज कलर */
   border-color: #e69b4a;
   transform: scale(1.02);
 }
@@ -600,14 +605,16 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
 /* मोबाइल के लिए (1 कार्ड एक बार में) */
 @media (max-width: 768px) {
   .review-card {
-    flex: 0 0 100%; /* मोबाइल पर 1 कार्ड */
+    flex: 0 0 100%;
+    /* मोबाइल पर 1 कार्ड */
     min-height: 160px;
   }
-  
+
   .review-top-image img {
     max-width: 180px;
   }
 }
+
 /* ==========================================================================
    CTA BANNER
    ========================================================================== */
@@ -788,8 +795,10 @@ details.faq-item .faq-body {
   0% {
     transform: translateX(0);
   }
+
   100% {
-    transform: translateX(calc(-50% - 10px)); /* -50% इसलिए क्योंकि लोगो डबल हैं, और 10px गैप का आधा */
+    transform: translateX(calc(-50% - 10px));
+    /* -50% इसलिए क्योंकि लोगो डबल हैं, और 10px गैप का आधा */
   }
 }
 
@@ -799,19 +808,21 @@ details.faq-item .faq-body {
   border: 1px solid var(--border);
   border-radius: 8px;
   height: 80px;
-  width: 160px; /* फिक्स चौड़ाई ताकि स्क्रॉल करते समय सब बराबर दिखें */
+  width: 160px;
+  /* फिक्स चौड़ाई ताकि स्क्रॉल करते समय सब बराबर दिखें */
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 15px;
   box-shadow: var(--shadow-sm);
-  flex-shrink: 0; /* सिकुड़ने से रोकने के लिए */
+  flex-shrink: 0;
+  /* सिकुड़ने से रोकने के लिए */
 }
 
 .partner-logo img {
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain; 
+  object-fit: contain;
 }
 
 /* मोबाइल में लोगो का साइज़ थोड़ा छोटा */
@@ -821,13 +832,21 @@ details.faq-item .faq-body {
     height: 60px;
     padding: 10px;
   }
+
   .marquee-track {
     gap: 15px;
-    animation: scroll-left 20s linear infinite; /* मोबाइल में थोड़ा तेज़ */
+    animation: scroll-left 20s linear infinite;
+    /* मोबाइल में थोड़ा तेज़ */
   }
+
   @keyframes scroll-left {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(calc(-50% - 7.5px)); } 
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(calc(-50% - 7.5px));
+    }
   }
 }
 
@@ -842,7 +861,7 @@ details.faq-item .faq-body {
 .ad-banner-container {
   position: relative;
   width: 100%;
-  min-height: 350px; 
+  min-height: 350px;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-md);
@@ -1034,20 +1053,43 @@ details.faq-item .faq-body {
    MOBILE RESPONSIVE (TABLETS & PHONES)
    ========================================================================== */
 @media (max-width: 768px) {
-     .header-nav-bar {
+  .header-nav-bar {
     background-color: transparent !important;
     border-bottom: none !important;
   }
-  .header-top-badge { display: none; }
-  .hdfc-style-brand-box { height: 36px; }
-  .brand-logo-square { width: 36px; padding: 3px; }
-  .brand-name-rectangle { padding: 0 10px; font-size: 1.05rem; }
-  .brand-tagline { font-size: 0.76rem; }
+
+  .header-top-badge {
+    display: none;
+  }
+
+  .hdfc-style-brand-box {
+    height: 44px;
+  }
+
+  /* increased from 36px to 44px */
+  .brand-logo-square {
+    width: 44px;
+    padding: 4px;
+  }
+
+  /* increased from 36px */
+  .brand-name-rectangle {
+    padding: 0 12px;
+    font-size: 1.15rem;
+  }
+
+  /* increased text size */
+  .brand-tagline {
+    font-size: 0.76rem;
+  }
+
   /* मोबाइल में Call Now बाईं तरफ और हैमबर्गर दाईं तरफ */
   .header-nav-inner {
-    min-height: auto !important; /* 54px की हाइट हटा दी */
+    min-height: auto !important;
+    /* 54px की हाइट हटा दी */
     padding: 0 !important;
   }
+
   /* Arrows */
   .hdfc-arrow {
     position: absolute;
@@ -1105,9 +1147,17 @@ details.faq-item .faq-body {
     transition: transform var(--transition), opacity var(--transition);
   }
 
-  .hamburger-btn.active span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-  .hamburger-btn.active span:nth-child(2) { opacity: 0; }
-  .hamburger-btn.active span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  .hamburger-btn.active span:nth-child(1) {
+    transform: translateY(7.5px) rotate(45deg);
+  }
+
+  .hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger-btn.active span:nth-child(3) {
+    transform: translateY(-7.5px) rotate(-45deg);
+  }
 
   .primary-nav {
     display: none;
@@ -1122,7 +1172,9 @@ details.faq-item .faq-body {
     z-index: 1002;
   }
 
-  .primary-nav.open { display: block; }
+  .primary-nav.open {
+    display: block;
+  }
 
   .nav-list {
     flex-direction: column;
@@ -1130,8 +1182,13 @@ details.faq-item .faq-body {
     gap: 0;
   }
 
-  .nav-item { border-bottom: 1px solid var(--border); }
-  .nav-item:last-child { border-bottom: none; }
+  .nav-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-item:last-child {
+    border-bottom: none;
+  }
 
   .nav-link {
     display: flex;
@@ -1141,8 +1198,13 @@ details.faq-item .faq-body {
     border-radius: 0;
   }
 
-  .nav-item.has-dropdown:hover .dropdown-menu { display: none; }
-  .nav-item.has-dropdown:hover .arrow { transform: none; }
+  .nav-item.has-dropdown:hover .dropdown-menu {
+    display: none;
+  }
+
+  .nav-item.has-dropdown:hover .arrow {
+    transform: none;
+  }
 
   .nav-item.has-dropdown.accordion-open .dropdown-menu {
     display: block;
@@ -1153,11 +1215,13 @@ details.faq-item .faq-body {
     background-color: var(--bg-light);
     margin-bottom: 10px;
     padding: 6px 0;
-    max-height: none; 
-    overflow-y: visible; 
+    max-height: none;
+    overflow-y: visible;
   }
 
-  .nav-item.has-dropdown.accordion-open .arrow { transform: rotate(180deg); }
+  .nav-item.has-dropdown.accordion-open .arrow {
+    transform: rotate(180deg);
+  }
 
   .cards-grid-3,
   .cards-grid-4,
@@ -1174,11 +1238,20 @@ details.faq-item .faq-body {
     text-align: center;
   }
 
-  .footer-brand { justify-content: flex-start; }
+  .footer-brand {
+    justify-content: flex-start;
+  }
 
   /* Mobile Hero Section Layout */
-  .hero-section { padding: 30px 0 40px; overflow: hidden; }
-  .hero-section::after { height: 60px; bottom: -30px; }
+  .hero-section {
+    padding: 30px 0 40px;
+    overflow: hidden;
+  }
+
+  .hero-section::after {
+    height: 60px;
+    bottom: -30px;
+  }
 
   .hero-container {
     display: grid;
@@ -1194,7 +1267,9 @@ details.faq-item .faq-body {
     z-index: 2;
   }
 
-  .hero-content { display: contents; }
+  .hero-content {
+    display: contents;
+  }
 
   .hero-content h1 {
     grid-area: h1;
@@ -1263,7 +1338,8 @@ details.faq-item .faq-body {
     position: relative;
     display: flex;
     flex-direction: column;
-    height: 220px; /* बैनर की फिक्स हाइट ताकि इमेज बड़ी और टेक्स्ट फिट हो */
+    height: 220px;
+    /* बैनर की फिक्स हाइट ताकि इमेज बड़ी और टेक्स्ट फिट हो */
     border-radius: var(--radius);
     overflow: hidden;
   }
@@ -1274,8 +1350,10 @@ details.faq-item .faq-body {
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover; /* इमेज पूरे बैनर को कवर करेगी (ज़ूम नहीं, बड़ी दिखेगी) */
-    object-position: right center; /* कपल दाईं तरफ दिखे */
+    object-fit: cover;
+    /* इमेज पूरे बैनर को कवर करेगी (ज़ूम नहीं, बड़ी दिखेगी) */
+    object-position: right center;
+    /* कपल दाईं तरफ दिखे */
     z-index: 1;
   }
 
@@ -1295,11 +1373,13 @@ details.faq-item .faq-body {
   }
 
   .ad-overlay h2 {
-    font-size: 1.15rem; /* टेक्स्ट साइज़ छोटा किया */
+    font-size: 1.15rem;
+    /* टेक्स्ट साइज़ छोटा किया */
     color: var(--primary);
     text-shadow: none;
     margin-bottom: 6px;
-    max-width: 65%; /* टेक्स्ट कपल के ऊपर न जाए */
+    max-width: 65%;
+    /* टेक्स्ट कपल के ऊपर न जाए */
     line-height: 1.2;
   }
 
@@ -1308,7 +1388,8 @@ details.faq-item .faq-body {
   }
 
   .ad-features li {
-    font-size: 0.75rem; /* टेक्स्ट साइज़ छोटा किया */
+    font-size: 0.75rem;
+    /* टेक्स्ट साइज़ छोटा किया */
     color: var(--text);
     text-shadow: none;
     margin-bottom: 4px;
@@ -1321,7 +1402,8 @@ details.faq-item .faq-body {
   }
 
   .ad-overlay .btn-dark {
-    background-color: #e11d48; /* लाल बटन */
+    background-color: #e11d48;
+    /* लाल बटन */
     color: var(--white);
     border: none;
     width: fit-content;
@@ -1339,19 +1421,33 @@ details.faq-item .faq-body {
     grid-template-columns: repeat(4, 1fr) !important;
   }
 }
+
 /* ==========================================================================
    SMALL MOBILE BREAKPOINT (max-width: 480px)
    ========================================================================== */
 @media (max-width: 480px) {
-  .hero-content h1 { font-size: 1.6rem; }
-  .hero-tagline { font-size: 1rem; }
-  .hero-desc { font-size: 0.8rem; }
-  .hero-actions .btn { font-size: 0.75rem; padding: 8px; }
+  .hero-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero-tagline {
+    font-size: 1rem;
+  }
+
+  .hero-desc {
+    font-size: 0.8rem;
+  }
+
+  .hero-actions .btn {
+    font-size: 0.75rem;
+    padding: 8px;
+  }
 
   .partners-grid {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 10px !important;
   }
+
   .partner-logo {
     height: 60px !important;
     padding: 8px !important;
@@ -1377,7 +1473,7 @@ details.faq-item .faq-body {
     width: 100%;
     overflow: hidden;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   }
 
   .hdfc-slider-track {
@@ -1419,8 +1515,13 @@ details.faq-item .faq-body {
     margin-bottom: 15px;
   }
 
-  .hdfc-slide.slide-dark .hdfc-slide-top h2 { color: #ffffff; }
-  .hdfc-slide.slide-dark .hdfc-slide-top p { color: #e2e8f0; }
+  .hdfc-slide.slide-dark .hdfc-slide-top h2 {
+    color: #ffffff;
+  }
+
+  .hdfc-slide.slide-dark .hdfc-slide-top p {
+    color: #e2e8f0;
+  }
 
   .hdfc-apply-btn {
     display: inline-block;
@@ -1431,8 +1532,14 @@ details.faq-item .faq-body {
     border-radius: 6px;
     text-decoration: none;
   }
-  .hdfc-apply-btn.btn-blue { background-color: #0f4c81; }
-  .hdfc-apply-btn.btn-red { background-color: #dc2626; }
+
+  .hdfc-apply-btn.btn-blue {
+    background-color: #0f4c81;
+  }
+
+  .hdfc-apply-btn.btn-red {
+    background-color: #dc2626;
+  }
 
   .hdfc-slide-bottom {
     width: 100%;
@@ -1470,9 +1577,18 @@ details.faq-item .faq-body {
     z-index: 10;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
-  .hdfc-arrow:active { background-color: #ffffff; }
-  .left-arrow { left: 10px; }
-  .right-arrow { right: 10px; }
+
+  .hdfc-arrow:active {
+    background-color: #ffffff;
+  }
+
+  .left-arrow {
+    left: 10px;
+  }
+
+  .right-arrow {
+    right: 10px;
+  }
 
   .hdfc-pagination {
     display: flex;
@@ -1504,20 +1620,21 @@ details.faq-item .faq-body {
    LOAN CARDS - IMAGE INSTEAD OF EMOJI
    ========================================================================== */
 .trust-card-img {
-  height: 80px; 
+  height: 80px;
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-start; 
+  justify-content: flex-start;
   margin-bottom: 15px;
 }
 
 .trust-card-img img {
   max-height: 100%;
   max-width: 100%;
-  object-fit: contain; 
+  object-fit: contain;
   display: block;
 }
+
 /* ==========================================================================
    PREMIUM SKELETON LOADING & FADE-UP ANIMATION
    ========================================================================== */
@@ -1534,6 +1651,7 @@ details.faq-item .faq-body {
     opacity: 0;
     transform: translateY(20px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -1542,10 +1660,13 @@ details.faq-item .faq-body {
 
 /* जब कार्ड लोडिंग की अवस्था में हो */
 .card.is-loading {
-  background-color: #f1f5f9; /* हल्का ग्रे बैकग्राउंड */
+  background-color: #f1f5f9;
+  /* हल्का ग्रे बैकग्राउंड */
   border-color: #e2e8f0;
-  animation: none; /* लोडिंग के समय फेड-अप रोक दें */
-  pointer-events: none; /* लोडिंग के समय क्लिक न हो */
+  animation: none;
+  /* लोडिंग के समय फेड-अप रोक दें */
+  pointer-events: none;
+  /* लोडिंग के समय क्लिक न हो */
 }
 
 /* लोडिंग के समय कार्ड के अंदर का सारा टेक्स्ट और इमेज छिपा दें */
@@ -1562,12 +1683,10 @@ details.faq-item .faq-body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(
-    90deg, 
-    transparent 0%, 
-    rgba(255, 255, 255, 0.8) 50%, 
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.8) 50%,
+      transparent 100%);
   background-size: 200% 100%;
   animation: shimmerEffect 1.5s infinite;
   z-index: 10;
@@ -1577,23 +1696,28 @@ details.faq-item .faq-body {
   0% {
     background-position: -200% 0;
   }
+
   100% {
     background-position: 200% 0;
   }
 }
 
 /* जब लोडिंग पूरी हो जाए, तो टेक्स्ट और इमेज स्मूथली दिखें */
-.card > * {
+.card>* {
   transition: opacity 0.4s ease, visibility 0.4s ease;
 }
+
 /* ==========================================================================
    BOUNCE ANIMATION FOR CALL & WHATSAPP BUTTONS (GLOBAL)
    ========================================================================== */
 @keyframes tw-bounce {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(-8%);
     animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
   }
+
   50% {
     transform: translateY(0);
     animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
@@ -1603,7 +1727,8 @@ details.faq-item .faq-body {
 /* Call Now Button पर बाउंस इफेक्ट */
 .btn-call {
   animation: tw-bounce 2s infinite;
-  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); /* हरा ग्लो */
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+  /* हरा ग्लो */
 }
 
 /* WhatsApp Button पर बाउंस इफेक्ट */
@@ -1615,7 +1740,8 @@ details.faq-item .faq-body {
 .btn-call:hover,
 .whatsapp-float:hover {
   animation: none;
-  transform: scale(1.05); /* हल्का सा ज़ूम इन */
+  transform: scale(1.05);
+  /* हल्का सा ज़ूम इन */
 }
 
 /* Call Now बटन के लिए एक अलग ग्लोइंग इफेक्ट (Pulse) */
@@ -1623,9 +1749,11 @@ details.faq-item .faq-body {
   0% {
     box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.4);
   }
+
   70% {
     box-shadow: 0 0 0 10px rgba(22, 163, 74, 0);
   }
+
   100% {
     box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
   }
@@ -1640,27 +1768,40 @@ details.faq-item .faq-body {
   0% {
     box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
   }
+
   70% {
     box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
   }
+
   100% {
     box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
   }
 }
+
 /* मोबाइल व्यू के लिए थोड़ा और बेहतर */
 @media (max-width: 768px) {
   @keyframes tw-bounce-mobile {
-    0%, 100% { transform: translateY(-10%); }
-    50% { transform: translateY(0); }
+
+    0%,
+    100% {
+      transform: translateY(-10%);
+    }
+
+    50% {
+      transform: translateY(0);
+    }
   }
-  
-  .btn-call, .whatsapp-float {
+
+  .btn-call,
+  .whatsapp-float {
     animation: tw-bounce-mobile 2s infinite, wa-pulse 2s infinite;
   }
+
   .btn-call {
     animation: tw-bounce-mobile 2s infinite, call-pulse 2s infinite;
   }
 }
+
 /* ==========================================================================
    NEW FLOATING ACTION BUTTON (FAB) WITH BOUNCE ANIMATION
    ========================================================================== */
@@ -1680,11 +1821,13 @@ details.faq-item .faq-body {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: var(--primary); /* नीला रंग (लोगो जैसा) */
+  background-color: var(--primary);
+  /* नीला रंग (लोगो जैसा) */
   color: #ffffff;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.4); /* नीली शैडो */
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.4);
+  /* नीली शैडो */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1694,17 +1837,26 @@ details.faq-item .faq-body {
 }
 
 /* Hide the X icon initially */
-.fab-main .icon-close { display: none; }
+.fab-main .icon-close {
+  display: none;
+}
 
 /* When active (clicked), change color to grey, stop bouncing, show X */
 .fab-container.active .fab-main {
-  background-color: #9ca3af; /* Grey color from screenshot */
+  background-color: #9ca3af;
+  /* Grey color from screenshot */
   box-shadow: 0 4px 12px rgba(156, 163, 175, 0.4);
-  animation: none; 
+  animation: none;
   transform: rotate(90deg);
 }
-.fab-container.active .fab-main .icon-open { display: none; }
-.fab-container.active .fab-main .icon-close { display: block; }
+
+.fab-container.active .fab-main .icon-open {
+  display: none;
+}
+
+.fab-container.active .fab-main .icon-close {
+  display: block;
+}
 
 /* Options Container */
 .fab-options {
@@ -1733,7 +1885,7 @@ details.faq-item .faq-body {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
   transition: transform 0.2s;
 }
 
@@ -1743,30 +1895,36 @@ details.faq-item .faq-body {
 
 /* Colors for specific buttons */
 .call-action {
-  background-color: #fff3e0; /* Light orange */
+  background-color: #fff3e0;
+  /* Light orange */
   color: #f59e0b;
 }
 
 .mail-action {
-  background-color: #fff3e0; /* Light orange */
+  background-color: #fff3e0;
+  /* Light orange */
   color: #f59e0b;
 }
 
 .whatsapp-action {
-  background-color: #e8f5e9; /* Light green */
+  background-color: #e8f5e9;
+  /* Light green */
   color: #25d366;
 }
+
 /* ==========================================================================
    MOBILE HEADER ACTIONS (Call Button + Hamburger on Right)
    ========================================================================== */
 .header-mobile-actions {
-  display: none; /* Desktop पर छिपा रहेगा */
+  display: none;
+  /* Desktop पर छिपा रहेगा */
 }
 
 @media (max-width: 768px) {
+
   /* गलत flex-direction हटाकर सही किया गया */
   .header-nav-inner {
-    flex-direction: row; 
+    flex-direction: row;
   }
 
   /* मोबाइल बटन्स को शो करें */
@@ -1784,7 +1942,8 @@ details.faq-item .faq-body {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background-color: var(--accent); /* हरा रंग */
+    background-color: var(--accent);
+    /* हरा रंग */
     color: white;
     padding: 0;
     box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
@@ -1804,12 +1963,12 @@ details.faq-item .faq-body {
   /* हैमबर्गर बटन की पोजीशन फिक्स */
   .hamburger-btn {
     display: flex;
-    margin: 0; 
+    margin: 0;
   }
 }
 
 /* ==========================================================================
-   ROTATING TEXT AROUND HERO IMAGE (PERFECT FIX)
+   3D HORIZONTAL FRONT/BACK RING TEXT AROUND HERO IMAGE
    ========================================================================== */
 .hero-image-circle-container {
   position: relative;
@@ -1818,42 +1977,14 @@ details.faq-item .faq-body {
   align-items: center;
   width: fit-content;
   margin: 0 auto;
-}
-
-/* गोल घूमता हुआ टेक्स्ट */
-.rotating-text-wrapper {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 140%; /* इमेज से थोड़ा बाहर */
-  height: 140%;
-  z-index: 1; /* टेक्स्ट इमेज के पीछे रहेगा */
-  pointer-events: none; /* क्लिक करने में दिक्कत न हो */
-}
-
-.rotating-text-svg {
-  width: 100%;
-  height: 100%;
-  animation: spin-text 20s linear infinite; /* 20 सेकंड में 360 डिग्री */
-}
-
-@keyframes spin-text {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.rotating-text-svg text {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  font-family: system-ui, -apple-system, sans-serif;
+  overflow: visible;
 }
 
 /* आदमी की इमेज */
 .hero-image-circle-container img {
   position: relative;
-  z-index: 2; /* इमेज टेक्स्ट के ऊपर रहेगी */
+  z-index: 2;
+  /* इमेज back-pass (1) और front-pass (3) के बीच रहेगी */
   max-width: 100%;
   height: auto;
   display: block;
@@ -1863,26 +1994,157 @@ details.faq-item .faq-body {
    MOBILE FIXES FOR HERO IMAGE & TEXT
    ========================================================================== */
 @media (max-width: 768px) {
+
+  /* Increase hero image wrapper size */
+  .hero-image-wrapper {
+    grid-area: image;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: -20px;
+    /* adjust to prevent cutting off */
+  }
+
+  /* Make the image bigger */
   .hero-image-circle-container {
-    width: 180px; /* मोबाइल में इमेज का साइज फिक्स */
-    height: 180px;
-  }
-
-  .hero-image-circle-container img {
-    max-width: 180px;
-    max-height: 180px;
-    object-fit: contain;
-  }
-
-  .rotating-text-wrapper {
-    width: 240px; /* गोला इमेज से बड़ा रहेगा */
+    width: 240px;
+    /* Increased from 180px */
     height: 240px;
   }
 
-  .rotating-text-svg text {
-    font-size: 11px; /* मोबाइल में फॉन्ट थोड़ा छोटा */
+  .hero-image-circle-container img {
+    max-width: 240px;
+    /* Increased */
+    max-height: 240px;
+    /* Increased */
+    object-fit: contain;
+    /* Add a subtle 3D drop shadow effect */
+    filter: drop-shadow(0px 10px 15px rgba(0, 0, 0, 0.2));
+    transform: translateZ(0);
+    /* Force hardware acceleration for smoother look */
   }
 }
+
+/* ===== 3D HORIZONTAL FRONT/BACK RING TEXT ===== */
+.hero-ring-text {
+  position: absolute;
+  top: 55%;
+  /* chest level */
+  left: 50%;
+  width: 440px;
+  height: 48px;
+  margin-left: -220px;
+  margin-top: -24px;
+  overflow: hidden;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  animation: ring-depth 10s linear infinite;
+  mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent);
+}
+
+.ring-text {
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+  animation: ring-orbit 10s linear infinite;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+}
+
+.ring-text .ring-blue {
+  color: #0f4c81;
+}
+
+.ring-text .ring-green {
+  color: #16a34a;
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Swap stacking order: front pass (z-index 3) vs return pass behind image (z-index 1) */
+@keyframes ring-depth {
+
+  0%,
+  49% {
+    z-index: 3;
+  }
+
+  50%,
+  100% {
+    z-index: 1;
+  }
+}
+
+/* Front pass: Right -> Left | Return pass: Left -> Right (never mirrored) */
+@keyframes ring-orbit {
+  0% {
+    transform: translateX(75%) scale(0.82);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  25% {
+    transform: translateX(0%) scale(1.04);
+    opacity: 1;
+  }
+
+  42% {
+    opacity: 1;
+  }
+
+  49% {
+    transform: translateX(-75%) scale(0.82);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateX(-75%) scale(0.76);
+    opacity: 0;
+  }
+
+  58% {
+    opacity: 0.72;
+  }
+
+  75% {
+    transform: translateX(0%) scale(0.72);
+    opacity: 0.72;
+  }
+
+  92% {
+    opacity: 0.72;
+  }
+
+  100% {
+    transform: translateX(75%) scale(0.82);
+    opacity: 0;
+  }
+}
+
+/* Mobile adjustments (does not disturb side buttons) */
+@media (max-width: 768px) {
+  .hero-ring-text {
+    top: 58%;
+    width: 240px;
+    height: 38px;
+    margin-left: -120px;
+    margin-top: -19px;
+  }
+
+  .ring-text {
+    font-size: 20px;
+    letter-spacing: 0.6px;
+  }
+}
+
 /* ==========================================================================
    FIXED CLIENT REVIEWS SLIDER
    ========================================================================== */
@@ -1941,8 +2203,9 @@ details.faq-item .faq-body {
 
 /* Individual Review Card */
 .dynamic-rev-card {
-  flex: 0 0 calc(33.333% - 14px) !important; /* Desktop: 3 cards */
-  background-color: #fcf9f2 !important; 
+  flex: 0 0 calc(33.333% - 14px) !important;
+  /* Desktop: 3 cards */
+  background-color: #fcf9f2 !important;
   border: 1px solid #f0e6d2 !important;
   border-radius: 12px !important;
   padding: 24px !important;
@@ -1954,7 +2217,8 @@ details.faq-item .faq-body {
 }
 
 .dynamic-rev-card.active {
-  background-color: transparent !important; /* Orange active color */
+  background-color: transparent !important;
+  /* Orange active color */
   border-color: #e69b4a !important;
   transform: scale(1.02);
 }
@@ -1991,17 +2255,19 @@ details.faq-item .faq-body {
 /* Mobile View */
 @media (max-width: 768px) {
   .dynamic-rev-card {
-    flex: 0 0 100% !important; /* Mobile: 1 card */
+    flex: 0 0 100% !important;
+    /* Mobile: 1 card */
     min-height: 160px;
   }
 }
+
 /* ==========================================================================
    FIXED CLIENT REVIEWS (TRANSPARENT BACKGROUND)
    ========================================================================== */
 .dynamic-rev-card {
   /* ट्रांसपेरेंट बैकग्राउंड और हल्का बॉर्डर */
-  background-color: transparent !important; 
-  border: 1px solid rgba(15, 76, 129, 0.2) !important; 
+  background-color: transparent !important;
+  border: 1px solid rgba(15, 76, 129, 0.2) !important;
 }
 
 .dynamic-rev-card.active {
@@ -2011,16 +2277,28 @@ details.faq-item .faq-body {
   transform: scale(1.02);
 }
 
-.dynamic-rev-text { color: var(--text); }
-.dynamic-rev-card.active .dynamic-rev-text { color: #000; }
-.dynamic-rev-author strong { color: var(--primary); }
-.dynamic-rev-card.active .dynamic-rev-author strong { color: #111; }
+.dynamic-rev-text {
+  color: var(--text);
+}
+
+.dynamic-rev-card.active .dynamic-rev-text {
+  color: #000;
+}
+
+.dynamic-rev-author strong {
+  color: var(--primary);
+}
+
+.dynamic-rev-card.active .dynamic-rev-author strong {
+  color: #111;
+}
 
 /* ==========================================================================
    WHY CHOOSE US (AUTO SLIDER)
    ========================================================================== */
 .why-us-section {
-  background-color: transparent; /* बैकग्राउंड ट्रांसपेरेंट */
+  background-color: transparent;
+  /* बैकग्राउंड ट्रांसपेरेंट */
   padding: 50px 0;
 }
 
@@ -2040,7 +2318,8 @@ details.faq-item .faq-body {
 }
 
 .why-us-card {
-  flex: 0 0 calc(33.333% - 14px) !important; /* डेस्कटॉप पर 3 कार्ड */
+  flex: 0 0 calc(33.333% - 14px) !important;
+  /* डेस्कटॉप पर 3 कार्ड */
   background: linear-gradient(135deg, rgba(15, 76, 129, 0.03), rgba(22, 163, 74, 0.05)) !important;
   border: 1px solid rgba(15, 76, 129, 0.1) !important;
   border-radius: 12px !important;
@@ -2067,7 +2346,8 @@ details.faq-item .faq-body {
 }
 
 .why-us-card.active .why-us-icon {
-  color: var(--accent); /* एक्टिव होने पर हरा रंग */
+  color: var(--accent);
+  /* एक्टिव होने पर हरा रंग */
 }
 
 .why-us-icon svg {
@@ -2076,8 +2356,15 @@ details.faq-item .faq-body {
 }
 
 @keyframes floatIcon {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
 }
 
 .why-us-card h3 {
@@ -2099,13 +2386,15 @@ details.faq-item .faq-body {
     flex: 0 0 100% !important;
   }
 }
+
 /* ==========================================================================
    SAATHI AI CHATBOT STYLES
    ========================================================================== */
 .saathi-chat-container {
   position: fixed;
   bottom: 25px;
-  left: 20px; /* बाईं तरफ (ताकि WhatsApp FAB से न टकराए) */
+  left: 20px;
+  /* बाईं तरफ (ताकि WhatsApp FAB से न टकराए) */
   z-index: 10000;
 }
 
@@ -2128,6 +2417,7 @@ details.faq-item .faq-body {
 .saathi-chat-btn:hover {
   transform: scale(1.05);
 }
+
 .saathi-header {
   background-color: var(--primary);
   color: white;
@@ -2275,11 +2565,13 @@ details.faq-item .faq-body {
     height: 70vh;
   }
 }
+
 /* ===== Saathi Bot Character (LEFT SIDE) ===== */
 .saathi-bot-char {
   position: fixed;
   bottom: 20px;
-  left: 20px;                /* ✅ LEFT SIDE */
+  left: 20px;
+  /* ✅ LEFT SIDE */
   right: auto;
   z-index: 9999;
   display: flex;
@@ -2289,7 +2581,10 @@ details.faq-item .faq-body {
   background: transparent;
   transition: transform 0.3s ease;
 }
-.saathi-bot-char:hover { transform: translateY(-4px) scale(1.04); }
+
+.saathi-bot-char:hover {
+  transform: translateY(-4px) scale(1.04);
+}
 
 .saathi-bubble {
   background: #fff;
@@ -2299,34 +2594,58 @@ details.faq-item .faq-body {
   padding: 7px 13px;
   border-radius: 14px;
   border: 2px solid #16a34a;
-  box-shadow: 0 4px 12px rgba(15,76,129,0.18);
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.18);
   position: relative;
   margin-bottom: 6px;
   white-space: nowrap;
   animation: bubbleBounce 2s infinite;
 }
+
 .saathi-bubble::after {
   content: "";
   position: absolute;
-  bottom: -8px; left: 50%;
+  bottom: -8px;
+  left: 50%;
   transform: translateX(-50%);
   border: 8px solid transparent;
   border-top-color: #16a34a;
 }
+
 @keyframes bubbleBounce {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 .saathi-char-wrap {
-  width: 90px; height: 105px;
-  filter: drop-shadow(0 6px 12px rgba(15,76,129,0.25));
+  width: 90px;
+  height: 105px;
+  filter: drop-shadow(0 6px 12px rgba(15, 76, 129, 0.25));
   animation: charFloat 3s ease-in-out infinite;
 }
-.saathi-char-wrap svg { width: 100%; height: 100%; background: transparent; }
+
+.saathi-char-wrap svg {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
 @keyframes charFloat {
-  0%,100% { transform: translateY(0); }
-  50%     { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 /* ===== Saathi Chat Window (LEFT SIDE) ===== */
@@ -2340,25 +2659,37 @@ details.faq-item .faq-body {
   max-height: 520px;
   background: #fff;
   border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(15,76,129,0.25);
+  box-shadow: 0 12px 32px rgba(15, 76, 129, 0.25);
   display: none;
   flex-direction: column;
   overflow: hidden;
   z-index: 9998;
   border: 1px solid #e5e7eb;
 }
-.saathi-chat-window.active { display: flex; }
+
+.saathi-chat-window.active {
+  display: flex;
+}
 
 /* Chat header + messages + input को flex layout में सही रखें */
-.saathi-chat-window .saathi-chat-header { flex-shrink: 0; }
+.saathi-chat-window .saathi-chat-header {
+  flex-shrink: 0;
+}
+
 .saathi-chat-window .saathi-messages {
   flex: 1 1 auto;
   min-height: 100px;
   max-height: 320px;
   overflow-y: auto;
 }
-.saathi-chat-window .saathi-input-row { flex-shrink: 0; }
-.saathi-chat-window .saathi-cb-form { flex-shrink: 0; }
+
+.saathi-chat-window .saathi-input-row {
+  flex-shrink: 0;
+}
+
+.saathi-chat-window .saathi-cb-form {
+  flex-shrink: 0;
+}
 
 .saathi-chat-header {
   background: #0f4c81;
@@ -2369,6 +2700,7 @@ details.faq-item .faq-body {
   justify-content: space-between;
   align-items: center;
 }
+
 .saathi-chat-header button {
   background: transparent;
   border: none;
@@ -2387,6 +2719,7 @@ details.faq-item .faq-body {
   display: flex;
   flex-direction: column;
 }
+
 .saathi-messages .msg {
   margin-bottom: 10px;
   padding: 9px 13px;
@@ -2396,8 +2729,18 @@ details.faq-item .faq-body {
   max-width: 85%;
   word-wrap: break-word;
 }
-.saathi-messages .msg.bot  { background: #e0f2fe; color: #0f4c81; align-self: flex-start; }
-.saathi-messages .msg.user { background: #16a34a; color: #fff; align-self: flex-end; }
+
+.saathi-messages .msg.bot {
+  background: #e0f2fe;
+  color: #0f4c81;
+  align-self: flex-start;
+}
+
+.saathi-messages .msg.user {
+  background: #16a34a;
+  color: #fff;
+  align-self: flex-end;
+}
 
 .saathi-input-row {
   display: flex;
@@ -2406,6 +2749,7 @@ details.faq-item .faq-body {
   border-top: 1px solid #e5e7eb;
   background: #fff;
 }
+
 .saathi-input-row input {
   flex: 1;
   padding: 9px 12px;
@@ -2414,7 +2758,11 @@ details.faq-item .faq-body {
   font-size: 0.9rem;
   outline: none;
 }
-.saathi-input-row input:focus { border-color: #0f4c81; }
+
+.saathi-input-row input:focus {
+  border-color: #0f4c81;
+}
+
 .saathi-input-row button {
   background: #16a34a;
   color: #fff;
@@ -2424,7 +2772,10 @@ details.faq-item .faq-body {
   font-weight: 700;
   cursor: pointer;
 }
-.saathi-input-row button:hover { background: #15803d; }
+
+.saathi-input-row button:hover {
+  background: #15803d;
+}
 
 .saathi-cb-form {
   display: none;
@@ -2434,6 +2785,7 @@ details.faq-item .faq-body {
   border-top: 1px solid #e5e7eb;
   background: #fff;
 }
+
 .saathi-cb-form input,
 .saathi-cb-form select,
 .saathi-cb-form textarea {
@@ -2443,7 +2795,12 @@ details.faq-item .faq-body {
   font-size: 0.85rem;
   outline: none;
 }
-.saathi-cb-form textarea { min-height: 50px; resize: vertical; }
+
+.saathi-cb-form textarea {
+  min-height: 50px;
+  resize: vertical;
+}
+
 .saathi-cb-form button {
   background: #0f4c81;
   color: #fff;
@@ -2453,18 +2810,286 @@ details.faq-item .faq-body {
   font-weight: 700;
   cursor: pointer;
 }
-.saathi-cb-form button:hover { background: #0a365c; }
-.saathi-cb-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.saathi-cb-form button:hover {
+  background: #0a365c;
+}
+
+.saathi-cb-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
 /* ===== Mobile ===== */
 @media (max-width: 768px) {
-  .saathi-bot-char { bottom: 14px; left: 14px; }
-  .saathi-char-wrap { width: 70px; height: 82px; }
-  .saathi-bubble { font-size: 0.78rem; padding: 6px 10px; }
+  .saathi-bot-char {
+    bottom: 14px;
+    left: 14px;
+  }
+
+  .saathi-char-wrap {
+    width: 70px;
+    height: 82px;
+  }
+
+  .saathi-bubble {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+  }
+
   .saathi-chat-window {
     width: calc(100vw - 20px);
     left: 10px;
     bottom: 110px;
     max-height: 70vh;
   }
+}
+
+/* Saathi AI Typing Indicator */
+.msg.typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.msg.typing span {
+  width: 6px;
+  height: 6px;
+  background: #0f4c81;
+  border-radius: 50%;
+  animation: typing-bounce 1.2s infinite;
+}
+
+.msg.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.msg.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing-bounce {
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+
+/* ===== FOUNDER SECTION ===== */
+.founder-section {
+  padding: 70px 0 50px;
+  background: linear-gradient(135deg, #f0f5fa 0%, #f8fafc 100%);
+  position: relative;
+  overflow: hidden;
+}
+.founder-section::before {
+  content: "";
+  position: absolute;
+  top: -50px; left: -50px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(22,163,74,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.founder-section::after {
+  content: "";
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(15,76,129,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 50px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 900px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .founder-contact p { justify-content: center; }
+}
+
+/* Founder Image Card */
+.founder-image-wrapper { display: flex; justify-content: center; }
+.founder-img-card {
+  position: relative;
+  width: 320px; height: 380px;
+  border-radius: 20px;
+  overflow: visible;
+  box-shadow: 0 20px 50px rgba(15,76,129,0.2);
+  transition: transform 0.5s ease;
+}
+.founder-img-card:hover { transform: translateY(-8px) rotate(-1deg); }
+.founder-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 4px solid #fff;
+}
+/* Floating Badge */
+.founder-badge {
+  position: absolute;
+  top: -15px; left: -15px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 6px;
+  box-shadow: 0 8px 20px rgba(22,163,74,0.35);
+  animation: badgeFloat 3s ease-in-out infinite;
+}
+.badge-icon { font-size: 1.1rem; }
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+/* WhatsApp Icon */
+.founder-whatsapp {
+  position: absolute;
+  bottom: 20px; right: 20px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(37,211,102,0.4);
+  transition: transform 0.3s ease, background 0.3s ease;
+  animation: waPulse 2s infinite;
+}
+.founder-whatsapp:hover { transform: scale(1.1); background: #1ebe5d; }
+@keyframes waPulse {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+  70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+/* Founder Content */
+.founder-content { position: relative; }
+.founder-eyebrow {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.founder-name {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+.founder-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.founder-tagline {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.founder-text p {
+  font-size: 0.97rem;
+  color: var(--text);
+  line-height: 1.65;
+  margin-bottom: 12px;
+}
+.founder-text strong { color: var(--primary); }
+.founder-text em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+.founder-quote {
+  margin: 22px 0;
+  padding: 18px 22px;
+  border-left: 4px solid var(--accent);
+  background: rgba(22,163,74,0.06);
+  border-radius: 8px;
+  font-style: italic;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.founder-contact p {
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.founder-contact a { color: var(--primary); font-weight: 600; }
+.founder-contact a:hover { color: var(--accent); text-decoration: underline; }
+.contact-icon { font-size: 1.1rem; }
+
+/* ===== WHO WE ARE SECTION ===== */
+.who-we-are-section {
+  padding: 60px 0 80px;
+  background: #fff;
+}
+.who-we-are-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.who-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+.who-title::after {
+  content: "";
+  display: block;
+  width: 70px; height: 4px;
+  background: var(--accent);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+.who-we-are-content p {
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.75;
+  margin-bottom: 18px;
+  text-align: left;
+}
+.who-we-are-content strong { color: var(--primary); }
+.who-we-are-content .btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+[data-animate] {
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+[data-animate="fade-up"] { transform: translateY(40px); }
+[data-animate="fade-left"] { transform: translateX(40px); }
+[data-animate].animate-in {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .founder-img-card { width: 260px; height: 320px; }
+  .founder-name { font-size: 1.9rem; }
+  .who-title { font-size: 1.6rem; }
+  .who-we-are-content p { text-align: center; }
 }
