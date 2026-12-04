@@ -346,12 +346,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
   botChar.addEventListener("click", function (e) {
     e.stopPropagation();
-    chatWin.classList.add("active");
-    if (bubble) bubble.style.display = "none";
+    const isActive = chatWin.classList.contains("active");
+    if (isActive) {
+      chatWin.classList.remove("active");
+      if (bubble) bubble.style.display = "block";
+    } else {
+      chatWin.classList.add("active");
+      if (bubble) bubble.style.display = "none";
+      const msgs = document.getElementById("saathiMessages");
+      if (msgs && msgs.innerHTML.trim() === "") {
+        addSaathiMessage("Namaste! Main Saathi AI hoon — Har Zarurat Mein Aapke Saath. Main aapki kaise madad kar sakta hoon aaj?", "bot");
+      }
+    }
+  });
 
-    const msgs = document.getElementById("saathiMessages");
-    if (msgs && msgs.innerHTML.trim() === "") {
-      addSaathiMessage("Namaste! Main Saathi AI hoon — Har Zarurat Mein Aapke Saath. Main aapki kaise madad kar sakta hoon aaj?", "bot");
+  document.addEventListener("click", function (event) {
+    if (chatWin.classList.contains("active") &&
+        !chatWin.contains(event.target) &&
+        !botChar.contains(event.target)) {
+      chatWin.classList.remove("active");
+      if (bubble) bubble.style.display = "block";
     }
   });
 
@@ -710,7 +724,93 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => processBotResponse(text), 600);
   }
 
-  function processBotResponse(userText) {
+  let lastAICallTime = 0;
+  const aiCache = {};
+  const SAATHI_SYNONYMS = {
+    byaj: "interest",
+    kitna: "amount",
+    kagaz: "documents",
+    paisa: "loan",
+    bima: "insurance",
+    gaadi: "vehicle",
+    ghar: "home",
+    jaldi: "fast"
+  };
+
+  function sanitizeForAI(text) {
+    if (!text) return "";
+    let cleaned = String(text)
+      .replace(/<[^>]*>/g, "")
+      .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, "[email]")
+      .replace(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/gi, "[pan]")
+      .replace(/\b[A-Z]{4}0[A-Z0-9]{6}\b/gi, "[ifsc]")
+      .replace(/(?:\+91[\s-]?)?\b\d{10}\b/g, "[number]")
+      .replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, "[number]")
+      .replace(/\d{5,}/g, "[number]")
+      .replace(/\b(my name is|i am|i'm)\s+[a-zA-Z]+(?:\s+[a-zA-Z]+){0,2}/gi, "my name is [name]")
+      .replace(/\bmera\s+naam\s+[a-zA-Z\u0900-\u097F]+(?:\s+[a-zA-Z\u0900-\u097F]+){0,2}(?:\s+hai)?/gi, "my name is [name]")
+      .replace(/मेरा\s+नाम\s+[\u0900-\u097Fa-zA-Z]+(?:\s+[\u0900-\u097Fa-zA-Z]+){0,2}(?:\s+है)?/gi, "my name is [name]")
+      .trim();
+
+    if (cleaned.length > 300) {
+      cleaned = cleaned.slice(0, 300).trim();
+    }
+    return cleaned;
+  }
+
+  function showSaathiTyping() {
+    const box = document.getElementById("saathiMessages");
+    if (!box) return null;
+    const div = document.createElement("div");
+    div.className = "msg bot typing";
+    div.setAttribute("aria-label", "Saathi AI is typing");
+    div.innerHTML = "<span></span><span></span><span></span>";
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    return div;
+  }
+
+  function removeSaathiTyping(typingEl) {
+    if (typingEl && typingEl.parentNode) {
+      typingEl.parentNode.removeChild(typingEl);
+    }
+  }
+
+  async function callRealAI(sanitizedText) {
+    console.log("[Saathi AI] Sending to external API:", sanitizedText);
+    const systemPrompt =
+      "You are Saathi AI, assistant for Umang FinCare (Indian loan & insurance facilitator). Answer in the same language the user used (Hindi/Hinglish/English). Keep answers under 80 words. If unrelated to finance, answer briefly and redirect to loan/insurance help. Never ask for personal info.";
+
+    const combinedPrompt = `${systemPrompt}\n\nUser Question: ${sanitizedText}\nAnswer:`;
+    const url = `https://text.pollinations.ai/${encodeURIComponent(combinedPrompt)}`;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        signal: controller.signal
+      });
+
+      if (response.status === 402 || response.status === 429) {
+        return { error: "rate_limit" };
+      }
+
+      if (!response.ok) {
+        return null;
+      }
+
+      const replyText = (await response.text()).trim();
+      return replyText || null;
+    } catch (err) {
+      return null;
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+
+  async function processBotResponse(userText) {
     const lower = userText.toLowerCase();
     const isHindi = /[\u0900-\u097F]/.test(userText);
 
@@ -725,30 +825,105 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    const normalizedWords = lower
+      .replace(/[^\w\s\u0900-\u097F]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .split(" ")
+      .filter(Boolean)
+      .map(function (word) {
+        return Object.prototype.hasOwnProperty.call(SAATHI_SYNONYMS, word)
+          ? SAATHI_SYNONYMS[word]
+          : word;
+      });
+    const normalizedText = normalizedWords.join(" ");
+
     let matched = null;
     let bestScore = 0;
+    let bestKwLen = 0;
     for (const faq of faqData) {
       if (!faq || !Array.isArray(faq.keywords)) continue;
+      let faqBestScore = 0;
+      let faqBestKwLen = 0;
       for (const rawKw of faq.keywords) {
         const kw = String(rawKw).toLowerCase().trim();
         if (!kw) continue;
-        let isMatch = false;
+        let kwScore = 0;
         if (/^[\x00-\x7F]+$/.test(kw)) {
-          const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          const regex = new RegExp("\\b" + escaped + "\\b", "i");
-          isMatch = regex.test(lower);
+          const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const wordRegex = new RegExp("\\b" + escaped + "\\b", "i");
+          if (wordRegex.test(normalizedText)) {
+            kwScore += 10;
+          } else if (kw.length >= 5 && normalizedText.includes(kw)) {
+            kwScore += 5;
+          }
+          if (kwScore > 0 && new RegExp("^" + escaped + "(?:\\b|$)", "i").test(normalizedText)) {
+            kwScore += 3;
+          }
         } else {
-          isMatch = lower.includes(kw);
+          if (normalizedText.includes(kw)) {
+            kwScore += 10;
+            if (normalizedText.indexOf(kw) === 0) {
+              kwScore += 3;
+            }
+          }
         }
-        if (isMatch && kw.length > bestScore) {
-          bestScore = kw.length;
-          matched = isHindi ? faq.answer_hi : faq.answer_en;
+        if (kwScore > faqBestScore || (kwScore === faqBestScore && kw.length > faqBestKwLen)) {
+          faqBestScore = kwScore;
+          faqBestKwLen = kw.length;
         }
+      }
+      if (faqBestScore > bestScore || (faqBestScore > 0 && faqBestScore === bestScore && faqBestKwLen > bestKwLen)) {
+        bestScore = faqBestScore;
+        bestKwLen = faqBestKwLen;
+        matched = isHindi ? faq.answer_hi : faq.answer_en;
       }
     }
 
-    if (matched) {
+    if (bestScore > 0 && matched) {
       addSaathiMessage(matched, "bot");
+      return;
+    }
+
+    const hasEmail = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(userText);
+    const hasPhoneOrId = /(?:\+91[\s-]?)?[6-9]\d{9}\b|\b\d{10,12}\b|\b\d{4}[\s-]\d{4}[\s-]\d{4}\b|\b[A-Z]{5}[0-9]{4}[A-Z]\b|\b[A-Z]{4}0[A-Z0-9]{6}\b/i.test(userText);
+
+    if (hasEmail || hasPhoneOrId) {
+      addSaathiMessage("Aapki personal details safe hain. Hamari team aapse connect karne ke liye neeche form bharein.", "bot");
+      cbForm.style.display = "flex";
+      awaitingCallbackConfirmation = false;
+      return;
+    }
+
+    const sanitizedText = sanitizeForAI(userText);
+    if (!sanitizedText) {
+      cbForm.style.display = "flex";
+      return;
+    }
+
+    if (Object.prototype.hasOwnProperty.call(aiCache, sanitizedText)) {
+      addSaathiMessage(aiCache[sanitizedText], "bot");
+      return;
+    }
+
+    if (Date.now() - lastAICallTime < 3000) {
+      addSaathiMessage("Kripya 3 seconds baad try karein.", "bot");
+      return;
+    }
+
+    const typingEl = showSaathiTyping();
+    const aiResult = await callRealAI(sanitizedText);
+    lastAICallTime = Date.now();
+    removeSaathiTyping(typingEl);
+
+    if (aiResult && aiResult.error === "rate_limit") {
+      addSaathiMessage("AI abhi thoda busy hai, kripya 1 minute baad try karein.", "bot");
+      return;
+    }
+
+    if (typeof aiResult === "string") {
+      aiCache[sanitizedText] = aiResult;
+      addSaathiMessage(aiResult, "bot");
       return;
     }
 
@@ -809,4 +984,28 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
   }
+});
+
+
+/* ==========================================
+   10. SCROLL ANIMATION FOR ABOUT PAGE
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const animatedElements = document.querySelectorAll("[data-animate]");
+  if (animatedElements.length === 0) return;
+
+  if (!("IntersectionObserver" in window)) {
+    animatedElements.forEach(el => el.classList.add("animate-in"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate-in");
+      }
+    });
+  }, { threshold: 0.12 });
+
+  animatedElements.forEach(el => observer.observe(el));
 });
