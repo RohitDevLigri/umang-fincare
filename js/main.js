@@ -1009,3 +1009,100 @@ document.addEventListener("DOMContentLoaded", function () {
 
   animatedElements.forEach(el => observer.observe(el));
 });
+
+
+/* ==========================================
+   11. NEW MOBILE ADS SLIDER LOGIC
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const newSliderWrapper = document.getElementById("newAdsSliderWrapper");
+  const newSliderTrack = document.getElementById("newAdsSliderTrack");
+  const paginationContainer = document.getElementById("newAdsPagination");
+
+  if (!newSliderWrapper || !newSliderTrack || !paginationContainer) return;
+
+  const slides = Array.from(newSliderTrack.children);
+  const totalSlides = slides.length;
+  let currentIndex = 0;
+  let autoSlideTimer = null;
+
+  // Create Dots
+  slides.forEach((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = index === 0 ? "new-slider-dot active" : "new-slider-dot";
+    dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+    dot.addEventListener("click", () => {
+      goToSlide(index);
+      resetTimer();
+    });
+    paginationContainer.appendChild(dot);
+  });
+
+  const dots = Array.from(paginationContainer.children);
+
+  function goToSlide(index) {
+    if (index < 0) currentIndex = totalSlides - 1;
+    else if (index >= totalSlides) currentIndex = 0;
+    else currentIndex = index;
+
+    newSliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === currentIndex));
+  }
+
+  function startTimer() {
+    stopTimer();
+    autoSlideTimer = setInterval(() => {
+      goToSlide(currentIndex + 1);
+    }, 4000); // 4 seconds auto-slide
+  }
+
+  function stopTimer() {
+    if (autoSlideTimer) clearInterval(autoSlideTimer);
+  }
+
+  function resetTimer() {
+    stopTimer();
+    startTimer();
+  }
+
+  // Swipe Support (Touch)
+  let touchStartX = 0;
+  let touchCurrentX = 0;
+  let isSwiping = false;
+
+  newSliderWrapper.addEventListener("touchstart", (e) => {
+    stopTimer();
+    touchStartX = e.touches[0].clientX;
+    touchCurrentX = touchStartX;
+    isSwiping = true;
+    newSliderTrack.style.transition = "none";
+  }, { passive: true });
+
+  newSliderWrapper.addEventListener("touchmove", (e) => {
+    if (!isSwiping) return;
+    touchCurrentX = e.touches[0].clientX;
+    const diffX = touchCurrentX - touchStartX;
+    const percentOffset = (diffX / newSliderWrapper.offsetWidth) * 100;
+    newSliderTrack.style.transform = `translateX(${(-currentIndex * 100) + percentOffset}%)`;
+  }, { passive: true });
+
+  newSliderWrapper.addEventListener("touchend", () => {
+    if (!isSwiping) return;
+    isSwiping = false;
+    const diffX = touchCurrentX - touchStartX;
+    newSliderTrack.style.transition = "transform 0.4s ease-in-out";
+
+    if (diffX < -40) {
+      goToSlide(currentIndex + 1);
+    } else if (diffX > 40) {
+      goToSlide(currentIndex - 1);
+    } else {
+      goToSlide(currentIndex);
+    }
+    startTimer();
+  });
+
+  // Start auto slide
+  startTimer();
+});
