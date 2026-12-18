@@ -111,6 +111,33 @@
   </header>
 
   <main>
+    <!-- 0. CHECK VEHICLE INSURANCE FEATURE BANNER -->
+    <section class="insurance-feature-section" aria-label="Check Vehicle Insurance">
+      <div class="container">
+        <div class="insurance-feature-card">
+          <div class="insurance-feature-top">
+            <div class="insurance-feature-content">
+              <span class="insurance-feature-badge">CHECK VEHICLE INSURANCE</span>
+              <h2>Compare &amp; <strong>save upto 91%+</strong> on Vehicle insurance</h2>
+              <span class="insurance-feature-pill">&#9889; Get policy in 10 minutes^</span>
+            </div>
+            <div class="insurance-feature-media">
+              <img src="insurancebigab.png" alt="Check Vehicle Insurance with Umang FinCare"
+                class="insurance-feature-img">
+            </div>
+          </div>
+
+          <form class="insurance-check-form" id="vehicleCheckForm" action="quote-result.html" method="get" novalidate>
+            <input type="text" id="vehicleRegInput" name="vehicle" class="insurance-reg-input"
+              placeholder="Enter car number (eg. DL-10-CB-1234)" aria-label="Enter car or bike registration number"
+              autocomplete="off">
+            <p id="vehicleRegError" class="insurance-reg-error" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary insurance-feature-btn">Get Quote</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- HERO SECTION -->
     <section class="hero-section">
       <div class="container hero-inner">
@@ -310,6 +337,123 @@
       </svg>
     </button>
   </div>
+  <!-- ========================================== -->
+  <!-- 6-SECOND QUOTE PROCESSING OVERLAY -->
+  <!-- ========================================== -->
+  <div id="quoteLoadingOverlay" class="quote-loading-overlay" role="dialog" aria-modal="true" aria-labelledby="quoteLoadingHeading" aria-hidden="true">
+    <div class="quote-loading-card">
+      <div class="quote-loading-brand-header">
+        <span class="hdfc-style-brand-box quote-loading-brand-box">
+          <span class="brand-logo-square">
+            <img src="logo.png" alt="Umang FinCare Logo">
+          </span>
+          <span class="brand-name-rectangle">UMANG FINCARE</span>
+        </span>
+        <p class="quote-loading-welcome">Welcome to UmangFincare</p>
+      </div>
+
+      <div class="quote-loading-center">
+        <div id="quoteLoadingHeading" class="quote-loading-title">
+          Please wait
+          <span class="quote-loading-dots" aria-hidden="true">
+            <span>&bull;</span><span>&bull;</span><span>&bull;</span>
+          </span>
+        </div>
+        <p class="quote-loading-subtitle">Finding the best plans for you</p>
+      </div>
+
+      <div class="quote-loading-scene" aria-hidden="true">
+        <svg class="quote-skyline-svg" viewBox="0 0 600 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 100 V66 H24 V44 H48 V72 H64 V30 H96 V76 H112 V42 H144 V20 H170 V62 H194 V46 H224 V80 H248 V26 H286 V70 H306 V50 H340 V14 H370 V64 H398 V36 H430 V78 H454 V46 H484 V24 H516 V68 H544 V38 H576 V72 H600 V100 Z" fill="#94a3b8" opacity="0.22" />
+          <path d="M0 100 V78 H42 V56 H74 V82 H110 V48 H140 V78 H172 V54 H206 V84 H244 V44 H280 V80 H322 V60 H356 V38 H392 V82 H432 V56 H468 V84 H508 V46 H546 V76 H580 V62 H600 V100 Z" fill="#64748b" opacity="0.16" />
+        </svg>
+
+        <div class="quote-racer quote-racer-bike">
+          <div class="racer-speed-lines racer-speed-lines-blue">
+            <span></span><span></span><span></span>
+          </div>
+          <svg viewBox="0 0 150 76" width="112" height="57" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="76" cy="70" rx="52" ry="4" fill="#0f172a" opacity="0.14" />
+            <g class="racer-wheel">
+              <circle cx="34" cy="54" r="15" fill="#1e293b" />
+              <circle cx="34" cy="54" r="10" fill="#e2e8f0" />
+              <circle cx="34" cy="54" r="4" fill="#0284c7" />
+              <line x1="34" y1="44" x2="34" y2="64" stroke="#334155" stroke-width="2" />
+              <line x1="24" y1="54" x2="44" y2="54" stroke="#334155" stroke-width="2" />
+            </g>
+            <g class="racer-wheel">
+              <circle cx="118" cy="54" r="15" fill="#1e293b" />
+              <circle cx="118" cy="54" r="10" fill="#e2e8f0" />
+              <circle cx="118" cy="54" r="4" fill="#0284c7" />
+              <line x1="118" y1="44" x2="118" y2="64" stroke="#334155" stroke-width="2" />
+              <line x1="108" y1="54" x2="128" y2="54" stroke="#334155" stroke-width="2" />
+            </g>
+            <path d="M34 54 L68 50 L62 42 L26 48 Z" fill="#475569" />
+            <path d="M34 54 L76 48" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" />
+            <path d="M24 34 L58 34 L82 26 L116 32 L124 44 L96 52 L64 50 L44 40 Z" fill="#1e4b8f" />
+            <path d="M64 36 L114 34 L120 43 L92 48 L64 46 Z" fill="#0284c7" />
+            <path d="M98 28 L112 22 L118 32 Z" fill="#bae6fd" />
+            <line x1="102" y1="30" x2="118" y2="54" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round" />
+            <circle cx="80" cy="15" r="8" fill="#0f172a" />
+            <path d="M84 12 L90 15 L84 18 Z" fill="#38bdf8" />
+            <path d="M52 32 Q66 17 86 24 L98 30 L74 36 L58 46 L48 44 Z" fill="#1e293b" />
+            <polygon points="123,36 146,31 146,43 123,41" fill="#fde047" opacity="0.6" />
+          </svg>
+        </div>
+
+        <div class="quote-racer quote-racer-car">
+          <div class="racer-speed-lines racer-speed-lines-green">
+            <span></span><span></span><span></span>
+          </div>
+          <svg viewBox="0 0 180 76" width="134" height="57" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="90" cy="70" rx="76" ry="4" fill="#0f172a" opacity="0.16" />
+            <path d="M16 32 L30 32 L26 42 L18 42 Z" fill="#14532d" />
+            <rect x="10" y="29" width="22" height="4" rx="2" fill="#15803d" />
+            <path d="M18 44 Q22 36 44 35 L66 21 Q88 18 112 23 L136 35 Q162 37 166 47 L166 56 L16 56 Z" fill="#16a34a" />
+            <path d="M22 49 L162 49 L160 56 L20 56 Z" fill="#15803d" />
+            <path d="M36 44 L154 44" stroke="#86efac" stroke-width="2" stroke-linecap="round" />
+            <path d="M68 24 Q88 21 108 25 L128 35 L58 35 Z" fill="#0f172a" />
+            <path d="M72 25 L90 24 L92 34 L63 34 Z" fill="#38bdf8" opacity="0.45" />
+            <g class="racer-wheel">
+              <circle cx="44" cy="55" r="14" fill="#1e293b" />
+              <circle cx="44" cy="55" r="9" fill="#e2e8f0" />
+              <circle cx="44" cy="55" r="3.5" fill="#16a34a" />
+              <line x1="44" y1="46" x2="44" y2="64" stroke="#334155" stroke-width="2" />
+              <line x1="35" y1="55" x2="53" y2="55" stroke="#334155" stroke-width="2" />
+            </g>
+            <g class="racer-wheel">
+              <circle cx="138" cy="55" r="14" fill="#1e293b" />
+              <circle cx="138" cy="55" r="9" fill="#e2e8f0" />
+              <circle cx="138" cy="55" r="3.5" fill="#16a34a" />
+              <line x1="138" y1="46" x2="138" y2="64" stroke="#334155" stroke-width="2" />
+              <line x1="129" y1="55" x2="147" y2="55" stroke="#334155" stroke-width="2" />
+            </g>
+            <polygon points="164,43 180,38 180,49 164,47" fill="#fef08a" opacity="0.7" />
+          </svg>
+        </div>
+
+        <div class="quote-loading-road">
+          <div class="quote-road-dashes"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- INVALID VEHICLE NUMBER ERROR POPUP MODAL -->
+  <!-- ========================================== -->
+  <div id="invalidVehicleOverlay" class="invalid-vehicle-overlay" role="dialog" aria-modal="true" aria-labelledby="invalidVehicleHeading" aria-hidden="true">
+    <div class="invalid-vehicle-modal">
+      <div class="invalid-vehicle-icon" aria-hidden="true">!</div>
+      <h3 id="invalidVehicleHeading" class="invalid-vehicle-title">Invalid Car Number!</h3>
+      <div class="invalid-vehicle-alert">
+        Car registration number is invalid. Enter the correct car number or talk to our car insurance experts on <a href="tel:+919413834194" class="invalid-vehicle-phone">+91 9413834194</a>.
+      </div>
+      <button type="button" id="reenterVehicleBtn" class="btn invalid-vehicle-reenter-btn">Re-enter your car number</button>
+      <p class="invalid-vehicle-help">To get help from our car insurance advisor, call <a href="tel:+919413834194">+91 9413834194</a></p>
+    </div>
+  </div>
+
     <script src="js/main.js"></script>
 </body>
 </html>

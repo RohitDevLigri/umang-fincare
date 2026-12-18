@@ -1106,3 +1106,141 @@ document.addEventListener("DOMContentLoaded", function () {
   // Start auto slide
   startTimer();
 });
+
+/* ==========================================
+   12. VEHICLE INSURANCE CHECK & 6-SECOND QUOTE LOADER
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("vehicleCheckForm");
+  const input = document.getElementById("vehicleRegInput");
+  const errorEl = document.getElementById("vehicleRegError");
+  const overlay = document.getElementById("quoteLoadingOverlay");
+  const invalidOverlay = document.getElementById("invalidVehicleOverlay");
+  const reenterBtn = document.getElementById("reenterVehicleBtn");
+  let redirectTimer = null;
+
+  if (!form || !input) return;
+
+  const VALID_STATE_CODES = {
+    AP: 1, AR: 1, AS: 1, BR: 1, CG: 1, CH: 1, DD: 1, DL: 1, DN: 1,
+    GA: 1, GJ: 1, HR: 1, HP: 1, JK: 1, JH: 1, KA: 1, KL: 1, LA: 1,
+    LD: 1, MH: 1, ML: 1, MN: 1, MP: 1, MZ: 1, NL: 1, OD: 1, PB: 1,
+    PY: 1, RJ: 1, SK: 1, TN: 1, TR: 1, TS: 1, UK: 1, UP: 1, WB: 1,
+    AN: 1, BH: 1
+  };
+
+  function normalizeAndValidateVehicle(raw) {
+    const cleaned = raw.replace(/[\s-]+/g, "").toUpperCase();
+    if (!cleaned) return { valid: false, cleaned: "" };
+
+    const stdMatch = cleaned.match(/^([A-Z]{2})([0-9]{2})([A-HJ-NP-Z]{1,3})([0-9]{4})$/);
+    if (stdMatch) {
+      const state = stdMatch[1];
+      const rto = parseInt(stdMatch[2], 10);
+      const num = parseInt(stdMatch[4], 10);
+      if (VALID_STATE_CODES[state] && rto >= 1 && rto <= 99 && num >= 1 && num <= 9999) {
+        return { valid: true, cleaned: cleaned };
+      }
+      return { valid: false, cleaned: cleaned };
+    }
+
+    const bhMatch = cleaned.match(/^([0-9]{2})BH([0-9]{4})([A-HJ-NP-Z]{2})$/);
+    if (bhMatch) {
+      const bhNum = parseInt(bhMatch[2], 10);
+      if (bhNum >= 1 && bhNum <= 9999) {
+        return { valid: true, cleaned: cleaned };
+      }
+    }
+
+    return { valid: false, cleaned: cleaned };
+  }
+
+  function showInvalidPopup() {
+    input.classList.add("is-invalid");
+    if (errorEl) errorEl.textContent = "";
+    if (invalidOverlay) {
+      invalidOverlay.classList.add("active");
+      invalidOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (reenterBtn) reenterBtn.focus();
+    } else {
+      input.focus();
+    }
+  }
+
+  function closeInvalidPopup(focusInput) {
+    if (invalidOverlay) {
+      invalidOverlay.classList.remove("active");
+      invalidOverlay.setAttribute("aria-hidden", "true");
+    }
+    document.body.style.overflow = "";
+    if (focusInput) {
+      input.focus();
+      if (input.value) input.select();
+    }
+  }
+
+  if (reenterBtn) {
+    reenterBtn.addEventListener("click", function () {
+      closeInvalidPopup(true);
+    });
+  }
+
+  if (invalidOverlay) {
+    invalidOverlay.addEventListener("click", function (e) {
+      if (e.target === invalidOverlay) {
+        closeInvalidPopup(true);
+      }
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && invalidOverlay && invalidOverlay.classList.contains("active")) {
+      closeInvalidPopup(true);
+    }
+  });
+
+  window.addEventListener("pageshow", function () {
+    if (redirectTimer) {
+      clearTimeout(redirectTimer);
+      redirectTimer = null;
+    }
+    if (overlay) {
+      overlay.classList.remove("active");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    closeInvalidPopup(false);
+  });
+
+  input.addEventListener("input", function () {
+    this.value = this.value.toUpperCase();
+    if (errorEl) errorEl.textContent = "";
+    this.classList.remove("is-invalid");
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const rawVal = input.value.trim().toUpperCase();
+    input.value = rawVal;
+
+    const check = normalizeAndValidateVehicle(rawVal);
+    if (!check.valid) {
+      showInvalidPopup();
+      return;
+    }
+
+    if (redirectTimer) return;
+    closeInvalidPopup(false);
+    input.classList.remove("is-invalid");
+
+    if (overlay) {
+      overlay.classList.add("active");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    redirectTimer = setTimeout(function () {
+      window.location.href = "quote-result.html?vehicle=" + encodeURIComponent(check.cleaned);
+    }, 6000);
+  });
+});
