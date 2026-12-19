@@ -5,19 +5,31 @@
 
 :root {
   --primary: #0f4c81;
-  --primary-dark: #0a365c;
+  --primary-dark: #072540;
+  --primary-deep: #06182c;
+  --primary-glow: rgba(15, 76, 129, 0.24);
   --accent: #16a34a;
   --accent-hover: #15803d;
+  --accent-neon: #22c55e;
+  --accent-glow: rgba(22, 163, 74, 0.32);
+  --tech-cyan: #0ea5e9;
+  --tech-gold: #f59e0b;
   --bg-light: #f8fafc;
   --white: #ffffff;
-  --text: #1f2937;
-  --muted: #6b7280;
-  --border: #e5e7eb;
-  --shadow-sm: 0 2px 8px rgba(15, 76, 129, 0.06);
-  --shadow-md: 0 10px 24px rgba(15, 76, 129, 0.11);
-  --shadow-header: 0 4px 16px rgba(0, 0, 0, 0.08);
-  --radius: 12px;
-  --transition: 0.22s ease;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, "Segoe UI", Roboto, -apple-system, sans-serif;
+  --shadow-sm: 0 4px 14px rgba(15, 76, 129, 0.06);
+  --shadow-md: 0 14px 34px rgba(15, 76, 129, 0.12);
+  --shadow-luxury: 0 22px 50px rgba(7, 37, 64, 0.14);
+  --shadow-header: 0 8px 28px rgba(7, 37, 64, 0.09);
+  --radius: 14px;
+  --radius-lg: 18px;
+  --transition: 0.24s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 /* ==========================================================================
@@ -37,12 +49,32 @@ html {
 }
 
 body {
-  font-family: system-ui, "Segoe UI", Roboto, -apple-system, sans-serif;
+  font-family: var(--font-body);
   color: var(--text);
   background-color: var(--white);
-  line-height: 1.55;
+  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .brand-name-rectangle, .founder-name {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+main {
+  animation: pageFadeSlide 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 a {
@@ -72,32 +104,56 @@ textarea {
    BUTTONS
    ========================================================================== */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 11px 22px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background: linear-gradient(135deg, var(--accent) 0%, #159444 100%);
   color: var(--white);
   border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.22);
+}
+
+.btn-primary::before,
+.btn-dark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::before,
+.btn-dark:hover::before {
+  left: 140%;
 }
 
 .btn-primary:hover {
-  background-color: var(--accent-hover);
+  background: linear-gradient(135deg, var(--accent-hover) 0%, #126d34 100%);
   border-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.3);
 }
 
 .btn-outline {
-  background-color: var(--white);
+  background-color: rgba(255, 255, 255, 0.92);
   color: var(--primary);
   border-color: var(--primary);
 }
@@ -105,17 +161,22 @@ textarea {
 .btn-outline:hover {
   background-color: var(--primary);
   color: var(--white);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.2);
 }
 
 .btn-dark {
-  background-color: var(--primary);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: var(--white);
   border-color: var(--primary);
+  box-shadow: 0 6px 18px rgba(15, 76, 129, 0.2);
 }
 
 .btn-dark:hover {
-  background-color: var(--primary-dark);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-deep) 100%);
   border-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 76, 129, 0.28);
 }
 
 /* ==========================================================================
@@ -125,18 +186,32 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: var(--white);
-  border-bottom: 1px solid var(--border);
-  transition: box-shadow var(--transition);
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(15, 76, 129, 0.1);
+  transition: box-shadow var(--transition), background-color var(--transition);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(15, 76, 129, 0.35), rgba(22, 163, 74, 0.45), rgba(14, 165, 233, 0.35), transparent);
+  pointer-events: none;
 }
 
 .site-header.scrolled {
+  background-color: rgba(255, 255, 255, 0.94);
   box-shadow: var(--shadow-header);
 }
 
 .header-top {
-  background-color: var(--white);
-  border-bottom: 1px solid var(--border);
+  background-color: transparent;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.75);
   padding: 10px 0;
 }
 
@@ -155,13 +230,21 @@ textarea {
 }
 
 .hdfc-style-brand-box {
+  position: relative;
   display: inline-flex;
   align-items: stretch;
   height: 44px;
   border: 2px solid #004c8f;
   background-color: #004c8f;
+  border-radius: 6px;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 76, 143, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 76, 143, 0.18);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.brand-lockup:hover .hdfc-style-brand-box {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(0, 76, 143, 0.25);
 }
 
 .brand-logo-square {
@@ -213,7 +296,7 @@ textarea {
 }
 
 .header-nav-bar {
-  background-color: var(--bg-light);
+  background-color: rgba(248, 250, 252, 0.72);
   position: relative;
 }
 
@@ -244,6 +327,7 @@ textarea {
 }
 
 .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -252,13 +336,31 @@ textarea {
   font-weight: 700;
   color: var(--text);
   letter-spacing: 0.02em;
-  border-radius: 6px;
+  border-radius: 8px;
   transition: color var(--transition), background-color var(--transition);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 8px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
 }
 
 .nav-link:hover {
   color: var(--primary);
-  background-color: #e8f1fa;
+  background-color: rgba(224, 242, 254, 0.65);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
 }
 
 .arrow {
@@ -323,10 +425,63 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
    NEW HERO SECTION (IMAGE + BUTTONS)
    ========================================================================== */
 .hero-section {
-  background-color: #f0f5fa;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 86% 24%, rgba(22, 163, 74, 0.12) 0%, transparent 42%),
+    linear-gradient(135deg, #f3f8ff 0%, #eef5fc 52%, #e8f2fd 100%);
   position: relative;
-  padding: 40px 0 0 0;
+  padding: 44px 0 0 0;
   overflow: hidden;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 140%;
+  background: radial-gradient(ellipse at center, rgba(14, 165, 233, 0.11) 0%, rgba(22, 163, 74, 0.06) 45%, transparent 70%);
+  animation: heroAuroraFloat 11s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes heroAuroraFloat {
+  0% {
+    transform: translate(-4%, -2%) scale(1);
+  }
+  100% {
+    transform: translate(5%, 4%) scale(1.06);
+  }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 44px;
+}
+
+.hero-inner h1 {
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 8px;
+  line-height: 1.18;
+}
+
+.hero-inner .hero-tagline {
+  font-size: 1.2rem;
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero-inner .hero-desc {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 1.04rem;
+  color: var(--text);
+  line-height: 1.65;
 }
 
 .hero-section::after {
@@ -419,13 +574,25 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
 }
 
 .section-heading {
+  position: relative;
   text-align: center;
-  max-width: 620px;
-  margin: 0 auto 32px;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.section-heading::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 3.5px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--tech-cyan), var(--accent));
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.28);
 }
 
 .section-heading h2 {
-  font-size: 1.75rem;
+  font-size: 1.9rem;
   font-weight: 800;
   color: var(--primary);
   margin-bottom: 6px;
@@ -433,7 +600,7 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
 
 .section-heading p {
   color: var(--muted);
-  font-size: 0.98rem;
+  font-size: 0.99rem;
 }
 
 .cards-grid-3 {
@@ -456,17 +623,34 @@ body.is-scrolling .nav-item.has-dropdown:hover .dropdown-menu {
 }
 
 .card {
-  background-color: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%);
+  border: 1px solid rgba(15, 76, 129, 0.12);
+  border-radius: var(--radius-lg);
   padding: 28px 24px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(14, 165, 233, 0.09), rgba(22, 163, 74, 0.05) 45%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-5px);
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: var(--shadow-luxury);
 }
 
 .trust-card {
@@ -943,16 +1127,50 @@ details.faq-item .faq-body {
    SIMPLIFIED 3-COLUMN FOOTER
    ========================================================================== */
 .site-footer {
-  background-color: #0b2948;
+  position: relative;
+  background: linear-gradient(180deg, #0a2540 0%, #051629 100%);
   color: #e2e8f0;
-  padding-top: 44px;
+  padding-top: 48px;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--tech-cyan), var(--accent-neon), var(--tech-gold), var(--primary));
+  background-size: 200% 100%;
+  animation: footerGlowBar 6s linear infinite;
+}
+
+@keyframes footerGlowBar {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1.1fr;
-  gap: 36px;
+  grid-template-columns: 1.35fr 0.85fr 0.95fr 0.85fr 1.15fr;
+  gap: 24px;
   padding-bottom: 32px;
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
 }
 
 .footer-brand {
@@ -3149,15 +3367,30 @@ details.faq-item .faq-body {
 }
 
 .insurance-feature-card {
+  position: relative;
   max-width: 760px;
   margin: 0 auto;
   padding: 18px 24px 20px;
-  border-radius: 16px;
-  background-color: #e8f0fe;
-  background-image: linear-gradient(135deg, #edf3fe 0%, #e4edfd 100%);
-  border: 1px solid #cfdefc;
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(135deg, rgba(240, 246, 255, 0.96) 0%, rgba(229, 238, 255, 0.95) 100%) padding-box,
+    linear-gradient(120deg, rgba(15, 76, 129, 0.35), rgba(14, 165, 233, 0.55), rgba(22, 163, 74, 0.55), rgba(15, 76, 129, 0.35)) border-box;
+  background-size: 100% 100%, 220% 220%;
+  animation: bannerBorderFlow 7s ease infinite;
+  box-shadow: 0 18px 42px rgba(15, 76, 129, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   overflow: hidden;
+}
+
+@keyframes bannerBorderFlow {
+  0%, 100% {
+    background-position: 0 0, 0% 50%;
+  }
+  50% {
+    background-position: 0 0, 100% 50%;
+  }
 }
 
 .insurance-feature-top {
@@ -4643,5 +4876,765 @@ details.faq-item .faq-body {
     max-width: 320px;
     padding: 13px 26px;
     font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   LUXURY FINTECH UPGRADE: STATS BAR, SCROLL REVEAL, TRUST BADGES & CONTACT
+   ========================================================================== */
+.fintech-stats-section {
+  padding: 28px 0 10px;
+  background: linear-gradient(180deg, rgba(240, 246, 255, 0.65) 0%, var(--white) 100%);
+}
+
+.fintech-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.fintech-stat-card {
+  position: relative;
+  padding: 20px 18px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(15, 76, 129, 0.12);
+  box-shadow: 0 10px 26px rgba(15, 76, 129, 0.07);
+  text-align: center;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  overflow: hidden;
+}
+
+.fintech-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--tech-cyan), var(--accent));
+}
+
+.fintech-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(22, 163, 74, 0.4);
+  box-shadow: var(--shadow-md);
+}
+
+.fintech-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.95rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--tech-cyan) 55%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.fintech-stat-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Scroll Reveal (Progressive Enhancement via JS) */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-ready.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating FAB Pulse Ring */
+.fab-main {
+  position: relative;
+}
+
+.fab-main::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(15, 76, 129, 0.35);
+  animation: fabPulseRing 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+.fab-container.active .fab-main::before {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes fabPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* Smooth Blur Image Reveal & Skeleton on Quote Result */
+.quote-result-frame.is-img-loading {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmerEffect 1.4s infinite;
+  min-height: 360px;
+}
+
+.quote-result-blur-img {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.quote-result-frame.is-img-loading .quote-result-blur-img {
+  opacity: 0;
+}
+
+/* Footer Trust Badges & Social Links */
+.footer-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.footer-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-trust-pill svg {
+  color: var(--accent-neon);
+  flex-shrink: 0;
+}
+
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.footer-social-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  transition: transform var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.footer-social-btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Contact Page Luxury Floating Form Fields */
+.contact-form-luxury .floating-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.contact-form-luxury .floating-control {
+  width: 100%;
+  padding: 20px 14px 8px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.96);
+  color: var(--text);
+  font-size: 0.96rem;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.contact-form-luxury .floating-label {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  pointer-events: none;
+  transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease;
+}
+
+.contact-form-luxury .floating-control:focus,
+.contact-form-luxury .floating-control:not(:placeholder-shown) {
+  background-color: var(--white);
+}
+
+.contact-form-luxury .floating-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+}
+
+.contact-form-luxury .floating-control:focus + .floating-label,
+.contact-form-luxury .floating-control:not(:placeholder-shown) + .floating-label,
+.contact-form-luxury select.floating-control + .floating-label {
+  top: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+  .fintech-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .fintech-stat-card {
+    padding: 16px 12px;
+  }
+
+  .fintech-stat-value {
+    font-size: 1.55rem;
+  }
+
+  .hero-inner h1 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  main,
+  .hero-section::before,
+  .hero-float-shape,
+  .site-footer::before,
+  .insurance-feature-card,
+  .fab-main,
+  .fab-main::before,
+  .btn-call,
+  .marquee-track,
+  .quote-glow-cta-btn {
+    animation: none !important;
+  }
+
+  .reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .claim-progress-fill,
+  .coverage-panel {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   INSURTECH TRUST STRIP, COVERAGE CLARITY, MINI ESTIMATOR & CLAIM TIMELINE
+   ========================================================================== */
+
+/* Subtle Hero Floating Background Shapes */
+.hero-float-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-float-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+  opacity: 0.45;
+  animation: floatShapeDrift 14s ease-in-out infinite alternate;
+}
+
+.hero-float-shape.shape-1 {
+  width: 180px;
+  height: 180px;
+  top: -40px;
+  right: 8%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, transparent 72%);
+}
+
+.hero-float-shape.shape-2 {
+  width: 130px;
+  height: 130px;
+  bottom: 18%;
+  left: 6%;
+  background: radial-gradient(circle, rgba(22, 163, 74, 0.14) 0%, transparent 72%);
+  animation-delay: -5s;
+}
+
+.hero-float-shape.shape-3 {
+  width: 90px;
+  height: 90px;
+  top: 22%;
+  left: 44%;
+  border-radius: 22px;
+  transform: rotate(22deg);
+  border: 1px solid rgba(15, 76, 129, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(14, 165, 233, 0.06));
+  animation-delay: -8s;
+}
+
+@keyframes floatShapeDrift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(14px, -16px, 0) rotate(12deg);
+  }
+}
+
+/* 1. Why Choose UmangFinCare Compact Trust Strip */
+.insurance-trust-strip-section {
+  padding: 18px 0 28px;
+  background: linear-gradient(180deg, rgba(240, 246, 255, 0.55) 0%, #ffffff 100%);
+}
+
+.ins-trust-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.ins-trust-header h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--primary-deep);
+}
+
+.ins-trust-sub {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent-hover);
+  background: rgba(22, 163, 74, 0.09);
+  border: 1px solid rgba(22, 163, 74, 0.22);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.ins-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.ins-trust-badge-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 15px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(15, 76, 129, 0.12);
+  box-shadow: 0 8px 22px rgba(15, 76, 129, 0.06);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.ins-trust-badge-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 14px 28px rgba(15, 76, 129, 0.11);
+}
+
+.ins-trust-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(15, 76, 129, 0.1), rgba(22, 163, 74, 0.12));
+  color: var(--primary);
+}
+
+.ins-trust-badge-card h3 {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--primary-deep);
+  margin-bottom: 2px;
+  line-height: 1.25;
+}
+
+.ins-trust-badge-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+/* 2. IRDAI 4-Layer Coverage Clarity Section */
+.coverage-clarity-section {
+  background: var(--bg-light);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.coverage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.coverage-tab-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 76, 129, 0.18);
+  background: var(--white);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.coverage-tab-btn:hover {
+  border-color: var(--primary);
+  background: #f0f6ff;
+}
+
+.coverage-tab-btn.active {
+  background: linear-gradient(135deg, var(--primary) 0%, #0b3a63 100%);
+  color: var(--white);
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(15, 76, 129, 0.22);
+}
+
+.coverage-panels-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.coverage-panel {
+  display: none;
+  background: var(--white);
+  border: 1px solid rgba(15, 76, 129, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.coverage-panel.active {
+  display: block;
+  animation: coverageFadeIn 0.28s ease;
+}
+
+@keyframes coverageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.coverage-layer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.coverage-layer-head h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.coverage-badge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.coverage-badge.mandatory {
+  background: #ecfdf5;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.coverage-badge.optional {
+  background: #eff6ff;
+  color: var(--primary);
+  border: 1px solid #bfdbfe;
+}
+
+.coverage-check-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 20px;
+}
+
+.coverage-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.coverage-check-list li svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* 3. Compact EMI / Premium Estimator Widget */
+.mini-estimator-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(15, 76, 129, 0.14);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-md);
+}
+
+.mini-estimator-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 26px;
+  align-items: center;
+}
+
+.mini-est-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mini-est-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.mini-est-field-head label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--primary-deep);
+}
+
+.mini-est-val-input {
+  width: 122px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #cbd5e1;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  text-align: right;
+  background: var(--bg-light);
+}
+
+.mini-est-val-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--white);
+}
+
+.mini-est-results {
+  background: linear-gradient(145deg, #0a2540 0%, #0f4c81 100%);
+  color: var(--white);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 14px 32px rgba(7, 37, 64, 0.22);
+}
+
+.mini-est-emi-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #bae6fd;
+  font-weight: 700;
+}
+
+.mini-est-emi-value {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #4ade80;
+  line-height: 1.15;
+  margin: 4px 0 14px;
+}
+
+.mini-est-breakdown {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.mini-est-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #e2e8f0;
+}
+
+.mini-est-row strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* 4. 4-Step Cashless Claim Process Timeline */
+.claim-timeline-track {
+  position: relative;
+  margin-top: 10px;
+}
+
+.claim-progress-line {
+  position: absolute;
+  top: 28px;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.claim-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--tech-cyan), var(--accent-neon));
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.claim-timeline-track.timeline-animated .claim-progress-fill {
+  width: 100%;
+}
+
+.claim-steps-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.claim-step-card {
+  background: var(--white);
+  border: 1px solid rgba(15, 76, 129, 0.12);
+  border-radius: 16px;
+  padding: 18px 16px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.claim-step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.claim-step-num {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.25);
+  border: 3px solid var(--white);
+}
+
+.claim-step-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary-deep);
+  margin-bottom: 6px;
+}
+
+.claim-step-card p {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* 5. Quote Result Crash Stage Subtle Polish */
+.crash-vehicle-svg {
+  filter: drop-shadow(0 8px 12px rgba(7, 37, 64, 0.38));
+}
+
+.crash-road-surface {
+  box-shadow: inset 0 6px 12px rgba(15, 23, 42, 0.35), 0 8px 20px rgba(7, 37, 64, 0.16);
+}
+
+@media (max-width: 960px) {
+  .ins-trust-grid,
+  .claim-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .claim-progress-line {
+    display: none;
+  }
+
+  .mini-estimator-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ins-trust-grid,
+  .claim-steps-grid,
+  .coverage-check-list {
+    grid-template-columns: 1fr;
+  }
+
+  .coverage-panel,
+  .mini-estimator-card {
+    padding: 18px 16px;
   }
 }

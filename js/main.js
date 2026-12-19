@@ -1244,3 +1244,253 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 6000);
   });
 });
+
+/* ==========================================
+   13. LUXURY UI ENHANCEMENTS (REVEAL, COUNTERS, CURSOR SPOTLIGHT)
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // A. Smooth Image Reveal / Skeleton for Quote Result Blur Image
+  const quoteBlurImg = document.querySelector(".quote-result-blur-img");
+  if (quoteBlurImg) {
+    const frame = quoteBlurImg.closest(".quote-result-frame");
+    if (frame && !quoteBlurImg.complete) {
+      frame.classList.add("is-img-loading");
+      const revealFrame = function () {
+        frame.classList.remove("is-img-loading");
+      };
+      quoteBlurImg.addEventListener("load", revealFrame, { once: true });
+      quoteBlurImg.addEventListener("error", revealFrame, { once: true });
+    }
+  }
+
+  // B. Scroll-Reveal Animations via IntersectionObserver
+  const revealTargets = document.querySelectorAll(
+    ".section-heading, .trust-card, .big-action-card, .fintech-stat-card, .ins-trust-badge-card, .mini-estimator-card, .claim-step-card, .process-step, details.faq-item, .cta-banner-inner"
+  );
+  if (!prefersReducedMotion && "IntersectionObserver" in window && revealTargets.length) {
+    const revealObserver = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    revealTargets.forEach(function (el) {
+      el.classList.add("reveal-ready");
+      revealObserver.observe(el);
+    });
+  }
+
+  // C. Animated Stat Counters When in View
+  const statValues = document.querySelectorAll(".fintech-stat-value[data-count]");
+  if (statValues.length) {
+    function runCounter(el) {
+      if (el.dataset.counted === "1") return;
+      el.dataset.counted = "1";
+      const target = parseFloat(el.dataset.count) || 0;
+      const prefix = el.dataset.prefix || "";
+      const suffix = el.dataset.suffix || "";
+
+      if (prefersReducedMotion) {
+        el.textContent = prefix + target + suffix;
+        return;
+      }
+
+      const duration = 1100;
+      const startTime = performance.now();
+      function tick(now) {
+        const elapsed = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - elapsed, 3);
+        const current = Math.round(target * eased);
+        el.textContent = prefix + current + suffix;
+        if (elapsed < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = prefix + target + suffix;
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const counterObserver = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              runCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      statValues.forEach(function (el) {
+        counterObserver.observe(el);
+      });
+    } else {
+      statValues.forEach(runCounter);
+    }
+  }
+
+  // D. Subtle Radial Spotlight Following Desktop Pointer on Cards
+  if (!prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener(
+      "pointermove",
+      function (e) {
+        const card = e.target.closest ? e.target.closest(".card") : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", e.clientX - rect.left + "px");
+        card.style.setProperty("--my", e.clientY - rect.top + "px");
+      },
+      { passive: true }
+    );
+  }
+});
+
+/* ==========================================
+   14. COVERAGE CLARITY TABS, MINI ESTIMATOR & CLAIM TIMELINE
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. IRDAI 4-Layer Coverage Tabs
+  const coverageTabGroups = document.querySelectorAll("[data-coverage-tabs]");
+  coverageTabGroups.forEach(function (group) {
+    const buttons = group.querySelectorAll(".coverage-tab-btn");
+    const panels = group.querySelectorAll(".coverage-panel");
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const target = btn.getAttribute("data-coverage-target");
+        buttons.forEach(function (b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        panels.forEach(function (p) {
+          p.classList.remove("active");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        const activePanel = group.querySelector('[data-coverage-panel="' + target + '"]');
+        if (activePanel) activePanel.classList.add("active");
+      });
+    });
+  });
+
+  // 2. Compact EMI / Premium Estimator Widget (Scoped via data-* to avoid ID clashes)
+  const estimators = document.querySelectorAll("[data-mini-estimator]");
+  function formatINRCompact(val) {
+    return "₹" + Math.round(val).toLocaleString("en-IN");
+  }
+
+  estimators.forEach(function (est) {
+    const amtRange = est.querySelector('[data-est-range="amount"]');
+    const amtNum = est.querySelector('[data-est-num="amount"]');
+    const rateRange = est.querySelector('[data-est-range="rate"]');
+    const rateNum = est.querySelector('[data-est-num="rate"]');
+    const tenureRange = est.querySelector('[data-est-range="tenure"]');
+    const tenureNum = est.querySelector('[data-est-num="tenure"]');
+
+    const outEmi = est.querySelector('[data-est-out="emi"]');
+    const outInterest = est.querySelector('[data-est-out="interest"]');
+    const outTotal = est.querySelector('[data-est-out="total"]');
+    const outCover = est.querySelector('[data-est-out="cover"]');
+
+    if (!amtRange || !rateRange || !tenureRange || !outEmi) return;
+
+    function clampNum(v, min, max) {
+      if (isNaN(v)) return min;
+      return Math.min(Math.max(v, min), max);
+    }
+
+    function recalc() {
+      const P = parseFloat(amtRange.value) || 0;
+      const annualRate = parseFloat(rateRange.value) || 0;
+      const n = parseInt(tenureRange.value, 10) || 1;
+      const r = annualRate / 12 / 100;
+
+      let emi = 0;
+      let total = 0;
+      let interest = 0;
+
+      if (P > 0 && n > 0) {
+        if (r === 0) {
+          emi = P / n;
+          total = P;
+          interest = 0;
+        } else {
+          const factor = Math.pow(1 + r, n);
+          emi = (P * r * factor) / (factor - 1);
+          total = emi * n;
+          interest = total - P;
+        }
+      }
+
+      outEmi.textContent = formatINRCompact(emi);
+      if (outInterest) outInterest.textContent = formatINRCompact(interest);
+      if (outTotal) outTotal.textContent = formatINRCompact(total);
+      if (outCover) {
+        const indicativeCover = Math.max(950, P * 0.022);
+        outCover.textContent = formatINRCompact(indicativeCover) + "/yr";
+      }
+    }
+
+    function syncPair(rangeEl, numEl) {
+      if (!rangeEl || !numEl) return;
+      rangeEl.addEventListener("input", function () {
+        numEl.value = rangeEl.value;
+        recalc();
+      });
+      numEl.addEventListener("input", function () {
+        const val = parseFloat(numEl.value);
+        if (!isNaN(val)) {
+          rangeEl.value = clampNum(val, parseFloat(rangeEl.min), parseFloat(rangeEl.max));
+          recalc();
+        }
+      });
+      numEl.addEventListener("change", function () {
+        const clamped = clampNum(parseFloat(numEl.value), parseFloat(rangeEl.min), parseFloat(rangeEl.max));
+        numEl.value = clamped;
+        rangeEl.value = clamped;
+        recalc();
+      });
+    }
+
+    syncPair(amtRange, amtNum);
+    syncPair(rateRange, rateNum);
+    syncPair(tenureRange, tenureNum);
+    recalc();
+  });
+
+  // 3. 4-Step Cashless Claim Timeline Animated Progress Bar on Scroll
+  const timelineTracks = document.querySelectorAll(".claim-timeline-track");
+  if (timelineTracks.length) {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      timelineTracks.forEach(function (t) {
+        t.classList.add("timeline-animated");
+      });
+    } else {
+      const timelineObs = new IntersectionObserver(
+        function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("timeline-animated");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      timelineTracks.forEach(function (t) {
+        timelineObs.observe(t);
+      });
+    }
+  }
+});

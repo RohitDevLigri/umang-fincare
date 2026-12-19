@@ -13,6 +13,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://umang-fincare.onrender.com/contact.html">
   <meta property="og:image" content="https://umang-fincare.onrender.com/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -201,6 +204,11 @@
   <main>
     <!-- HERO SECTION -->
     <section class="hero-section">
+      <div class="hero-float-shapes" aria-hidden="true">
+        <span class="hero-float-shape shape-1"></span>
+        <span class="hero-float-shape shape-2"></span>
+        <span class="hero-float-shape shape-3"></span>
+      </div>
       <div class="container hero-inner">
         <h1>Contact Us - Hum Aapki Madad Ke Liye Taiyar Hain</h1>
         <p class="hero-tagline">Har Zarurat Mein Aapke Saath</p>
@@ -217,34 +225,33 @@
             <h2 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 6px;">Send Us an Enquiry</h2>
             <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 20px;">Fill in your details and we will get back to you promptly.</p>
 
-            <form action="https://api.web3forms.com/submit" method="POST" id="enquiryForm" novalidate>
+            <form action="https://api.web3forms.com/submit" method="POST" id="enquiryForm" class="contact-form-luxury" novalidate>
               <!-- Web3Forms Hidden Inputs -->
               <input type="hidden" name="access_key" value="593e056c-657f-4e15-aecc-515febafd6b3">
               <input type="hidden" name="subject" value="New Enquiry from Website">
               <input type="hidden" name="redirect" id="redirectUrl" value="thank-you.html">
               <input type="checkbox" name="botcheck" value="" style="display: none;" tabindex="-1" autocomplete="off">
 
-              <div class="form-group">
-                <label class="form-label" for="fullName">Full Name *</label>
-                <input type="text" id="fullName" name="name" class="form-control" placeholder="Enter your full name" required>
+              <div class="form-group floating-group">
+                <input type="text" id="fullName" name="name" class="form-control floating-control" placeholder=" " required>
+                <label class="form-label floating-label" for="fullName">Full Name *</label>
                 <span class="error-msg" id="nameError"></span>
               </div>
 
-              <div class="form-group">
-  <label class="form-label" for="phone"> Phone Number *</label>
-  <input type="tel" id="phone" name="phone" class="form-control" required pattern="[6-9]{1}[0-9]{9}" maxlength="10" title="Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." placeholder="e.g., 9876543210">
-  <small id="phoneError" style="color: #dc2626; display: none; margin-top: 5px; font-weight: 600;">Please enter a valid 10-digit mobile number.</small>
-</div>
+              <div class="form-group floating-group">
+                <input type="tel" id="phone" name="phone" class="form-control floating-control" required pattern="[6-9]{1}[0-9]{9}" maxlength="10" title="Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9." placeholder=" ">
+                <label class="form-label floating-label" for="phone">Phone Number *</label>
+                <small id="phoneError" style="color: #dc2626; display: none; margin-top: 5px; font-weight: 600;">Please enter a valid 10-digit mobile number.</small>
+              </div>
 
-              <div class="form-group">
-                <label class="form-label" for="email">Email *</label>
-                <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required>
+              <div class="form-group floating-group">
+                <input type="email" id="email" name="email" class="form-control floating-control" placeholder=" " required>
+                <label class="form-label floating-label" for="email">Email *</label>
                 <span class="error-msg" id="emailError"></span>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="product">Product Interested In</label>
-                <select id="product" name="product" class="form-control">
+              <div class="form-group floating-group">
+                <select id="product" name="product" class="form-control floating-control">
                   <option value="Home Loan">Home Loan</option>
                   <option value="Personal Loan">Personal Loan</option>
                   <option value="Vehicle Loan">Vehicle Loan</option>
@@ -252,14 +259,15 @@
                   <option value="Four-Wheeler Insurance">Four-Wheeler Insurance</option>
                   <option value="Other">Other</option>
                 </select>
+                <label class="form-label floating-label" for="product">Product Interested In</label>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="message">Message</label>
-                <textarea id="message" name="message" class="form-control" rows="4" placeholder="Tell us your loan amount, vehicle details, or any specific question..."></textarea>
+              <div class="form-group floating-group">
+                <textarea id="message" name="message" class="form-control floating-control" rows="4" placeholder=" "></textarea>
+                <label class="form-label floating-label" for="message">Message (Loan amount, vehicle number, or question)</label>
               </div>
 
-              <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; padding: 13px 20px; font-size: 1rem;">
+              <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; padding: 14px 20px; font-size: 1rem;">
                 Submit Enquiry
               </button>
 
@@ -315,13 +323,51 @@
         </div>
       </div>
     </section>
+
+    <!-- 4-STEP CASHLESS CLAIM PROCESS TIMELINE -->
+    <section class="section section-light claim-timeline-section" id="claim-process">
+      <div class="container">
+        <div class="section-heading">
+          <h2>4-Step Cashless Claim Process</h2>
+          <p>Simple, transparent claim support from accident intimation to cashless workshop settlement.</p>
+        </div>
+
+        <div class="claim-timeline-track">
+          <div class="claim-progress-line" aria-hidden="true">
+            <div class="claim-progress-fill"></div>
+          </div>
+          <div class="claim-steps-grid">
+            <div class="claim-step-card">
+              <div class="claim-step-num">1</div>
+              <h3>Notify Insurer</h3>
+              <p>Reach the 24x7 toll-free helpline or Umang FinCare support immediately to register claim.</p>
+            </div>
+            <div class="claim-step-card">
+              <div class="claim-step-num">2</div>
+              <h3>Documentation &amp; Survey</h3>
+              <p>Share RC, Driving Licence, and policy copy for fast digital or physical damage survey.</p>
+            </div>
+            <div class="claim-step-card">
+              <div class="claim-step-num">3</div>
+              <h3>Repair at Network Garage</h3>
+              <p>Drop your vehicle at any authorized cashless garage for genuine spare parts repair.</p>
+            </div>
+            <div class="claim-step-card">
+              <div class="claim-step-num">4</div>
+              <h3>Cashless Settlement</h3>
+              <p>Insurer pays approved repair bills directly to the garage while you drive home stress-free.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- 3-COLUMN FOOTER (EXACT SAME AS INDEX.HTML) -->
    <footer class="site-footer">
     <div class="container footer-grid">
-      <!-- Col 1: Logo + Brand + Tagline -->
-      <div class="footer-col">
+      <!-- Col 1: Logo + Brand + Trust Signals -->
+      <div class="footer-col footer-brand-col">
         <h3 class="footer-brand">
           <span class="hdfc-style-brand-box">
             <span class="brand-logo-square">
@@ -331,27 +377,75 @@
           </span>
         </h3>
         <p class="footer-tagline">Har Zarurat Mein Aapke Saath</p>
+        <div class="footer-trust-strip" aria-label="Security and Regulatory Trust Signals">
+          <span class="footer-trust-pill">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            IRDAI &amp; RBI Partners
+          </span>
+          <span class="footer-trust-pill">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg>
+            SSL Encrypted
+          </span>
+          <span class="footer-trust-pill">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            Data Protection
+          </span>
+        </div>
       </div>
 
-      <!-- Col 2: Quick Links (Only 4) -->
+      <!-- Col 2: Products -->
       <div class="footer-col">
-        <h4>Quick Links</h4>
+        <h4>Products</h4>
         <ul class="footer-links">
-          <li><a href="insurance.html">Insurance</a></li>
-          <li><a href="loans.html">Loans</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="two-wheeler-insurance.html">Two-Wheeler Insurance</a></li>
+          <li><a href="four-wheeler-insurance.html">Four-Wheeler Insurance</a></li>
+          <li><a href="personal-loan.html">Personal Loan</a></li>
+          <li><a href="home-loan.html">Home Loan</a></li>
+          <li><a href="vehicle-loan.html">Vehicle Loan</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Contact -->
+      <!-- Col 3: Claims & Tools -->
+      <div class="footer-col">
+        <h4>Claims &amp; Tools</h4>
+        <ul class="footer-links">
+          <li><a href="insurance.html#claim-process">Cashless Claim Process</a></li>
+          <li><a href="insurance.html#coverage-clarity">IRDAI Coverage Structure</a></li>
+          <li><a href="emi-calculator.html">EMI Calculator</a></li>
+          <li><a href="blog.html">Insurance &amp; Loan Guides</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: About -->
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About Umang FinCare</a></li>
+          <li><a href="why-us.html">Why Choose Us</a></li>
+          <li><a href="contact.html">Contact Advisor</a></li>
+          <li><a href="privacy-policy.html">Privacy &amp; Data Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 5: Contact -->
       <div class="footer-col">
         <h4>Contact</h4>
         <ul class="footer-contact">
           <li><strong>Phone:</strong> <a href="tel:+919413834194">+91 94138 34194</a></li>
           <li><strong>Email:</strong> <a href="mailto:Umangfincare@zohomail.in">Umangfincare@zohomail.in</a></li>
-          <li><strong>Founder :</strong> <span>Mr.Umang Sahu</span></li>
+          <li><strong>Office:</strong> <span>Newai, Tonk, RJ 304021</span></li>
         </ul>
+        <div class="footer-social-row" aria-label="Connect Directly">
+          <a href="tel:+919413834194" class="footer-social-btn" aria-label="Call Umang FinCare">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </a>
+          <a href="https://wa.me/919413834194" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="WhatsApp Umang FinCare">
+            <svg viewBox="0 0 32 32" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.2 28.8l6.584-1.726a12.74 12.74 0 0 0 6.22 1.612h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2z"/></svg>
+          </a>
+          <a href="mailto:Umangfincare@zohomail.in" class="footer-social-btn" aria-label="Email Umang FinCare">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -359,7 +453,7 @@
       <div class="container footer-bottom-inner">
         <a href="privacy-policy.html" class="privacy-link">Privacy Policy</a>
         <p class="disclaimer">
-          Umang FinCare is a loan and insurance facilitator. Final approval and terms depend on the respective bank or insurer. &copy; 2026 Umang FinCare.
+          Umang FinCare is a loan and insurance facilitator. Final approval, policy terms, and claim settlement depend on the respective bank, NBFC, or IRDAI-regulated insurer. &copy; 2026 Umang FinCare.
         </p>
       </div>
     </div>
@@ -397,5 +491,22 @@
   </div>
     <script src="js/main.js"></script>
     <script src="js/form.js"></script>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var veh = params.get("vehicle");
+        var msg = document.getElementById("message");
+        var prod = document.getElementById("product");
+        if (veh && veh.trim()) {
+          var clean = veh.trim().toUpperCase();
+          if (msg && !msg.value.trim()) {
+            msg.value = "Vehicle Insurance Quote Request for Registration No: " + clean;
+          }
+          if (prod && prod.querySelector('option[value="Four-Wheeler Insurance"]')) {
+            prod.value = "Four-Wheeler Insurance";
+          }
+        }
+      })();
+    </script>
 </body>
 </html>
