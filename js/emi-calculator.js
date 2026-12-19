@@ -55,7 +55,69 @@ document.addEventListener("DOMContentLoaded", function () {
     const interestOut = document.getElementById(config.prefix + "-interest");
     const totalOut = document.getElementById(config.prefix + "-total");
 
+    const principalPctEl = document.getElementById(config.prefix + "-principal-pct");
+    const interestPctEl = document.getElementById(config.prefix + "-interest-pct");
+    const ratioPrincipalBar = document.getElementById(config.prefix + "-ratio-principal");
+    const ratioInterestBar = document.getElementById(config.prefix + "-ratio-interest");
+    const highlightBox = emiOut ? emiOut.closest(".output-box") : null;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lastEmiValue = null;
+    let animFrameId = null;
+
+    function syncTrackFill(rangeEl) {
+      if (!rangeEl) return;
+      const min = parseFloat(rangeEl.min) || 0;
+      const max = parseFloat(rangeEl.max) || 100;
+      const val = parseFloat(rangeEl.value) || min;
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      rangeEl.style.setProperty("--range-pct", Math.max(0, Math.min(100, pct)).toFixed(2) + "%");
+    }
+
+    function animateEmiDisplay(targetEmi) {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (prefersReduced || lastEmiValue === null) {
+        emiOut.textContent = formatINR(targetEmi);
+        lastEmiValue = targetEmi;
+        return;
+      }
+
+      const startVal = lastEmiValue;
+      const diff = targetEmi - startVal;
+      if (Math.abs(diff) < 1) {
+        emiOut.textContent = formatINR(targetEmi);
+        lastEmiValue = targetEmi;
+        return;
+      }
+
+      const duration = 220;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = startVal + diff * eased;
+        emiOut.textContent = formatINR(current);
+        if (progress < 1) {
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          emiOut.textContent = formatINR(targetEmi);
+          lastEmiValue = targetEmi;
+        }
+      }
+      animFrameId = requestAnimationFrame(step);
+
+      if (highlightBox) {
+        highlightBox.classList.remove("is-updated");
+        void highlightBox.offsetWidth;
+        highlightBox.classList.add("is-updated");
+      }
+    }
+
     function updateOutputs() {
+      syncTrackFill(amountRange);
+      syncTrackFill(tenureRange);
+      syncTrackFill(rateRange);
+
       const P = parseFloat(amountRange.value);
       const tenureRaw = parseFloat(tenureRange.value);
       const n = config.tenureUnit === "years" ? tenureRaw * 12 : tenureRaw;
@@ -63,10 +125,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const result = calculateEMI(P, annualRate, n);
 
-      emiOut.textContent = formatINR(result.emi);
+      animateEmiDisplay(result.emi);
       principalOut.textContent = formatINR(result.principal);
       interestOut.textContent = formatINR(result.totalInterest);
       totalOut.textContent = formatINR(result.totalPayable);
+
+      const totalPay = result.totalPayable > 0 ? result.totalPayable : 1;
+      const prinPct = Math.round((result.principal / totalPay) * 100);
+      const intPct = Math.max(0, 100 - prinPct);
+      if (principalPctEl) principalPctEl.textContent = prinPct + "%";
+      if (interestPctEl) interestPctEl.textContent = intPct + "%";
+      if (ratioPrincipalBar) ratioPrincipalBar.style.width = prinPct + "%";
+      if (ratioInterestBar) ratioInterestBar.style.width = intPct + "%";
     }
 
     function bindPair(rangeEl, numEl) {

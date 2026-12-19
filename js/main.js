@@ -228,15 +228,32 @@ document.addEventListener("DOMContentLoaded", function () {
   const fabContainer = document.getElementById("fabContainer");
 
   if (fabMain && fabContainer) {
+    const botCharEl = document.getElementById("saathiBotCharacter");
+
+    function syncFabState(isOpen) {
+      if (botCharEl) {
+        botCharEl.classList.toggle("is-hidden-for-fab", isOpen);
+      }
+    }
+
     fabMain.addEventListener("click", function (e) {
       e.preventDefault();
-      e.stopPropagation(); 
+      e.stopPropagation();
+      const willOpen = !fabContainer.classList.contains("active");
       fabContainer.classList.toggle("active");
+      syncFabState(willOpen);
+      if (willOpen) {
+        const chatWin = document.getElementById("saathiChatWindow");
+        if (chatWin && chatWin.classList.contains("active")) {
+          chatWin.classList.remove("active");
+        }
+      }
     });
 
     document.addEventListener("click", function (e) {
       if (fabContainer.classList.contains("active") && !fabContainer.contains(e.target)) {
         fabContainer.classList.remove("active");
+        syncFabState(false);
       }
     });
   }
@@ -344,9 +361,16 @@ document.addEventListener("DOMContentLoaded", function () {
   const chatWin  = document.getElementById("saathiChatWindow");
   if (!botChar || !chatWin) return;
 
-  botChar.addEventListener("click", function (e) {
-    e.stopPropagation();
+  botChar.setAttribute("role", "button");
+  botChar.setAttribute("tabindex", "0");
+  botChar.setAttribute("aria-label", "Open Saathi AI Chat Assistant");
+
+  function toggleSaathiChat(e) {
+    if (e) e.stopPropagation();
     const isActive = chatWin.classList.contains("active");
+    const fabContainer = document.getElementById("fabContainer");
+    if (fabContainer) fabContainer.classList.remove("active");
+
     if (isActive) {
       chatWin.classList.remove("active");
       if (bubble) bubble.style.display = "block";
@@ -357,6 +381,15 @@ document.addEventListener("DOMContentLoaded", function () {
       if (msgs && msgs.innerHTML.trim() === "") {
         addSaathiMessage("Namaste! Main Saathi AI hoon — Har Zarurat Mein Aapke Saath. Main aapki kaise madad kar sakta hoon aaj?", "bot");
       }
+    }
+    syncSaathiMobileTuck();
+  }
+
+  botChar.addEventListener("click", toggleSaathiChat);
+  botChar.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      toggleSaathiChat(e);
     }
   });
 
@@ -380,6 +413,23 @@ document.addEventListener("DOMContentLoaded", function () {
   setTimeout(function () {
     if (bubble && bubble.style.display !== "none") bubble.textContent = "Kuch puchna hai? 🙋";
   }, 8000);
+
+  // Tuck mobile speech bubble cleanly during scroll so card text/buttons stay unobstructed
+  function syncSaathiMobileTuck() {
+    if (!window.matchMedia("(max-width: 768px)").matches) {
+      botChar.classList.remove("is-bubble-tucked");
+      return;
+    }
+    if (window.scrollY > 140 || chatWin.classList.contains("active")) {
+      botChar.classList.add("is-bubble-tucked");
+    } else {
+      botChar.classList.remove("is-bubble-tucked");
+    }
+  }
+
+  window.addEventListener("scroll", syncSaathiMobileTuck, { passive: true });
+  window.addEventListener("resize", syncSaathiMobileTuck, { passive: true });
+  syncSaathiMobileTuck();
 });
 
 /* ==========================================
@@ -1267,7 +1317,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // B. Scroll-Reveal Animations via IntersectionObserver
   const revealTargets = document.querySelectorAll(
-    ".section-heading, .trust-card, .big-action-card, .fintech-stat-card, .ins-trust-badge-card, .mini-estimator-card, .claim-step-card, .process-step, details.faq-item, .cta-banner-inner"
+    ".section-heading, .trust-card, .big-action-card, .fintech-stat-card, .ins-trust-badge-card, .loan-solution-card, .loan-eligibility-bar, .mini-estimator-card, .claim-step-card, .blog-article-card, .process-step, details.faq-item, .cta-banner-inner"
   );
   if (!prefersReducedMotion && "IntersectionObserver" in window && revealTargets.length) {
     const revealObserver = new IntersectionObserver(
@@ -1409,7 +1459,19 @@ document.addEventListener("DOMContentLoaded", function () {
       return Math.min(Math.max(v, min), max);
     }
 
+    function syncEstTrack(el) {
+      if (!el) return;
+      const min = parseFloat(el.min) || 0;
+      const max = parseFloat(el.max) || 100;
+      const val = parseFloat(el.value) || min;
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      el.style.setProperty("--range-pct", Math.max(0, Math.min(100, pct)).toFixed(2) + "%");
+    }
+
     function recalc() {
+      syncEstTrack(amtRange);
+      syncEstTrack(rateRange);
+      syncEstTrack(tenureRange);
       const P = parseFloat(amtRange.value) || 0;
       const annualRate = parseFloat(rateRange.value) || 0;
       const n = parseInt(tenureRange.value, 10) || 1;
@@ -1493,4 +1555,191 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
+});
+
+/* ==========================================
+   15. BLOG HUB CATEGORY FILTER & PAGINATION
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const filterBtns = document.querySelectorAll(".blog-filter-btn[data-blog-filter]");
+  const cards = Array.from(document.querySelectorAll(".blog-article-card[data-blog-cats]"));
+  const paginationWrap = document.getElementById("blogPagination");
+
+  if (!cards.length || !paginationWrap) return;
+
+  const perPage = 4;
+  let activeCategory = "all";
+  let currentPage = 1;
+
+  function getFilteredCards() {
+    if (activeCategory === "all") return cards;
+    return cards.filter(function (c) {
+      const cats = (c.getAttribute("data-blog-cats") || "").split(/\s+/);
+      return cats.indexOf(activeCategory) !== -1;
+    });
+  }
+
+  function renderBlogGrid() {
+    const filtered = getFilteredCards();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    const start = (currentPage - 1) * perPage;
+    const end = start + perPage;
+
+    cards.forEach(function (c) {
+      c.style.display = "none";
+    });
+
+    filtered.slice(start, end).forEach(function (c) {
+      c.style.display = "flex";
+    });
+
+    paginationWrap.innerHTML = "";
+    if (totalPages <= 1) return;
+
+    for (let p = 1; p <= totalPages; p++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "blog-page-btn" + (p === currentPage ? " active" : "");
+      btn.textContent = String(p);
+      btn.setAttribute("aria-label", "Page " + p);
+      btn.addEventListener("click", function () {
+        currentPage = p;
+        renderBlogGrid();
+        const hub = document.getElementById("blog-articles-hub");
+        if (hub) hub.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      paginationWrap.appendChild(btn);
+    }
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      activeCategory = btn.getAttribute("data-blog-filter") || "all";
+      currentPage = 1;
+      filterBtns.forEach(function (b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
+      renderBlogGrid();
+    });
+  });
+
+  renderBlogGrid();
+});
+
+/* ==========================================
+   16. MOBILE LOAN SOLUTIONS CAROUSEL DOTS SYNC + AUTO-SWIPE (MOBILE ONLY)
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const track = document.querySelector(".loan-solutions-grid");
+  const dotsWrap = document.getElementById("loanSwipeDots");
+  if (!track || !dotsWrap) return;
+
+  const cards = Array.from(track.querySelectorAll(".loan-solution-card"));
+  if (!cards.length) return;
+
+  const mobileQuery = window.matchMedia("(max-width: 768px)");
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeIndex = 0;
+  let autoSwipeTimer = null;
+  let resumeTimer = null;
+
+  function setDotActive(index) {
+    activeIndex = ((index % cards.length) + cards.length) % cards.length;
+    dots.forEach(function (d, i) {
+      d.classList.toggle("active", i === activeIndex);
+    });
+  }
+
+  function scrollToCard(index) {
+    if (!mobileQuery.matches) return;
+    const targetIdx = ((index % cards.length) + cards.length) % cards.length;
+    const targetCard = cards[targetIdx];
+    setDotActive(targetIdx);
+    track.scrollTo({
+      left: targetCard.offsetLeft - track.offsetLeft,
+      behavior: "smooth"
+    });
+  }
+
+  function stopAutoSwipe() {
+    if (autoSwipeTimer) {
+      clearInterval(autoSwipeTimer);
+      autoSwipeTimer = null;
+    }
+    if (resumeTimer) {
+      clearTimeout(resumeTimer);
+      resumeTimer = null;
+    }
+  }
+
+  function startAutoSwipe() {
+    stopAutoSwipe();
+    if (!mobileQuery.matches || prefersReduced || cards.length < 2) return;
+    autoSwipeTimer = setInterval(function () {
+      scrollToCard(activeIndex + 1);
+    }, 3500);
+  }
+
+  function pauseAndScheduleResume() {
+    stopAutoSwipe();
+    if (!mobileQuery.matches || prefersReduced) return;
+    resumeTimer = setTimeout(function () {
+      startAutoSwipe();
+    }, 4500);
+  }
+
+  const dots = cards.map(function (_, idx) {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "loan-swipe-dot" + (idx === 0 ? " active" : "");
+    dot.setAttribute("aria-label", "View loan option " + (idx + 1));
+    dot.addEventListener("click", function () {
+      scrollToCard(idx);
+      pauseAndScheduleResume();
+    });
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
+
+  function updateActiveLoanDot() {
+    if (!mobileQuery.matches) return;
+    const scrollLeft = track.scrollLeft;
+    let closestIdx = 0;
+    let minDiff = Infinity;
+    cards.forEach(function (card, idx) {
+      const diff = Math.abs((card.offsetLeft - track.offsetLeft) - scrollLeft);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closestIdx = idx;
+      }
+    });
+    setDotActive(closestIdx);
+  }
+
+  track.addEventListener("scroll", updateActiveLoanDot, { passive: true });
+  track.addEventListener("touchstart", pauseAndScheduleResume, { passive: true });
+  track.addEventListener("touchend", pauseAndScheduleResume, { passive: true });
+  track.addEventListener("pointerdown", pauseAndScheduleResume, { passive: true });
+
+  function handleViewportChange() {
+    if (mobileQuery.matches) {
+      startAutoSwipe();
+    } else {
+      stopAutoSwipe();
+      track.scrollLeft = 0;
+    }
+  }
+
+  if (typeof mobileQuery.addEventListener === "function") {
+    mobileQuery.addEventListener("change", handleViewportChange);
+  } else {
+    window.addEventListener("resize", handleViewportChange, { passive: true });
+  }
+
+  startAutoSwipe();
 });
