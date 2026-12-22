@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
   <meta name="author" content="LIGREE">
-  <meta name="description" content="Why choose Umang FinCare in Tonk, Newai & Rajasthan? Compare multiple banks and IRDAI insurers with transparent guidance and zero consultation fees.">
-  <title>Why Choose Us | Umang FinCare Tonk, Rajasthan</title>
+  <meta name="description" content="Why choose Umang FinCare in Tonk, Newai & Rajasthan? Compare 25+ banks for Personal, Home, Business & Vehicle Loans plus 9+ IRDAI insurers with cashless claims & zero consultation fees.">
+  <title>Why Choose Us | Loans &amp; Insurance Experts - Umang FinCare Tonk</title>
   <link rel="icon" href="favicon.ico.png" type="image/png">
   <link rel="canonical" href="https://umang-fincare.onrender.com/why-us.html">
-  <meta property="og:title" content="Why Choose Us | Umang FinCare Tonk, Rajasthan">
-  <meta property="og:description" content="Transparent loan and motor insurance comparison across multiple Indian banks and insurers with dedicated guidance.">
+  <meta property="og:title" content="Why Choose Us | Loans & Insurance Experts - Umang FinCare Tonk">
+  <meta property="og:description" content="Compare 25+ banks for fast loans (Personal, Home, Business, Vehicle, MYSY/VKYUPY) and 9+ IRDAI insurers for motor, health & life cover with zero hidden fees.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://umang-fincare.onrender.com/why-us.html">
   <meta property="og:image" content="https://umang-fincare.onrender.com/logo.png">
@@ -20,43 +20,104 @@
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://umang-fincare.onrender.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Why Us", "item": "https://umang-fincare.onrender.com/why-us.html" }
-    ]
-  }
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://umang-fincare.onrender.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Why Us",
+          "item": "https://umang-fincare.onrender.com/why-us.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Umang FinCare charge any extra consultation fee for Loans or Insurance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Our loan eligibility check, bank comparison, Rajasthan youth scheme guidance, and insurance quote comparisons are 100% free with zero hidden charges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Loans and Insurance products can I compare at Umang FinCare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can compare Personal, Business, Home, Vehicle Loans, and Loans Against Insurance Policies across 25+ banks/NBFCs (plus MYSY/VKYUPY youth subsidy support), alongside Motor (Two & Four-Wheeler), Health, and Life Insurance across 9+ IRDAI insurers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you help applicants in Tonk & Rajasthan with CIBIL below 650?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We guide self-employed and non-salaried borrowers toward suitable NBFCs, co-applicant options, Gold Loans, Loan Against Property, or Loan Against Insurance Policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you provide cashless claim and VAHAN policy verification support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We guide customers on 10-minute digital policy issuance, VAHAN/mParivahan policy authenticity verification, NCB retention, and cashless garage claim settlement."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
   <style>
     .process-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 18px;
+      position: relative;
+      z-index: 1;
     }
 
     .process-step {
       background-color: var(--white);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(15, 76, 129, 0.14);
       border-top: 4px solid var(--accent);
       border-radius: var(--radius);
       padding: 22px 16px;
       text-align: center;
       box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .process-step:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
     }
 
     .step-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      background-color: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
       color: var(--white);
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       margin-bottom: 12px;
+      box-shadow: 0 6px 14px rgba(15, 76, 129, 0.22);
+      border: 3px solid var(--white);
     }
 
     .process-step h3 {
@@ -70,7 +131,17 @@
       color: var(--muted);
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 960px) {
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .why-process-timeline .claim-progress-line {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
       .process-grid {
         grid-template-columns: 1fr;
       }
@@ -79,7 +150,6 @@
 </head>
 <body>
 
-  <!-- STICKY 2-ROW HEADER -->
   <header class="site-header" id="siteHeader">
     <!-- Row 1: Logo + Brand Name + Mobile Action Buttons -->
     <div class="header-top">
@@ -121,8 +191,7 @@
               <ul class="dropdown-menu">
                 <li><a href="personal-loan.html">Personal Loan</a></li>
                 <li><a href="home-loan.html">Home Loan</a></li>
-                <li><a href="vehicle-loan.html">Vehicle Loan</a></li>
-                <li><a href="loans.html">All Loans</a></li>
+                <li><a href="vehicle-loan.html">Vehicle Loan</a></li>                <li><a href="loans.html">All Loans</a></li>
               </ul>
             </li>
 
@@ -162,115 +231,374 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
+    <!-- 1. LUXURY SPLIT HERO BANNER (LOAN + INSURANCE BALANCED) -->
     <section class="hero-section">
-      <div class="container hero-inner">
-        <h1>Why Choose Umang FinCare?</h1>
-        <p class="hero-tagline">Har Zarurat Mein Aapke Saath</p>
-        <p class="hero-desc">We simplify borrowing and insurance across India with honest comparisons, zero hidden charges, and dedicated human guidance.</p>
+      <div class="hero-float-shapes" aria-hidden="true">
+        <span class="hero-float-shape shape-1"></span>
+        <span class="hero-float-shape shape-2"></span>
+        <span class="hero-float-shape shape-3"></span>
+      </div>
+      <div class="container why-hero-shell">
+        <div class="why-hero-copy">
+          <h1>Why Choose Umang FinCare for Loans &amp; Insurance?</h1>
+          <p class="hero-tagline">Har Zarurat Mein Aapke Saath &bull; Tonk &rarr; Rajasthan &rarr; India</p>
+          <p class="hero-desc">Compare competitive <a href="loans.html" style="color:var(--primary);text-decoration:underline;font-weight:600;">Personal, Business, Home &amp; Vehicle Loans</a> (plus Rajasthan Youth Schemes like MYSY/VKYUPY) alongside <a href="insurance.html" style="color:var(--primary);text-decoration:underline;font-weight:600;">IRDAI-regulated Motor, Health &amp; Life Insurance</a> with zero hidden fees and dedicated local + pan-India human support.</p>
+          <div class="why-hero-cta-row">
+            <a href="contact.html" class="btn btn-primary">Get Free Consultation</a>
+            <a href="tel:+919413834194" class="btn btn-outline">Call +91 94138 34194</a>
+          </div>
+        </div>
+
+        <!-- Glassmorphic Loan & Policy Trust Scorecard -->
+        <div class="why-hero-scorecard">
+          <div class="why-scorecard-top">
+            <svg viewBox="0 0 64 64" width="54" height="54" xmlns="http://www.w3.org/2000/svg" aria-label="Verified Loan and Insurance Advisory Shield">
+              <defs>
+                <linearGradient id="whyShieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#0f4c81"/>
+                  <stop offset="100%" stop-color="#16a34a"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 4 L54 12 V30 C54 45 44 55 32 60 C20 55 10 45 10 30 V12 Z" fill="url(#whyShieldGrad)" opacity="0.14" stroke="url(#whyShieldGrad)" stroke-width="2.5"/>
+              <path d="M22 32 L29 39 L43 24" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <span class="ins-trust-sub" style="display:inline-block;margin-bottom:4px;">Loan &amp; Policy Advisory Desk</span>
+              <h2 style="font-size:1.15rem;color:var(--primary-deep);margin:0;">Fast Loans &amp; Cashless Protection</h2>
+            </div>
+          </div>
+
+          <div class="why-scorecard-list">
+            <div class="why-scorecard-item">
+              <strong>25+ Banks/NBFCs</strong>
+              <span>Personal, Home &amp; MSME Loans</span>
+            </div>
+            <div class="why-scorecard-item">
+              <strong>9+ IRDAI Insurers</strong>
+              <span>Motor, Health &amp; Life Plans</span>
+            </div>
+            <div class="why-scorecard-item">
+              <strong>Cashless Claims</strong>
+              <span>10-Min Issue &amp; Garage Support</span>
+            </div>
+            <div class="why-scorecard-item">
+              <strong>0% Extra Fees</strong>
+              <span>MYSY / Low CIBIL Guidance</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 6 REASON CARDS GRID -->
+    <!-- 2. TRUST & CREDIBILITY STRIP (LOANS + INSURANCE) -->
+    <section class="insurance-trust-strip-section" aria-label="Loan and Insurance Trust Credentials">
+      <div class="container">
+        <div class="ins-trust-header">
+          <h2>Certified Loan &amp; Insurance Platform</h2>
+          <span class="ins-trust-sub">Bank-Grade Clarity &amp; Policy Safety</span>
+        </div>
+        <div class="ins-trust-grid">
+          <div class="ins-trust-badge-card">
+            <div class="ins-trust-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <h3>IRDAI &amp; Bank Partners</h3>
+              <p>Compare 9+ general insurers (HDFC ERGO, ICICI Lombard) &amp; 25+ RBI-regulated lenders.</p>
+            </div>
+          </div>
+
+          <div class="ins-trust-badge-card">
+            <div class="ins-trust-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <h3>Zero Hidden Charges</h3>
+              <p>Transparent interest rates, policy IDV, NCB terms &amp; secure KYC data protection.</p>
+            </div>
+          </div>
+
+          <div class="ins-trust-badge-card">
+            <div class="ins-trust-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+              <h3>Loan &amp; Claim Settlement</h3>
+              <p>Dedicated sanction follow-ups plus 24x7 cashless network garage claim assistance.</p>
+            </div>
+          </div>
+
+          <div class="ins-trust-badge-card">
+            <div class="ins-trust-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h3>Fast Disbursal &amp; Policy</h3>
+              <p>10-minute digital bike/car insurance &amp; quick approvals including MYSY/VKYUPY schemes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ANIMATED IMPACT STATS COUNTERS -->
+    <section class="fintech-stats-section" aria-label="Loan and Insurance Track Record">
+      <div class="container">
+        <div class="fintech-stats-grid">
+          <div class="fintech-stat-card">
+            <div class="fintech-stat-value" data-count="1500" data-suffix="+">1500+</div>
+            <div class="fintech-stat-label">Loans &amp; Claims Assisted</div>
+          </div>
+          <div class="fintech-stat-card">
+            <div class="fintech-stat-value" data-count="25" data-suffix="+">25+</div>
+            <div class="fintech-stat-label">Bank &amp; NBFC Loan Partners</div>
+          </div>
+          <div class="fintech-stat-card">
+            <div class="fintech-stat-value" data-count="9" data-suffix="+">9+</div>
+            <div class="fintech-stat-label">IRDAI Insurers Compared</div>
+          </div>
+          <div class="fintech-stat-card">
+            <div class="fintech-stat-value" data-count="91" data-suffix="%+">91%+</div>
+            <div class="fintech-stat-label">Max Motor Cover Savings</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 6 REASONS FAMILIES TRUST US (UPGRADED WITH PREMIUM DUOTONE SVG ICONS) -->
     <section class="section">
       <div class="container">
         <div class="section-heading">
           <h2>6 Reasons Families Trust Us</h2>
-          <p>Built to save you time, money, and unnecessary paperwork.</p>
+          <p>Built to save you time, EMI cost, and paperwork across <a href="loans.html" style="color:var(--primary);text-decoration:underline;">Loans</a> and <a href="insurance.html" style="color:var(--primary);text-decoration:underline;">Insurance</a>.</p>
         </div>
 
         <div class="cards-grid-3">
           <div class="card trust-card">
-            <div class="trust-icon" aria-hidden="true">🔍</div>
+            <div class="why-trust-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" fill="rgba(22,163,74,0.14)"/><path d="m20 20-3.5-3.5"/><path d="m8.5 11 1.7 1.7 3.3-3.4" stroke="#16a34a"/></svg></div>
             <h3>Transparent</h3>
-            <p>Upfront clarity on interest rates, processing charges, insurance IDV, and add-ons with zero hidden surprises.</p>
+            <p>Upfront clarity on loan interest rates, processing charges, insurance IDV, and add-ons with zero hidden surprises.</p>
           </div>
 
           <div class="card trust-card">
-            <div class="trust-icon" aria-hidden="true">⚡</div>
+            <div class="why-trust-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2" fill="rgba(22,163,74,0.16)" stroke="#16a34a"/></svg></div>
             <h3>Fast Processing</h3>
-            <p>Digital application submission and proactive follow-ups to reduce sanction and policy issuance turnaround time.</p>
+            <p>Quick digital loan filing and 10-minute motor policy issuance with proactive lender and insurer follow-ups.</p>
           </div>
 
           <div class="card trust-card">
-            <div class="trust-icon" aria-hidden="true">🏛️</div>
+            <div class="why-trust-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3 3 8h18L12 3Z" fill="rgba(15,76,129,0.14)"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8" stroke="#16a34a"/></svg></div>
             <h3>Multiple Lenders</h3>
-            <p>Access and compare offers from multiple trusted banks, NBFCs, and general insurance providers in one place.</p>
+            <p>Compare Personal, Business, Home, Vehicle &amp; Policy Loans across 25+ banks alongside 9+ general insurers in one place.</p>
           </div>
 
           <div class="card trust-card">
-            <div class="trust-icon" aria-hidden="true">👤</div>
+            <div class="why-trust-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" fill="rgba(15,76,129,0.14)"/><path d="M5 20a7 7 0 0 1 14 0" stroke="#16a34a"/></svg></div>
             <h3>Personal Advisor</h3>
-            <p>Speak directly with a dedicated human advisor who understands your profile rather than automated bots.</p>
+            <p>Speak directly with a dedicated human advisor in Tonk &amp; pan-India who understands MYSY/VKYUPY, low CIBIL &amp; cover needs.</p>
           </div>
 
           <div class="card trust-card">
-            <div class="trust-icon" aria-hidden="true">📋</div>
+            <div class="why-trust-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" fill="rgba(15,76,129,0.1)"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4" stroke="#16a34a"/></svg></div>
             <h3>Documentation Help</h3>
-            <p>Step-by-step checklist verification so your file is complete and accurate before submission to the lender.</p>
+            <p>Step-by-step KYC, ITR, property chain &amp; RC checklist verification before filing so rejections stay low.</p>
           </div>
 
           <div class="card trust-card">
-            <div class="trust-icon" aria-hidden="true">🤝</div>
+            <div class="why-trust-icon-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(22,163,74,0.14)"/><path d="m9 12 2 2 4-4" stroke="#16a34a"/></svg></div>
             <h3>Post-Service Support</h3>
-            <p>Continued assistance even after disbursal or policy purchase—for renewals, endorsements, or claim guidance.</p>
+            <p>Continued Loan &amp; Policy Support after disbursal or purchase&mdash;from EMI balance transfers to NCB renewals &amp; cashless claims.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5-STEP PROCESS TIMELINE -->
-    <section class="section section-light">
+    <!-- 5. UMANG FINCARE VS TRADITIONAL BROKERS COMPARISON -->
+    <section class="section section-light" aria-label="Umang FinCare vs Traditional Brokers">
       <div class="container">
         <div class="section-heading">
-          <h2>Our 5-Step Process</h2>
-          <p>From your first question to final approval, every step is clear and guided.</p>
+          <h2>Umang FinCare vs Traditional Brokers</h2>
+          <p>Why families and business owners in Tonk, Newai &amp; Rajasthan trust our unified Loan + Insurance advisory.</p>
         </div>
 
-        <div class="process-grid">
-          <div class="process-step">
-            <div class="step-badge">1</div>
-            <h3>Enquiry</h3>
-            <p>Share your loan or insurance need online, by phone, or on WhatsApp.</p>
+        <div class="why-compare-grid">
+          <div class="why-compare-card why-compare-umang">
+            <span class="why-compare-badge">Umang FinCare Advantage</span>
+            <h3>Verified Loans, Policies &amp; Claims Under One Roof</h3>
+            <ul class="why-compare-list">
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#16a34a" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> <span><strong>Loan Variety + Competitive Rates:</strong> Compare <a href="personal-loan.html" style="color:var(--primary);text-decoration:underline;">Personal</a>, <a href="home-loan.html" style="color:var(--primary);text-decoration:underline;">Home</a>, <a href="vehicle-loan.html" style="color:var(--primary);text-decoration:underline;">Vehicle</a>, Business, <a href="blog-loan-against-insurance-policy.html" style="color:var(--primary);text-decoration:underline;">Loan Against Policy</a> &amp; MYSY/VKYUPY subsidies.</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#16a34a" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> <span><strong>9+ Insurer Choices:</strong> Side-by-side quotes across HDFC ERGO, ICICI Lombard &amp; top motor, health &amp; life plans.</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#16a34a" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> <span><strong>Local Tonk + Pan-India Reach:</strong> Doorstep/WhatsApp guidance in Tonk/Rajasthan with digital nationwide execution.</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#16a34a" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> <span><strong>Authentic Policy &amp; Sanction Checks:</strong> Verified VAHAN/IIB policies and direct bank KFS sanctions with zero hidden fees.</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#16a34a" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> <span><strong>End-to-End Loan &amp; Claim Support:</strong> Dedicated help for bank disbursals, cashless garage repairs &amp; Zero-Dep NCB renewals.</span></li>
+            </ul>
           </div>
 
-          <div class="process-step">
-            <div class="step-badge">2</div>
-            <h3>Consultation</h3>
-            <p>Our advisor reviews your eligibility, budget, and coverage goals.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="step-badge">3</div>
-            <h3>Comparison</h3>
-            <p>Compare interest rates, EMIs, and premiums across top providers.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="step-badge">4</div>
-            <h3>Application</h3>
-            <p>Submit verified documents smoothly with complete filing assistance.</p>
-          </div>
-
-          <div class="process-step">
-            <div class="step-badge">5</div>
-            <h3>Approval</h3>
-            <p>Receive timely sanction, loan disbursal, or instant policy issuance.</p>
+          <div class="why-compare-card why-compare-traditional">
+            <span class="why-compare-badge">Traditional Brokers</span>
+            <h3>Common Loan &amp; Insurance Gaps</h3>
+            <ul class="why-compare-list">
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#dc2626" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> <span>Locked to a single bank or insurer, missing lower EMIs or better IDV premiums.</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#dc2626" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> <span>Multiple blind loan submissions trigger hard CIBIL drops and avoidable rejections.</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#dc2626" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> <span>Zero awareness of Rajasthan Youth Subsidy schemes or Loan Against Insurance Policy options.</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#dc2626" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> <span>Risk of unverified policy receipts or hidden passenger/family cover exclusions.</span></li>
+              <li><svg viewBox="0 0 20 20" width="18" height="18" fill="#dc2626" aria-hidden="true" style="flex-shrink:0;margin-top:2px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg> <span>Minimal assistance after disbursal when cashless claims or balance transfers are needed.</span></li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA BANNER -->
+    <!-- 6. ANIMATED 5-STEP PROCESS TIMELINE -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our 5-Step Loan &amp; Policy Process</h2>
+          <p>From your first enquiry to loan disbursal or instant policy issuance, every step is guided clearly.</p>
+        </div>
+
+        <div class="why-process-timeline">
+          <div class="claim-progress-line" aria-hidden="true">
+            <div class="claim-progress-fill"></div>
+          </div>
+
+          <div class="process-grid">
+            <div class="process-step">
+              <div class="step-badge">1</div>
+              <h3>Share Requirement</h3>
+              <p>Tell us your Loan amount (Personal/Home/Business/Vehicle) or Insurance cover need on call or WhatsApp.</p>
+            </div>
+
+            <div class="process-step">
+              <div class="step-badge">2</div>
+              <h3>Compare Offers</h3>
+              <p>Review CIBIL eligibility, <a href="emi-calculator.html" style="color:var(--primary);text-decoration:underline;">EMI calculator</a> schedules, and 9+ insurer quotes.</p>
+            </div>
+
+            <div class="process-step">
+              <div class="step-badge">3</div>
+              <h3>Choose Best Plan</h3>
+              <p>Pick the lowest-cost bank/NBFC offer, youth scheme, or Zero-Dep / cashless policy tier.</p>
+            </div>
+
+            <div class="process-step">
+              <div class="step-badge">4</div>
+              <h3>Documentation &amp; KYC</h3>
+              <p>Digital or doorstep document check (PAN, Aadhaar, ITR/Salary, RC) to avoid delays.</p>
+            </div>
+
+            <div class="process-step">
+              <div class="step-badge">5</div>
+              <h3>Disbursal &amp; Support</h3>
+              <p>Timely loan credit or 10-minute policy PDF plus ongoing EMI, renewal &amp; claim support.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CUSTOMER TESTIMONIALS -->
+    <section class="section section-light" aria-label="Verified Customer Reviews">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Rated 5.0/5 by Families Across Rajasthan</h2>
+          <p>Real feedback on loans and motor insurance from Tonk, Newai, and Jaipur.</p>
+        </div>
+
+        <div class="why-reviews-grid">
+          <div class="card why-review-card">
+            <div>
+              <div class="why-review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="why-review-quote">&ldquo;Very easy process and helpful staff. Got clear loan comparison without running around multiple bank branches.&rdquo;</p>
+            </div>
+            <div class="why-review-author">
+              <strong>Ramesh Sharma</strong>
+              <span>Tonk, Rajasthan</span>
+            </div>
+          </div>
+
+          <div class="card why-review-card">
+            <div>
+              <div class="why-review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="why-review-quote">&ldquo;Umang FinCare made both my loan sanction and car insurance renewal completely stress-free with prompt WhatsApp updates.&rdquo;</p>
+            </div>
+            <div class="why-review-author">
+              <strong>Dinesh Verma</strong>
+              <span>Newai, Tonk</span>
+            </div>
+          </div>
+
+          <div class="card why-review-card">
+            <div>
+              <div class="why-review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="why-review-quote">&ldquo;Got my car loan approved within 2 days and received solid Zero-Dep &amp; cashless claim advice.&rdquo;</p>
+            </div>
+            <div class="why-review-author">
+              <strong>Kailash Choudhary</strong>
+              <span>Tonk, Rajasthan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FREQUENTLY ASKED QUESTIONS -->
+    <section class="section" id="why-faq">
+      <div class="container" style="max-width: 860px;">
+        <div class="section-heading">
+          <h2>Frequently Asked Questions</h2>
+          <p>Answers on Loans, Youth Schemes, IRDAI Motor Cover, Fraud Safety &amp; Cashless Claims.</p>
+        </div>
+
+        <details class="faq-item">
+          <summary>Does Umang FinCare charge any consultation fee for Loans or Insurance?</summary>
+          <div class="faq-body">
+            No. Consultation, bank EMI comparisons, Rajasthan youth subsidy info, and 9+ insurer quote comparisons are 100% free with zero hidden charges.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I get Loan options if my CIBIL is below 650 or I run a business without salary slips?</summary>
+          <div class="faq-body">
+            Yes. Explore <a href="blog-rajasthan-youth-loan-schemes.html" style="color:var(--primary);text-decoration:underline;">Rajasthan Youth Loan Schemes (MYSY/VKYUPY)</a>, <a href="blog-loan-against-insurance-policy.html" style="color:var(--primary);text-decoration:underline;">Loan Against Insurance Policy</a>, Gold Loans, Loan Against Property, or ITR/banking surrogate options via our <a href="loans.html" style="color:var(--primary);text-decoration:underline;">Loans Hub</a>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I stay safe from fake loans or unverified motor insurance policies?</summary>
+          <div class="faq-body">
+            Always verify motor policies directly on Parivahan, mParivahan, VAHAN, or IIB portals and read our <a href="blog-insurance-fraud-rajasthan.html" style="color:var(--primary);text-decoration:underline;">Insurance Fraud Awareness</a> &amp; <a href="blog-loan-fraud-rajasthan.html" style="color:var(--primary);text-decoration:underline;">Loan Fraud Safety</a> guides.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What are the 4 IRDAI layers in motor insurance coverage?</summary>
+          <div class="faq-body">
+            IRDAI's 4-layer structure (effective Dec 15, 2026) separates Third-Party Liability (Section I), Occupant/Pillion Liability (Section II &mdash; note it does not protect immediate family members without separate cover), Personal Accident Owner-Driver (Section III), and Own-Damage (Section IV). See <a href="insurance.html#coverage-clarity" style="color:var(--primary);text-decoration:underline;">Coverage Clarity</a>.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How fast do you process Loans and Motor Insurance Policies?</summary>
+          <div class="faq-body">
+            Two-wheeler and car insurance renewals issue digitally in ~10 minutes, while personal, auto, business, and home loan files move rapidly through our 25+ partner banks and NBFCs. Compare payments first on our <a href="emi-calculator.html" style="color:var(--primary);text-decoration:underline;">EMI Calculator</a>.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 9. STRONG DUAL CTA BANNER -->
     <section class="cta-banner">
       <div class="container cta-banner-inner">
-        <h2>Ready to experience hassle-free loan &amp; insurance assistance?</h2>
-        <a href="contact.html" class="btn btn-primary">Contact Us Today</a>
+        <h2>Looking for the best Loan rate or Insurance cover? Talk to an Expert today.</h2>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn-primary">Get Free Consultation</a>
+          <a href="tel:+919413834194" class="btn btn-outline">Call +91 94138 34194</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- 3-COLUMN FOOTER (EXACT SAME AS INDEX.HTML) -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top-brand-bar">
@@ -310,6 +638,7 @@
             <li><a href="personal-loan.html">Personal Loan</a></li>
             <li><a href="home-loan.html">Home Loan</a></li>
             <li><a href="vehicle-loan.html">Vehicle Loan</a></li>
+            <li><a href="blog-loan-against-insurance-policy.html">Loan Against Policy</a></li>
             <li><a href="loans.html">All Loan Solutions</a></li>
             <li><a href="emi-calculator.html">EMI Calculator</a></li>
           </ul>
@@ -356,7 +685,6 @@
             <li><a href="about.html">About Umang FinCare</a></li>
             <li><a href="why-us.html">Why Choose Us</a></li>
             <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="blog-loan-against-insurance-policy.html">Loan Against Policy</a></li>
           </ul>
         </div>
 
@@ -399,7 +727,6 @@
     </div>
   </footer>
 
- <!-- NEW FLOATING ACTION BUTTON (FAB) -->
   <div class="fab-container" id="fabContainer">
     <!-- Options (Hidden by default) -->
     <div class="fab-options">
@@ -429,6 +756,66 @@
       </svg>
     </button>
   </div>
-    <script src="js/main.js"></script>
+  
+<!-- ========================================== -->
+  <!-- SAATHI AI CHATBOT (LEFT SIDE) - NEW & CLEAN -->
+  <!-- ========================================== -->
+  <!-- AI Robot Icon (Left Side) -->
+  <div id="saathiBotCharacter" class="saathi-bot-char">
+    <div class="saathi-bubble" id="saathiBubble">Hello! 👋</div>
+    <div class="saathi-char-wrap">
+      <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-label="Saathi AI">
+        <line x1="60" y1="20" x2="60" y2="35" stroke="#0f4c81" stroke-width="4" />
+        <circle cx="60" cy="16" r="7" fill="#16a34a">
+          <animate attributeName="r" values="7;9;7" dur="1.5s" repeatCount="indefinite" />
+        </circle>
+        <rect x="25" y="35" width="70" height="55" rx="18" fill="#0f4c81" />
+        <rect x="35" y="45" width="50" height="35" rx="10" fill="#e0f2fe" />
+        <circle cx="48" cy="60" r="5" fill="#0f4c81">
+          <animate attributeName="cy" values="60;58;60" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="72" cy="60" r="5" fill="#0f4c81">
+          <animate attributeName="cy" values="60;58;60" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <path d="M48 72 Q60 80 72 72" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round" />
+        <rect x="35" y="95" width="50" height="35" rx="12" fill="#16a34a" />
+        <rect x="18" y="100" width="15" height="8" rx="4" fill="#0f4c81" />
+        <rect x="87" y="100" width="15" height="8" rx="4" fill="#0f4c81" />
+        <rect x="87" y="95" width="10" height="18" rx="5" fill="#0f4c81">
+          <animateTransform attributeName="transform" type="rotate" values="0 92 104; 20 92 104; -20 92 104; 0 92 104"
+            dur="1.2s" repeatCount="indefinite" />
+        </rect>
+      </svg>
+    </div>
+  </div>
+
+  <!-- AI Chat Window (Left Side) -->
+  <div id="saathiChatWindow" class="saathi-chat-window">
+    <div class="saathi-chat-header">
+      <span>Saathi AI</span>
+      <button id="saathiCloseBtn" aria-label="Close">×</button>
+    </div>
+    <div id="saathiMessages" class="saathi-messages"></div>
+    <div class="saathi-input-row">
+      <input type="text" id="saathiInput" placeholder="Apna sawaal likhein..." autocomplete="off">
+      <button id="saathiSendBtn">Send</button>
+    </div>
+    <div id="saathiCallbackForm" class="saathi-cb-form" style="display:none;">
+      <input type="text" id="cbName" placeholder="Your Name">
+      <input type="tel" id="cbPhone" placeholder="Mobile Number">
+      <input type="email" id="cbEmail" placeholder="Email">
+      <select id="cbProduct">
+        <option value="">Select Product</option>
+        <option>Home Loan</option>
+        <option>Personal Loan</option>
+        <option>Vehicle Loan</option>
+        <option>Business Loan</option>
+        <option>Insurance</option>
+      </select>
+      <textarea id="cbMessage" placeholder="Message (optional)"></textarea>
+      <button type="button" id="cbSubmitBtn">Submit Request</button>
+    </div>
+  </div>
+  <script src="js/main.js"></script>
 </body>
 </html>

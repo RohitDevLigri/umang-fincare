@@ -429,6 +429,112 @@
     <a href="contact.html" id="getQuotaBtn" class="btn quote-glow-cta-btn">GET QUOTA</a>
   </div>
 
+  
+<!-- ========================================== -->
+  <!-- FLOATING ACTION BUTTON (FAB) - RIGHT SIDE -->
+  <!-- ========================================== -->
+  <div class="fab-container" id="fabContainer">
+    <!-- Options (Hidden by default) -->
+    <div class="fab-options">
+      <!-- 1. Call -->
+      <a href="tel:+919413834194" class="fab-action call-action" aria-label="Call Us">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path
+            d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+        </svg>
+      </a>
+      <!-- 2. Email -->
+      <a href="mailto:Umangfincare@zohomail.in?subject=Enquiry%20from%20Website" class="fab-action mail-action"
+        aria-label="Email Us">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+          <path
+            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+      </a>
+      <!-- 3. WhatsApp -->
+      <a href="https://wa.me/919413834194" target="_blank" rel="noopener noreferrer" class="fab-action whatsapp-action"
+        aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" width="24" height="24" fill="currentColor">
+          <path
+            d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.2 28.8l6.584-1.726a12.74 12.74 0 0 0 6.22 1.612h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.326h-.004a10.58 10.58 0 0 1-5.394-1.476l-.386-.23-3.908 1.024 1.044-3.81-.252-.4a10.562 10.562 0 0 1-1.622-5.634c0-5.856 4.764-10.62 10.624-10.62 2.838 0 5.504 1.106 7.51 3.112a10.553 10.553 0 0 1 3.11 7.512c0 5.858-4.766 10.622-10.622 10.622zm5.826-7.954c-.32-.16-1.89-.932-2.182-1.038-.292-.106-.506-.16-.718.16-.214.32-.826 1.038-1.012 1.252-.186.214-.372.24-.692.08-.32-.16-1.35-.498-2.572-1.588-.95-.848-1.592-1.894-1.778-2.214-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.214-.32.32-.532.106-.214.054-.4-.026-.56-.08-.16-.718-1.732-.984-2.372-.26-.622-.524-.538-.718-.548l-.612-.01c-.214 0-.56.08-.852.4-.292.32-1.118 1.092-1.118 2.664s1.144 3.09 1.304 3.304c.16.214 2.252 3.438 5.456 4.822.762.328 1.356.526 1.82.672.766.244 1.462.21 2.012.128.614-.092 1.89-.772 2.156-1.518.266-.746.266-1.386.186-1.518-.08-.134-.292-.214-.612-.374z" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Main Button -->
+    <button class="fab-main" id="fabMain" aria-label="Contact Options">
+      <!-- Open Icon (Phone + Chat) -->
+      <svg class="icon-open" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+        <path
+          d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" />
+      </svg>
+      <!-- Close Icon (X) -->
+      <svg class="icon-close" viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+        <path
+          d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+      </svg>
+    </button>
+  </div>
+
+<!-- ========================================== -->
+  <!-- SAATHI AI CHATBOT (LEFT SIDE) - NEW & CLEAN -->
+  <!-- ========================================== -->
+  <!-- AI Robot Icon (Left Side) -->
+  <div id="saathiBotCharacter" class="saathi-bot-char">
+    <div class="saathi-bubble" id="saathiBubble">Hello! 👋</div>
+    <div class="saathi-char-wrap">
+      <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-label="Saathi AI">
+        <line x1="60" y1="20" x2="60" y2="35" stroke="#0f4c81" stroke-width="4" />
+        <circle cx="60" cy="16" r="7" fill="#16a34a">
+          <animate attributeName="r" values="7;9;7" dur="1.5s" repeatCount="indefinite" />
+        </circle>
+        <rect x="25" y="35" width="70" height="55" rx="18" fill="#0f4c81" />
+        <rect x="35" y="45" width="50" height="35" rx="10" fill="#e0f2fe" />
+        <circle cx="48" cy="60" r="5" fill="#0f4c81">
+          <animate attributeName="cy" values="60;58;60" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="72" cy="60" r="5" fill="#0f4c81">
+          <animate attributeName="cy" values="60;58;60" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <path d="M48 72 Q60 80 72 72" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round" />
+        <rect x="35" y="95" width="50" height="35" rx="12" fill="#16a34a" />
+        <rect x="18" y="100" width="15" height="8" rx="4" fill="#0f4c81" />
+        <rect x="87" y="100" width="15" height="8" rx="4" fill="#0f4c81" />
+        <rect x="87" y="95" width="10" height="18" rx="5" fill="#0f4c81">
+          <animateTransform attributeName="transform" type="rotate" values="0 92 104; 20 92 104; -20 92 104; 0 92 104"
+            dur="1.2s" repeatCount="indefinite" />
+        </rect>
+      </svg>
+    </div>
+  </div>
+
+  <!-- AI Chat Window (Left Side) -->
+  <div id="saathiChatWindow" class="saathi-chat-window">
+    <div class="saathi-chat-header">
+      <span>Saathi AI</span>
+      <button id="saathiCloseBtn" aria-label="Close">×</button>
+    </div>
+    <div id="saathiMessages" class="saathi-messages"></div>
+    <div class="saathi-input-row">
+      <input type="text" id="saathiInput" placeholder="Apna sawaal likhein..." autocomplete="off">
+      <button id="saathiSendBtn">Send</button>
+    </div>
+    <div id="saathiCallbackForm" class="saathi-cb-form" style="display:none;">
+      <input type="text" id="cbName" placeholder="Your Name">
+      <input type="tel" id="cbPhone" placeholder="Mobile Number">
+      <input type="email" id="cbEmail" placeholder="Email">
+      <select id="cbProduct">
+        <option value="">Select Product</option>
+        <option>Home Loan</option>
+        <option>Personal Loan</option>
+        <option>Vehicle Loan</option>
+        <option>Business Loan</option>
+        <option>Insurance</option>
+      </select>
+      <textarea id="cbMessage" placeholder="Message (optional)"></textarea>
+      <button type="button" id="cbSubmitBtn">Submit Request</button>
+    </div>
+  </div>
   <script src="js/main.js"></script>
   <script>
     (function () {

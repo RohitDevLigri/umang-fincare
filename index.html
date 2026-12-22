@@ -179,8 +179,7 @@
               <ul class="dropdown-menu">
                 <li><a href="personal-loan.html">Personal Loan</a></li>
                 <li><a href="home-loan.html">Home Loan</a></li>
-                <li><a href="vehicle-loan.html">Vehicle Loan</a></li>
-                <li><a href="loans.html">All Loans</a></li>
+                <li><a href="vehicle-loan.html">Vehicle Loan</a></li>                <li><a href="loans.html">All Loans</a></li>
               </ul>
             </li>
 
@@ -367,6 +366,31 @@
           <div class="loan-eligibility-actions">
             <a href="emi-calculator.html" class="btn btn-outline">Quick Eligibility &amp; EMI</a>
             <a href="contact.html" class="btn btn-primary">Apply Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- AUTO-PLAYING VIDEO AD: Car Loan Video Offer -->
+    <section class="section video-ad-section" aria-label="Car Loan Video Offer">
+      <div class="container">
+        <div class="video-ad-card">
+          <div class="video-ad-wrapper" data-video-ad>
+            <video class="video-ad-element" autoplay loop muted playsinline preload="metadata">
+              <source src="icicicarloan.mp4" type="video/mp4">
+            </video>
+            <span class="video-tap-hint" aria-hidden="true">Tap to unmute &#128266;</span>
+            <button type="button" class="video-sound-btn" aria-label="Toggle Car Loan Video Offer sound" aria-pressed="false">
+              <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg class="icon-unmuted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -678,12 +702,15 @@
           <img src="clientreviewsimg.png" alt="Client Reviews">
         </div>
 
-        <!-- Heading & Rating -->
-        <div class="section-heading" style="margin-bottom: 30px;">
+        <!-- Heading & Glassmorphic Rating Badge -->
+        <div class="section-heading" style="margin-bottom: 26px;">
           <h2>What our users say?</h2>
-          <div class="overall-rating">
-            <span class="stars">★★★★★</span>
-            <span class="rating-text">5.0/5</span>
+          <div class="review-rating-glass">
+            <div class="overall-rating">
+              <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-text" data-count-decimal="5.0" data-suffix="/5">5.0/5</span>
+            </div>
+            <span class="review-trust-caption">Based on Verified Customer Reviews Across Rajasthan</span>
           </div>
         </div>
 
@@ -787,14 +814,40 @@
           </div>
         </div>
 
+        <div class="review-pagination" id="reviewDots" aria-label="Review Slide Controls"></div>
       </div>
     </section>
-    <!-- WHY CHOOSE US (AUTO SLIDER) -->
+    <!-- AUTO-PLAYING VIDEO AD: Personal Loan Video Offer -->
+    <section class="section video-ad-section" aria-label="Personal Loan Video Offer">
+      <div class="container">
+        <div class="video-ad-card">
+          <div class="video-ad-wrapper" data-video-ad>
+            <video class="video-ad-element" autoplay loop muted playsinline preload="metadata">
+              <source src="icicipersonalloan.mp4" type="video/mp4">
+            </video>
+            <span class="video-tap-hint" aria-hidden="true">Tap to unmute &#128266;</span>
+            <button type="button" class="video-sound-btn" aria-label="Toggle Personal Loan Video Offer sound" aria-pressed="false">
+              <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg class="icon-unmuted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- WHY CHOOSE US (AUTO SLIDER - LOANS & INSURANCE BALANCED) -->
     <section class="why-us-section">
       <div class="container">
         <div class="section-heading">
           <h2>Why Choose Us</h2>
-          <p>Reliable guidance and fast execution for every financial milestone.</p>
+          <p>Trusted Loan &amp; Insurance comparisons across Tonk, Rajasthan &amp; India with fast approvals.</p>
         </div>
 
         <div class="why-us-wrapper">
@@ -809,8 +862,9 @@
                   <polyline points="9 12 11 14 15 10"></polyline>
                 </svg>
               </div>
-              <h3>Transparent Pricing</h3>
-              <p>Clear interest rates, policy terms, and fee breakdowns with zero hidden surprises.</p>
+              <span class="why-card-stat">0% Hidden Fees</span>
+              <h3>Transparent Rates &amp; Cover</h3>
+              <p>Clear bank interest rates, processing terms, IDV values, and policy add-ons with zero surprises.</p>
             </div>
 
             <!-- Card 2 -->
@@ -821,8 +875,9 @@
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                 </svg>
               </div>
-              <h3>Fast Processing</h3>
-              <p>Quick digital documentation and active lender coordination for timely approvals.</p>
+              <span class="why-card-stat">Fast Loans &bull; 10-Min Policy</span>
+              <h3>Speedy Disbursal &amp; Issue</h3>
+              <p>Rapid Personal, Home, Business &amp; Vehicle Loan approvals plus instant digital bike/car insurance.</p>
             </div>
 
             <!-- Card 3 -->
@@ -840,8 +895,9 @@
                   <path d="M16 14v3"></path>
                 </svg>
               </div>
-              <h3>Multiple Lenders</h3>
-              <p>Compare options across leading banks, NBFCs, and general insurance companies in one place.</p>
+              <span class="why-card-stat">25+ Banks &bull; 9+ Insurers</span>
+              <h3>Loans &amp; Insurance Hub</h3>
+              <p>Compare 25+ banks/NBFCs (including Policy Loans &amp; MYSY/VKYUPY) alongside 9+ IRDAI insurers.</p>
             </div>
 
             <!-- Card 4 -->
@@ -855,11 +911,20 @@
                   </path>
                 </svg>
               </div>
-              <h3>Dedicated Support</h3>
-              <p>End-to-end human assistance from eligibility check to disbursal or policy issuance.</p>
+              <span class="why-card-stat">Loan &amp; Claim Support</span>
+              <h3>Dedicated Advisory</h3>
+              <p>Human assistance from CIBIL &amp; KYC checks to sanction, cashless garage repairs &amp; renewals.</p>
             </div>
 
           </div>
+        </div>
+
+        <div class="why-us-trust-badges" aria-label="Core Trust Promises">
+          <span class="why-trust-pill"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> 25+ Bank &amp; NBFC Partners</span>
+          <span class="why-trust-pill"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> IRDAI Registered Insurers</span>
+          <span class="why-trust-pill"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/></svg> Secure &amp; Zero Hidden Fees</span>
+          <span class="why-trust-pill"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Cashless Claim Support</span>
+          <a href="why-us.html" class="why-trust-pill why-trust-cta-pill" style="color: var(--primary); border-color: rgba(15, 76, 129, 0.32);">Explore Why Umang FinCare &rarr;</a>
         </div>
       </div>
     </section>
@@ -913,6 +978,7 @@
             <li><a href="personal-loan.html">Personal Loan</a></li>
             <li><a href="home-loan.html">Home Loan</a></li>
             <li><a href="vehicle-loan.html">Vehicle Loan</a></li>
+            <li><a href="blog-loan-against-insurance-policy.html">Loan Against Policy</a></li>
             <li><a href="loans.html">All Loan Solutions</a></li>
             <li><a href="emi-calculator.html">EMI Calculator</a></li>
           </ul>
@@ -959,7 +1025,6 @@
             <li><a href="about.html">About Umang FinCare</a></li>
             <li><a href="why-us.html">Why Choose Us</a></li>
             <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="blog-loan-against-insurance-policy.html">Loan Against Policy</a></li>
           </ul>
         </div>
 

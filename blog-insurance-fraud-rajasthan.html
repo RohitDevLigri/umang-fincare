@@ -153,8 +153,7 @@
               <ul class="dropdown-menu">
                 <li><a href="personal-loan.html">Personal Loan</a></li>
                 <li><a href="home-loan.html">Home Loan</a></li>
-                <li><a href="vehicle-loan.html">Vehicle Loan</a></li>
-                <li><a href="loans.html">All Loans</a></li>
+                <li><a href="vehicle-loan.html">Vehicle Loan</a></li>                <li><a href="loans.html">All Loans</a></li>
               </ul>
             </li>
 
@@ -331,6 +330,7 @@
             <li><a href="personal-loan.html">Personal Loan</a></li>
             <li><a href="home-loan.html">Home Loan</a></li>
             <li><a href="vehicle-loan.html">Vehicle Loan</a></li>
+            <li><a href="blog-loan-against-insurance-policy.html">Loan Against Policy</a></li>
             <li><a href="loans.html">All Loan Solutions</a></li>
             <li><a href="emi-calculator.html">EMI Calculator</a></li>
           </ul>
@@ -377,7 +377,6 @@
             <li><a href="about.html">About Umang FinCare</a></li>
             <li><a href="why-us.html">Why Choose Us</a></li>
             <li><a href="privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="blog-loan-against-insurance-policy.html">Loan Against Policy</a></li>
           </ul>
         </div>
 
@@ -438,6 +437,66 @@
     </button>
   </div>
 
+  
+<!-- ========================================== -->
+  <!-- SAATHI AI CHATBOT (LEFT SIDE) - NEW & CLEAN -->
+  <!-- ========================================== -->
+  <!-- AI Robot Icon (Left Side) -->
+  <div id="saathiBotCharacter" class="saathi-bot-char">
+    <div class="saathi-bubble" id="saathiBubble">Hello! 👋</div>
+    <div class="saathi-char-wrap">
+      <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" aria-label="Saathi AI">
+        <line x1="60" y1="20" x2="60" y2="35" stroke="#0f4c81" stroke-width="4" />
+        <circle cx="60" cy="16" r="7" fill="#16a34a">
+          <animate attributeName="r" values="7;9;7" dur="1.5s" repeatCount="indefinite" />
+        </circle>
+        <rect x="25" y="35" width="70" height="55" rx="18" fill="#0f4c81" />
+        <rect x="35" y="45" width="50" height="35" rx="10" fill="#e0f2fe" />
+        <circle cx="48" cy="60" r="5" fill="#0f4c81">
+          <animate attributeName="cy" values="60;58;60" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="72" cy="60" r="5" fill="#0f4c81">
+          <animate attributeName="cy" values="60;58;60" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <path d="M48 72 Q60 80 72 72" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round" />
+        <rect x="35" y="95" width="50" height="35" rx="12" fill="#16a34a" />
+        <rect x="18" y="100" width="15" height="8" rx="4" fill="#0f4c81" />
+        <rect x="87" y="100" width="15" height="8" rx="4" fill="#0f4c81" />
+        <rect x="87" y="95" width="10" height="18" rx="5" fill="#0f4c81">
+          <animateTransform attributeName="transform" type="rotate" values="0 92 104; 20 92 104; -20 92 104; 0 92 104"
+            dur="1.2s" repeatCount="indefinite" />
+        </rect>
+      </svg>
+    </div>
+  </div>
+
+  <!-- AI Chat Window (Left Side) -->
+  <div id="saathiChatWindow" class="saathi-chat-window">
+    <div class="saathi-chat-header">
+      <span>Saathi AI</span>
+      <button id="saathiCloseBtn" aria-label="Close">×</button>
+    </div>
+    <div id="saathiMessages" class="saathi-messages"></div>
+    <div class="saathi-input-row">
+      <input type="text" id="saathiInput" placeholder="Apna sawaal likhein..." autocomplete="off">
+      <button id="saathiSendBtn">Send</button>
+    </div>
+    <div id="saathiCallbackForm" class="saathi-cb-form" style="display:none;">
+      <input type="text" id="cbName" placeholder="Your Name">
+      <input type="tel" id="cbPhone" placeholder="Mobile Number">
+      <input type="email" id="cbEmail" placeholder="Email">
+      <select id="cbProduct">
+        <option value="">Select Product</option>
+        <option>Home Loan</option>
+        <option>Personal Loan</option>
+        <option>Vehicle Loan</option>
+        <option>Business Loan</option>
+        <option>Insurance</option>
+      </select>
+      <textarea id="cbMessage" placeholder="Message (optional)"></textarea>
+      <button type="button" id="cbSubmitBtn">Submit Request</button>
+    </div>
+  </div>
   <script src="js/main.js"></script>
 </body>
 </html>
