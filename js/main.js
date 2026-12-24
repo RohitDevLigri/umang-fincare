@@ -436,7 +436,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (bubble) bubble.style.display = "none";
       const msgs = document.getElementById("saathiMessages");
       if (msgs && msgs.innerHTML.trim() === "") {
-        addSaathiMessage("Namaste! Main Saathi AI hoon — Har Zarurat Mein Aapke Saath. Main aapki kaise madad kar sakta hoon aaj?", "bot");
+        if (typeof window.saathiShowWelcome === "function") {
+          window.saathiShowWelcome();
+        } else {
+          addSaathiMessage("Namaste! Main Saathi AI hoon — Har Zarurat Mein Aapke Saath. Loan chahiye, Insurance, Claim help, ya EMI calculate karna hai?", "bot");
+        }
       }
     }
     syncSaathiMobileTuck();
@@ -796,73 +800,226 @@ const faqData = [
 ];
 
 /* ==========================================
-   9. SAATHI AI CHATBOT LOGIC
+   9. SAATHI AI SMART ASSISTANT LOGIC (GUIDED MULTI-STEP, EMI, CHECKLISTS, RECOMMENDATIONS, VOICE)
    ========================================== */
 let awaitingCallbackConfirmation = false;
 
-function addSaathiMessage(text, sender) {
+function addSaathiMessage(text, sender, actions) {
   const box = document.getElementById("saathiMessages");
   if (!box) return;
   const div = document.createElement("div");
   div.classList.add("msg", sender);
   div.innerText = text;
+
+  if (Array.isArray(actions) && actions.length) {
+    const actWrap = document.createElement("div");
+    actWrap.className = "saathi-msg-actions";
+    actions.forEach(function (act) {
+      const a = document.createElement("a");
+      a.className = "saathi-action-pill" + (act.secondary ? " secondary" : "");
+      a.href = act.href;
+      a.textContent = act.label;
+      if (act.external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      actWrap.appendChild(a);
+    });
+    div.appendChild(actWrap);
+  }
+
   box.appendChild(div);
   box.scrollTop = box.scrollHeight;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+  const chatWin   = document.getElementById("saathiChatWindow");
   const sendBtn   = document.getElementById("saathiSendBtn");
   const userInput = document.getElementById("saathiInput");
   const cbForm    = document.getElementById("saathiCallbackForm");
   const cbSubmit  = document.getElementById("cbSubmitBtn");
 
-  if (!sendBtn || !userInput || !cbForm) return;
+  if (!chatWin || !sendBtn || !userInput || !cbForm) return;
 
-  sendBtn.addEventListener("click", handleUserMessage);
-  userInput.addEventListener("keypress", function (e) {
-    if (e.key === "Enter") handleUserMessage();
-  });
-
-  function handleUserMessage() {
-    const text = userInput.value.trim();
-    if (!text) return;
-    addSaathiMessage(text, "user");
-    userInput.value = "";
-    setTimeout(() => processBotResponse(text), 600);
+  // Header Menu Reset Button + Quick Chips Bar + Optional Voice Mic Button
+  const chatHeader = chatWin.querySelector(".saathi-chat-header");
+  const closeBtn = document.getElementById("saathiCloseBtn");
+  if (chatHeader && closeBtn && !chatHeader.querySelector(".saathi-menu-btn")) {
+    const actionsWrap = document.createElement("div");
+    actionsWrap.className = "saathi-header-actions";
+    const menuBtn = document.createElement("button");
+    menuBtn.type = "button";
+    menuBtn.className = "saathi-menu-btn";
+    menuBtn.setAttribute("aria-label", "Main Menu");
+    menuBtn.textContent = "Menu ↺";
+    menuBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      resetFlow();
+      cbForm.style.display = "none";
+      saathiShowWelcome(true);
+    });
+    chatHeader.insertBefore(actionsWrap, closeBtn);
+    actionsWrap.appendChild(menuBtn);
+    actionsWrap.appendChild(closeBtn);
   }
 
-  let lastAICallTime = 0;
-  const aiCache = {};
-  const SAATHI_SYNONYMS = {
-    byaj: "interest",
-    kitna: "amount",
-    kagaz: "documents",
-    paisa: "loan",
-    bima: "insurance",
-    gaadi: "vehicle",
-    ghar: "home",
-    jaldi: "fast"
+  const inputRow = chatWin.querySelector(".saathi-input-row");
+  let quickBar = document.getElementById("saathiQuickReplies");
+  if (!quickBar && inputRow) {
+    quickBar = document.createElement("div");
+    quickBar.id = "saathiQuickReplies";
+    quickBar.className = "saathi-quick-bar";
+    chatWin.insertBefore(quickBar, inputRow);
+  }
+
+  // Optional Progressive Voice Input (Web Speech API)
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition && inputRow && !document.getElementById("saathiMicBtn")) {
+    const micBtn = document.createElement("button");
+    micBtn.type = "button";
+    micBtn.id = "saathiMicBtn";
+    micBtn.className = "saathi-mic-btn";
+    micBtn.setAttribute("aria-label", "Voice input");
+    micBtn.title = "Speak question";
+    micBtn.textContent = "🎤";
+    inputRow.insertBefore(micBtn, sendBtn);
+
+    let recognition = null;
+    micBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (micBtn.classList.contains("is-listening") && recognition) {
+        recognition.stop();
+        return;
+      }
+      try {
+        recognition = new SpeechRecognition();
+        recognition.lang = (window.umangCurrentLang === "hi") ? "hi-IN" : "en-IN";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        micBtn.classList.add("is-listening");
+        recognition.onresult = function (evt) {
+          const transcript = evt.results[0] && evt.results[0][0] ? evt.results[0][0].transcript : "";
+          if (transcript) {
+            userInput.value = transcript;
+            handleUserMessage();
+          }
+        };
+        recognition.onerror = function () {
+          micBtn.classList.remove("is-listening");
+        };
+        recognition.onend = function () {
+          micBtn.classList.remove("is-listening");
+        };
+        recognition.start();
+      } catch (err) {
+        micBtn.classList.remove("is-listening");
+      }
+    });
+  }
+
+  const SAATHI_CHECKLISTS = {
+    "Personal Loan": "📄 Personal Loan Documents:\n• PAN Card & Aadhaar Card\n• Last 3 Months Salary Slips\n• Last 3–6 Months Bank Statement\n• Current Address Proof (if different)\n(Salaried ya No-Slip/CIBIL <650 options bhi available hain!)",
+    "Home Loan": "📄 Home Loan Documents:\n• PAN & Aadhaar (Applicant + Co-Applicant)\n• 3 Months Salary Slips + Form 16 (ya 2–3 Yrs ITR)\n• 6 Months Bank Statement\n• Property Patta / Sale Deed / Approved Map Chain",
+    "Business Loan": "📄 Business / MSME Loan Documents:\n• PAN & Aadhaar Card\n• Udyam Registration / GST / Shop Act\n• Last 2 Years ITR with Computation\n• 6–12 Months Current/Savings Bank Statement",
+    "Vehicle Loan": "📄 Car / Bike Loan Documents:\n• PAN & Aadhaar Card\n• 3 Months Salary Slips / 2 Yrs ITR\n• 6 Months Bank Statement\n• Dealer Proforma Invoice (On-Road Quote)",
+    "Gold / Policy Loan": "📄 Gold / Policy Loan Documents:\n• PAN Card & Aadhaar Card\n• Original Life Policy Bond (Policy Loan ke liye) / Gold Ornaments\n• Cancelled Cheque / Bank Passbook Copy",
+    "Motor Claim": "📄 Cashless Motor Claim Checklist:\n• Vehicle RC Copy & Policy PDF\n• Valid Driving Licence (Rider/Driver)\n• Filled Claim Intimation Form & Workshop Estimate\n• Police FIR (if Theft or 3rd-Party Injury)"
   };
 
-  function sanitizeForAI(text) {
-    if (!text) return "";
-    let cleaned = String(text)
-      .replace(/<[^>]*>/g, "")
-      .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, "[email]")
-      .replace(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/gi, "[pan]")
-      .replace(/\b[A-Z]{4}0[A-Z0-9]{6}\b/gi, "[ifsc]")
-      .replace(/(?:\+91[\s-]?)?\b\d{10}\b/g, "[number]")
-      .replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, "[number]")
-      .replace(/\d{5,}/g, "[number]")
-      .replace(/\b(my name is|i am|i'm)\s+[a-zA-Z]+(?:\s+[a-zA-Z]+){0,2}/gi, "my name is [name]")
-      .replace(/\bmera\s+naam\s+[a-zA-Z\u0900-\u097F]+(?:\s+[a-zA-Z\u0900-\u097F]+){0,2}(?:\s+hai)?/gi, "my name is [name]")
-      .replace(/मेरा\s+नाम\s+[\u0900-\u097Fa-zA-Z]+(?:\s+[\u0900-\u097Fa-zA-Z]+){0,2}(?:\s+है)?/gi, "my name is [name]")
-      .trim();
+  const flowState = {
+    flow: null,
+    step: null,
+    data: {}
+  };
 
-    if (cleaned.length > 300) {
-      cleaned = cleaned.slice(0, 300).trim();
+  function resetFlow() {
+    flowState.flow = null;
+    flowState.step = null;
+    flowState.data = {};
+  }
+
+  function isHindiMode() {
+    return window.umangCurrentLang === "hi";
+  }
+
+  function setQuickChips(chips) {
+    if (!quickBar) return;
+    quickBar.innerHTML = "";
+    if (!Array.isArray(chips)) return;
+    chips.forEach(function (chip) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "saathi-chip";
+      btn.textContent = chip.label;
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        addSaathiMessage(chip.label, "user");
+        setTimeout(function () {
+          processBotResponse(chip.value || chip.label);
+        }, 280);
+      });
+      quickBar.appendChild(btn);
+    });
+  }
+
+  const MAIN_MENU_CHIPS = [
+    { label: "💰 Loan Chahiye", value: "__flow_loan" },
+    { label: "🛡️ Insurance Chahiye", value: "__flow_insurance" },
+    { label: "🚗 Claim Help", value: "__flow_claim" },
+    { label: "🧮 EMI Calculate", value: "__flow_emi" },
+    { label: "📄 Document Checklist", value: "__flow_docs" },
+    { label: "📞 Talk to Agent", value: "__flow_callback" }
+  ];
+
+  function saathiShowWelcome(forceResetGreeting) {
+    const hi = isHindiMode();
+    const greeting = hi
+      ? (forceResetGreeting
+          ? "Main Menu: Batayein aaj Umang FinCare aapki kya madad kare?"
+          : "नमस्ते! मैं साथी AI हूँ — आपकी क्या मदद करूँ? (लोन, बीमा, क्लेम या EMI चुनें)")
+      : (forceResetGreeting
+          ? "Main Menu: Batayein aaj Umang FinCare aapki kya madad kare?"
+          : "Namaste! Main Saathi AI hoon — Har Zarurat Mein Aapke Saath. Batayein kya madad karun: Loan chahiye, Insurance, Claim help, ya EMI calculate karna hai?");
+    addSaathiMessage(greeting, "bot");
+    setQuickChips(MAIN_MENU_CHIPS);
+  }
+  window.saathiShowWelcome = saathiShowWelcome;
+
+  function calcMonthlyEmi(principal, annualRate, years) {
+    const r = (annualRate / 12) / 100;
+    const n = Math.round(years * 12);
+    if (r <= 0 || n <= 0) return { emi: principal / Math.max(n, 1), total: principal, interest: 0 };
+    const factor = Math.pow(1 + r, n);
+    const emi = (principal * r * factor) / (factor - 1);
+    const total = emi * n;
+    return {
+      emi: Math.round(emi),
+      total: Math.round(total),
+      interest: Math.round(total - principal)
+    };
+  }
+
+  function parseAmountINR(str) {
+    const clean = String(str).toLowerCase().replace(/[,₹rs.\s]/g, " ");
+    const lakhMatch = clean.match(/(\d+(?:\.\d+)?)\s*(?:l|lac|lakh|lakhs)\b/i);
+    if (lakhMatch) return Math.round(parseFloat(lakhMatch[1]) * 100000);
+    const kMatch = clean.match(/(\d+(?:\.\d+)?)\s*k\b/i);
+    if (kMatch) return Math.round(parseFloat(kMatch[1]) * 1000);
+    const numMatch = clean.match(/(\d{4,9})/);
+    if (numMatch) return parseInt(numMatch[1], 10);
+    const smallNum = clean.match(/(\d+(?:\.\d+)?)/);
+    if (smallNum && parseFloat(smallNum[1]) <= 100) return Math.round(parseFloat(smallNum[1]) * 100000);
+    return 0;
+  }
+
+  function parseTenureYears(str) {
+    const m = String(str).toLowerCase().match(/(\d+(?:\.\d+)?)\s*(y|yr|yrs|year|years|saal|sal)?/);
+    if (!m) return 3;
+    let val = parseFloat(m[1]);
+    if (String(str).toLowerCase().includes("month") || String(str).toLowerCase().includes("mahin")) {
+      val = Math.max(1, val / 12);
     }
-    return cleaned;
+    return Math.min(Math.max(val, 1), 30);
   }
 
   function showSaathiTyping() {
@@ -883,55 +1040,465 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  async function callRealAI(sanitizedText) {
-    console.log("[Saathi AI] Sending to external API:", sanitizedText);
-    const systemPrompt =
-      "You are Saathi AI, assistant for Umang FinCare (Indian loan & insurance facilitator). Answer in the same language the user used (Hindi/Hinglish/English). Keep answers under 80 words. If unrelated to finance, answer briefly and redirect to loan/insurance help. Never ask for personal info.";
+  const SAATHI_SYNONYMS = {
+    byaj: "interest",
+    kitna: "amount",
+    kagaz: "documents",
+    kagazat: "documents",
+    paisa: "loan",
+    bima: "insurance",
+    gaadi: "vehicle",
+    ghar: "home",
+    jaldi: "fast"
+  };
 
-    const combinedPrompt = `${systemPrompt}\n\nUser Question: ${sanitizedText}\nAnswer:`;
-    const url = `https://text.pollinations.ai/${encodeURIComponent(combinedPrompt)}`;
+  sendBtn.addEventListener("click", handleUserMessage);
+  userInput.addEventListener("keypress", function (e) {
+    if (e.key === "Enter") handleUserMessage();
+  });
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 8000);
-
-    try {
-      const response = await fetch(url, {
-        method: "GET",
-        signal: controller.signal
-      });
-
-      if (response.status === 402 || response.status === 429) {
-        return { error: "rate_limit" };
-      }
-
-      if (!response.ok) {
-        return null;
-      }
-
-      const replyText = (await response.text()).trim();
-      return replyText || null;
-    } catch (err) {
-      return null;
-    } finally {
-      clearTimeout(timeoutId);
-    }
+  function handleUserMessage() {
+    const text = userInput.value.trim();
+    if (!text) return;
+    addSaathiMessage(text, "user");
+    userInput.value = "";
+    const typingEl = showSaathiTyping();
+    setTimeout(function () {
+      removeSaathiTyping(typingEl);
+      processBotResponse(text);
+    }, 340);
   }
 
-  async function processBotResponse(userText) {
-    const lower = userText.toLowerCase();
-    const isHindi = /[\u0900-\u097F]/.test(userText);
+  function matchChecklistQuery(lower) {
+    if (lower.includes("personal") || lower.includes("pl")) return ["Personal Loan", SAATHI_CHECKLISTS["Personal Loan"]];
+    if (lower.includes("home") || lower.includes("ghar") || lower.includes("plot")) return ["Home Loan", SAATHI_CHECKLISTS["Home Loan"]];
+    if (lower.includes("business") || lower.includes("vyapar") || lower.includes("dukan")) return ["Business Loan", SAATHI_CHECKLISTS["Business Loan"]];
+    if (lower.includes("car") || lower.includes("bike") || lower.includes("vehicle") || lower.includes("gaadi")) return ["Vehicle Loan", SAATHI_CHECKLISTS["Vehicle Loan"]];
+    if (lower.includes("gold") || lower.includes("policy") || lower.includes("sona")) return ["Gold / Policy Loan", SAATHI_CHECKLISTS["Gold / Policy Loan"]];
+    if (lower.includes("claim") || lower.includes("accident")) return ["Motor Claim", SAATHI_CHECKLISTS["Motor Claim"]];
+    return null;
+  }
 
+  function processBotResponse(userText) {
+    const lower = userText.toLowerCase().trim();
+    const isHindi = /[\u0900-\u097F]/.test(userText) || isHindiMode();
+
+    // Global Menu Reset
+    if (lower === "menu" || lower === "reset" || lower === "start over" || lower === "__menu") {
+      resetFlow();
+      saathiShowWelcome(true);
+      return;
+    }
+
+    // Legacy confirmation hook
     if (awaitingCallbackConfirmation) {
       if (lower.includes("yes") || lower.includes("haan") || lower.includes("हाँ") || lower.includes("ok")) {
-        addSaathiMessage("Great! Please fill the quick form below so our executive can call you back.", "bot");
+        addSaathiMessage("Bahut badhiya! Neeche diya form bhar dein ya WhatsApp slot choose karein:", "bot");
         cbForm.style.display = "flex";
       } else {
-        addSaathiMessage("No problem. How else can I help you today?", "bot");
+        addSaathiMessage("Koi baat nahi! Batayein main aapki kya madad karun?", "bot");
+        setQuickChips(MAIN_MENU_CHIPS);
       }
       awaitingCallbackConfirmation = false;
       return;
     }
 
+    // 1. Entry Triggers for Guided Flows
+    if (lower === "__flow_loan" || /^(loan chahiye|want loan|need loan|i need a loan)$/i.test(lower)) {
+      flowState.flow = "loan";
+      flowState.step = "type";
+      flowState.data = {};
+      addSaathiMessage("Zaroor! Aapko kis type ka Loan chahiye? Neeche se select karein:", "bot");
+      setQuickChips([
+        { label: "Personal Loan", value: "Personal Loan" },
+        { label: "Home Loan", value: "Home Loan" },
+        { label: "Business Loan", value: "Business Loan" },
+        { label: "Car / Vehicle Loan", value: "Vehicle Loan" },
+        { label: "Gold / Policy Loan", value: "Policy Loan" },
+        { label: "↩ Main Menu", value: "__menu" }
+      ]);
+      return;
+    }
+
+    if (lower === "__flow_insurance" || /^(insurance chahiye|want insurance|need insurance)$/i.test(lower)) {
+      flowState.flow = "insurance";
+      flowState.step = "type";
+      flowState.data = {};
+      addSaathiMessage("Great! Umang FinCare par aapka kaun-sa Vehicle Insurance compare karna hai?", "bot");
+      setQuickChips([
+        { label: "🚗 Car / 4-Wheeler", value: "Car Insurance" },
+        { label: "🏍️ Bike / Two-Wheeler", value: "Bike Insurance" },
+        { label: "🛡️ Comprehensive Zero-Dep", value: "Zero-Dep Car Insurance" },
+        { label: "📄 Mandatory Third-Party", value: "Third-Party Bike Insurance" },
+        { label: "↩ Main Menu", value: "__menu" }
+      ]);
+      return;
+    }
+
+    if (/(health insurance|mediclaim|life insurance|term insurance|term plan|jeevan bima|swasthya bima)/i.test(lower) && !lower.includes("against")) {
+      resetFlow();
+      addSaathiMessage(
+        "Umang FinCare currently Vehicle Insurance (Two-Wheeler & Four-Wheeler) aur sabhi Loans (Personal, Home, Business, Vehicle, Gold, Education & Loan Against Policy) ki facility deta hai — Health ya Term Life policies hum sell nahi karte. Kya main Vehicle Insurance ya Loan quote mein madad karun?",
+        "bot",
+        [
+          { label: "Check Car / Bike Quote", href: "insurance.html" },
+          { label: "Explore All Loans", href: "loans.html", secondary: true }
+        ]
+      );
+      setQuickChips([
+        { label: "🚗 Car Insurance", value: "__flow_insurance" },
+        { label: "🏍️ Bike Insurance", value: "Bike Insurance" },
+        { label: "💰 Loan Chahiye", value: "__flow_loan" },
+        { label: "↩ Main Menu", value: "__menu" }
+      ]);
+      return;
+    }
+
+    if (lower === "__flow_claim" || /^(claim help|claim|cashless claim)$/i.test(lower)) {
+      flowState.flow = "claim";
+      flowState.step = "type";
+      flowState.data = {};
+      addSaathiMessage("Claim madad ke liye select karein: aapka claim kis type ka hai?", "bot");
+      setQuickChips([
+        { label: "🚗 Car Claim Settlement", value: "Car Claim" },
+        { label: "🏍️ Bike Claim Settlement", value: "Bike Claim" },
+        { label: "🔧 Cashless Garage Guide", value: "Cashless Claim" },
+        { label: "🚨 24x7 Emergency Support", value: "Emergency Claim" },
+        { label: "↩ Main Menu", value: "__menu" }
+      ]);
+      return;
+    }
+
+    if (lower === "__flow_emi" || /^(emi calculate|calculate emi|emi check)$/i.test(lower)) {
+      flowState.flow = "emi";
+      flowState.step = "amount";
+      flowState.data = {};
+      addSaathiMessage("Chaliye EMI calculate karte hain! Aapko kitna Loan Amount chahiye? (e.g., 5 lakh ya 10 lakh):", "bot");
+      setQuickChips([
+        { label: "₹2 Lakh", value: "2 lakh" },
+        { label: "₹5 Lakh", value: "5 lakh" },
+        { label: "₹10 Lakh", value: "10 lakh" },
+        { label: "₹25 Lakh", value: "25 lakh" },
+        { label: "↩ Main Menu", value: "__menu" }
+      ]);
+      return;
+    }
+
+    if (lower === "__flow_docs" || ((lower.includes("document") || lower.includes("kagaz") || lower.includes("checklist") || lower.includes("दस्तावेज़")) && !flowState.flow)) {
+      const matchedDoc = matchChecklistQuery(lower);
+      if (matchedDoc) {
+        addSaathiMessage(matchedDoc[1], "bot", [
+          { label: "Apply / Enquire", href: "contact.html" },
+          { label: "WhatsApp Team", href: "https://wa.me/919413834194?text=" + encodeURIComponent("Hello Umang FinCare, please share document checklist details for " + matchedDoc[0]), external: true, secondary: true },
+          { label: "Call Now", href: "tel:+919413834194", secondary: true }
+        ]);
+        setQuickChips(MAIN_MENU_CHIPS);
+        return;
+      }
+      flowState.flow = "docs";
+      flowState.step = "product";
+      addSaathiMessage("Kis product ki Document Checklist chahiye? Option choose karein:", "bot");
+      setQuickChips([
+        { label: "Personal Loan Docs", value: "Personal Loan" },
+        { label: "Home Loan Docs", value: "Home Loan" },
+        { label: "Business Loan Docs", value: "Business Loan" },
+        { label: "Car / Bike Loan Docs", value: "Vehicle Loan" },
+        { label: "Motor Claim Docs", value: "Motor Claim" },
+        { label: "↩ Main Menu", value: "__menu" }
+      ]);
+      return;
+    }
+
+    if (lower === "__flow_callback" || lower.includes("talk to agent") || lower.includes("agent se baat") || lower.includes("call back") || lower.includes("schedule call")) {
+      flowState.flow = "callback";
+      flowState.step = "slot";
+      flowState.data = {};
+      addSaathiMessage("Bilkul! Humare Tonk/Rajasthan advisor se baat karne ke liye apna preferred Call Time Slot select karein:", "bot");
+      setQuickChips([
+        { label: "Morning (10am–1pm)", value: "Morning 10am-1pm" },
+        { label: "Afternoon (1pm–5pm)", value: "Afternoon 1pm-5pm" },
+        { label: "Evening (5pm–8pm)", value: "Evening 5pm-8pm" },
+        { label: "Open Callback Form", value: "__open_cb_form" },
+        { label: "↩ Main Menu", value: "__menu" }
+      ]);
+      return;
+    }
+
+    if (lower === "__open_cb_form") {
+      resetFlow();
+      cbForm.style.display = "flex";
+      addSaathiMessage("Neeche quick callback form khul gaya hai — apna Name, Phone aur zarurat submit karein!", "bot");
+      return;
+    }
+
+    // 2. Active Multi-Step Guided State Execution
+    if (flowState.flow === "loan") {
+      if (flowState.step === "type") {
+        flowState.data.loanType = userText;
+        flowState.step = "amount";
+        addSaathiMessage(userText + " ke liye kitne rupaye tak ka loan chahiye? (Amount batayein ya tap karein):", "bot");
+        setQuickChips([
+          { label: "₹1L – ₹3L", value: "2 lakh" },
+          { label: "₹5L – ₹10L", value: "7 lakh" },
+          { label: "₹15L – ₹30L", value: "20 lakh" },
+          { label: "₹35L+", value: "35 lakh" },
+          { label: "↩ Main Menu", value: "__menu" }
+        ]);
+        return;
+      }
+      if (flowState.step === "amount") {
+        const amt = parseAmountINR(userText) || 500000;
+        flowState.data.amount = amt;
+        flowState.step = "employment";
+        addSaathiMessage("Aapki Income / Employment profile kya hai?", "bot");
+        setQuickChips([
+          { label: "Salaried (Job)", value: "Salaried" },
+          { label: "Business / Shopkeeper", value: "Self-Employed Business" },
+          { label: "Low CIBIL (<650) / No Slip", value: "Low CIBIL" },
+          { label: "↩ Main Menu", value: "__menu" }
+        ]);
+        return;
+      }
+      if (flowState.step === "employment") {
+        flowState.data.employment = userText;
+        flowState.step = "tenure";
+        addSaathiMessage("Loan kitne saal mein chukana pasand karenge (Tenure)?", "bot");
+        setQuickChips([
+          { label: "2 Years", value: "2 years" },
+          { label: "3 Years", value: "3 years" },
+          { label: "5 Years", value: "5 years" },
+          { label: "10+ Years", value: "10 years" },
+          { label: "↩ Main Menu", value: "__menu" }
+        ]);
+        return;
+      }
+      if (flowState.step === "tenure") {
+        const yrs = parseTenureYears(userText);
+        const lType = (flowState.data.loanType || "Personal Loan").toLowerCase();
+        const emp = (flowState.data.employment || "").toLowerCase();
+        const amt = flowState.data.amount || 500000;
+        const rate = lType.includes("home") ? 8.6 : (lType.includes("vehicle") || lType.includes("car")) ? 8.9 : emp.includes("low cibil") ? 13.5 : 10.75;
+        const res = calcMonthlyEmi(amt, rate, yrs);
+
+        let rec1 = "Top Partner Bank Offer (~" + rate + "% p.a.)";
+        let rec2 = "Instant NBFC Surrogate Option";
+        let pageHref = "loans.html";
+        let pageLabel = "Explore All Loans";
+        if (lType.includes("home")) {
+          rec1 = "1) SBI / HDFC Home Loan (~8.50%–8.90% p.a.)";
+          rec2 = "2) Balance Transfer / PMAY Eligible Housing NBFC";
+          pageHref = "home-loan.html";
+          pageLabel = "Open Home Loan";
+        } else if (lType.includes("vehicle") || lType.includes("car")) {
+          rec1 = "1) ICICI / HDFC New Auto Finance (~8.25%–9.50%)";
+          rec2 = "2) Pre-Owned / Two-Wheeler Fast Approval";
+          pageHref = "vehicle-loan.html";
+          pageLabel = "Open Vehicle Loan";
+        } else if (emp.includes("low cibil") || lType.includes("policy")) {
+          rec1 = "1) Loan Against Insurance Policy (~9%–9.5% p.a., Zero strict CIBIL)";
+          rec2 = "2) Gold / Secured NBFC Co-Applicant Plan";
+          pageHref = "blog-loan-against-insurance-policy.html";
+          pageLabel = "See Policy Loan Guide";
+        } else if (lType.includes("business")) {
+          rec1 = "1) Collateral-Free MSME Business Loan + MYSY/VKYUPY Subsidy";
+          rec2 = "2) Loan Against Property / Gold Overdraft";
+          pageHref = "blog-rajasthan-youth-loan-schemes.html";
+          pageLabel = "See Youth & MSME Loans";
+        } else {
+          rec1 = "1) Instant Digital Personal Loan (~10.50% p.a., 24–48hr Disbursal)";
+          rec2 = "2) Top-Up / Banking Surrogate Plan";
+          pageHref = "personal-loan.html";
+          pageLabel = "Open Personal Loan";
+        }
+
+        const msg =
+          `✅ AI Plan Recommendation (₹${amt.toLocaleString("en-IN")} @ ~${rate}% for ${yrs} yrs):\n` +
+          `Est. Monthly EMI: ₹${res.emi.toLocaleString("en-IN")}/month\n\n` +
+          `Top 2 Matches:\n${rec1}\n${rec2}`;
+        resetFlow();
+        addSaathiMessage(msg, "bot", [
+          { label: "Apply Now", href: "contact.html" },
+          { label: pageLabel, href: pageHref, secondary: true },
+          { label: "EMI Calculator", href: "emi-calculator.html", secondary: true }
+        ]);
+        setQuickChips([
+          { label: "📄 Required Documents", value: "__flow_docs" },
+          { label: "📞 Schedule Callback", value: "__flow_callback" },
+          { label: "↩ Main Menu", value: "__menu" }
+        ]);
+        return;
+      }
+    }
+
+    if (flowState.flow === "insurance") {
+      if (flowState.step === "type") {
+        flowState.data.insType = userText;
+        flowState.step = "tier";
+        addSaathiMessage(userText + " ke liye kaun-si priority chahiye?", "bot");
+        setQuickChips([
+          { label: "Zero-Dep Cashless Cover", value: "Comprehensive Zero-Dep" },
+          { label: "Budget Third-Party", value: "Third-Party Legal" },
+          { label: "Policy Renewal + NCB", value: "Renewal + NCB" },
+          { label: "↩ Main Menu", value: "__menu" }
+        ]);
+        return;
+      }
+      if (flowState.step === "tier") {
+        const itype = (flowState.data.insType || "").toLowerCase();
+        let targetHref = "insurance.html";
+        let targetLabel = "Check Vehicle Insurance";
+        let recText = "✅ Best Plans for You (" + flowState.data.insType + "):\n";
+        if (itype.includes("bike") || itype.includes("two") || itype.includes("third-party")) {
+          targetHref = "two-wheeler-insurance.html";
+          targetLabel = "Check Bike Quote";
+          recText += "1) Comprehensive Two-Wheeler + Zero-Dep (Cashless Network)\n2) Mandatory Third-Party + ₹15L Owner PA (from ₹538/yr*)";
+        } else {
+          targetHref = "four-wheeler-insurance.html";
+          targetLabel = "Check Car Quote";
+          recText += "1) Bumper-to-Bumper Zero-Dep + Engine Protect (9+ Insurers)\n2) NCB-Retained Comprehensive Renewal (Save upto 91%+)";
+        }
+        resetFlow();
+        addSaathiMessage(recText + "\n\n10-minute digital issuance & VAHAN-verified PDF!", "bot", [
+          { label: targetLabel, href: targetHref },
+          { label: "All Motor Plans", href: "insurance.html", secondary: true },
+          { label: "Talk / WhatsApp", href: "https://wa.me/919413834194?text=" + encodeURIComponent("Hello Umang FinCare, please share best quote for " + itype), external: true, secondary: true }
+        ]);
+        setQuickChips(MAIN_MENU_CHIPS);
+        return;
+      }
+    }
+
+    if (flowState.flow === "claim") {
+      const cLower = lower;
+      let linkHref = "cashless-claim-guide.html";
+      let linkLabel = "Open Cashless Guide";
+      if (cLower.includes("car")) {
+        linkHref = "car-claim-settlement.html";
+        linkLabel = "Car Claim Guide";
+      } else if (cLower.includes("bike")) {
+        linkHref = "bike-claim-settlement.html";
+        linkLabel = "Bike Claim Guide";
+      } else if (cLower.includes("emergency") || cLower.includes("24x7")) {
+        linkHref = "claim-support-24x7.html";
+        linkLabel = "24x7 Emergency Support";
+      }
+      resetFlow();
+      addSaathiMessage(
+        "🛡️ Immediate 4-Step Claim Support:\n1) Spot photos lein aur 24hr mein insurer / humein notify karein.\n2) RC, DL aur Policy copy workshop/surveyor ko share karein.\n3) Authorized Cashless Network Garage mein repair karwayein.\n4) Direct insurer cashless settlement!\n\nEmergency Desk: +91 94138 34194",
+        "bot",
+        [
+          { label: linkLabel, href: linkHref },
+          { label: "📞 Call Claim Desk", href: "tel:+919413834194", secondary: true },
+          { label: "WhatsApp Claim Help", href: "https://wa.me/919413834194?text=" + encodeURIComponent("Emergency motor claim assistance needed"), external: true, secondary: true }
+        ]
+      );
+      setQuickChips(MAIN_MENU_CHIPS);
+      return;
+    }
+
+    if (flowState.flow === "emi") {
+      if (flowState.step === "amount") {
+        const amt = parseAmountINR(userText);
+        if (!amt || amt < 5000) {
+          addSaathiMessage("Kripya sahi Loan Amount likhein (e.g., 5 lakh ya 500000):", "bot");
+          return;
+        }
+        flowState.data.amt = amt;
+        flowState.step = "rate";
+        addSaathiMessage(`Amount ₹${amt.toLocaleString("en-IN")} set ho gaya. Approximate Interest Rate (% p.a.) kya maan kar check karein?`, "bot");
+        setQuickChips([
+          { label: "8.5% (Home)", value: "8.5" },
+          { label: "9.5% (Car/LAP)", value: "9.5" },
+          { label: "11% (Personal)", value: "11" },
+          { label: "14% (Business)", value: "14" }
+        ]);
+        return;
+      }
+      if (flowState.step === "rate") {
+        const rate = parseFloat(String(userText).match(/(\d+(?:\.\d+)?)/)?.[1] || "10.5");
+        flowState.data.rate = Math.min(Math.max(rate, 1), 36);
+        flowState.step = "tenure";
+        addSaathiMessage("Kitne Saal (Years) ke liye EMI check karni hai?", "bot");
+        setQuickChips([
+          { label: "2 Years", value: "2 years" },
+          { label: "3 Years", value: "3 years" },
+          { label: "5 Years", value: "5 years" },
+          { label: "10 Years", value: "10 years" }
+        ]);
+        return;
+      }
+      if (flowState.step === "tenure") {
+        const yrs = parseTenureYears(userText);
+        const res = calcMonthlyEmi(flowState.data.amt, flowState.data.rate, yrs);
+        const summary =
+          `🧮 Estimated EMI Result (₹${flowState.data.amt.toLocaleString("en-IN")} @ ${flowState.data.rate}% for ${yrs} yrs):\n` +
+          `• Monthly EMI: ₹${res.emi.toLocaleString("en-IN")}/mo\n` +
+          `• Total Interest: ₹${res.interest.toLocaleString("en-IN")}\n` +
+          `• Total Payable: ₹${res.total.toLocaleString("en-IN")}`;
+        resetFlow();
+        addSaathiMessage(summary, "bot", [
+          { label: "Full EMI Calculator", href: "emi-calculator.html" },
+          { label: "Apply for This Loan", href: "contact.html", secondary: true }
+        ]);
+        setQuickChips(MAIN_MENU_CHIPS);
+        return;
+      }
+    }
+
+    if (flowState.flow === "docs") {
+      const m = matchChecklistQuery(lower) || ["Personal Loan", SAATHI_CHECKLISTS["Personal Loan"]];
+      resetFlow();
+      addSaathiMessage(m[1], "bot", [
+        { label: "Send Enquiry", href: "contact.html" },
+        { label: "WhatsApp Checklist", href: "https://wa.me/919413834194?text=" + encodeURIComponent("Please share " + m[0] + " checklist & offer"), external: true, secondary: true },
+        { label: "Call +91 94138 34194", href: "tel:+919413834194", secondary: true }
+      ]);
+      setQuickChips(MAIN_MENU_CHIPS);
+      return;
+    }
+
+    if (flowState.flow === "callback") {
+      if (flowState.step === "slot") {
+        flowState.data.slot = userText;
+        flowState.step = "contact";
+        addSaathiMessage(`Preferred slot "${userText}" note kar liya! Apna Naam aur Mobile Number likhein (ya Skip / Form par click karein):`, "bot");
+        setQuickChips([
+          { label: "Open Callback Form", value: "__open_cb_form" },
+          { label: "Skip & Send WhatsApp", value: "__skip_cb_wa" },
+          { label: "↩ Main Menu", value: "__menu" }
+        ]);
+        return;
+      }
+      if (flowState.step === "contact") {
+        const slot = flowState.data.slot || "Anytime";
+        const waMsg = lower === "__skip_cb_wa"
+          ? `Hello Umang FinCare, please call me back during ${slot}.`
+          : `Hello Umang FinCare, please call me back (${userText}) during ${slot}.`;
+        resetFlow();
+        addSaathiMessage(`✅ Slot Confirmed (${slot})! Seedha WhatsApp ya Contact Form se request bhejein, ya form neeche submit karein:`, "bot", [
+          { label: "💬 Send via WhatsApp", href: "https://wa.me/919413834194?text=" + encodeURIComponent(waMsg), external: true },
+          { label: "📝 Open Contact Page", href: "contact.html", secondary: true }
+        ]);
+        cbForm.style.display = "flex";
+        setQuickChips(MAIN_MENU_CHIPS);
+        return;
+      }
+    }
+
+    // 3. Free-text Checklist Check
+    if (lower.includes("document") || lower.includes("kagaz") || lower.includes("checklist") || lower.includes("दस्तावेज़")) {
+      const m = matchChecklistQuery(lower);
+      if (m) {
+        addSaathiMessage(m[1], "bot", [
+          { label: "Apply Now", href: "contact.html" },
+          { label: "WhatsApp Team", href: "https://wa.me/919413834194", external: true, secondary: true }
+        ]);
+        setQuickChips(MAIN_MENU_CHIPS);
+        return;
+      }
+    }
+
+    // 4. Keyword FAQ Lookup (Existing Engine Preserved)
     const normalizedWords = lower
       .replace(/[^\w\s\u0900-\u097F]/g, " ")
       .replace(/\s+/g, " ")
@@ -988,59 +1555,34 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (bestScore > 0 && matched) {
-      addSaathiMessage(matched, "bot");
+      addSaathiMessage(matched, "bot", [
+        { label: "Apply / Get Quote", href: "contact.html" },
+        { label: "WhatsApp", href: "https://wa.me/919413834194", external: true, secondary: true }
+      ]);
+      setQuickChips(MAIN_MENU_CHIPS);
       return;
     }
 
+    // 5. Privacy / Phone-Number Trigger (Preserved)
     const hasEmail = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(userText);
     const hasPhoneOrId = /(?:\+91[\s-]?)?[6-9]\d{9}\b|\b\d{10,12}\b|\b\d{4}[\s-]\d{4}[\s-]\d{4}\b|\b[A-Z]{5}[0-9]{4}[A-Z]\b|\b[A-Z]{4}0[A-Z0-9]{6}\b/i.test(userText);
-
     if (hasEmail || hasPhoneOrId) {
-      addSaathiMessage("Aapki personal details safe hain. Hamari team aapse connect karne ke liye neeche form bharein.", "bot");
+      addSaathiMessage("Aapki details safe hain! Hamari team se callback paane ke liye neeche quick form submit karein:", "bot");
       cbForm.style.display = "flex";
-      awaitingCallbackConfirmation = false;
+      setQuickChips(MAIN_MENU_CHIPS);
       return;
     }
 
-    const sanitizedText = sanitizeForAI(userText);
-    if (!sanitizedText) {
-      cbForm.style.display = "flex";
-      return;
-    }
-
-    if (Object.prototype.hasOwnProperty.call(aiCache, sanitizedText)) {
-      addSaathiMessage(aiCache[sanitizedText], "bot");
-      return;
-    }
-
-    if (Date.now() - lastAICallTime < 3000) {
-      addSaathiMessage("Kripya 3 seconds baad try karein.", "bot");
-      return;
-    }
-
-    const typingEl = showSaathiTyping();
-    const aiResult = await callRealAI(sanitizedText);
-    lastAICallTime = Date.now();
-    removeSaathiTyping(typingEl);
-
-    if (aiResult && aiResult.error === "rate_limit") {
-      addSaathiMessage("AI abhi thoda busy hai, kripya 1 minute baad try karein.", "bot");
-      return;
-    }
-
-    if (typeof aiResult === "string") {
-      aiCache[sanitizedText] = aiResult;
-      addSaathiMessage(aiResult, "bot");
-      return;
-    }
-
-    if (isHindi) {
-      addSaathiMessage("कृपया बेहतर सेवा के लिए नीचे फॉर्म भरें, हमारी टीम आपको कॉल बैक करेगी।", "bot");
-    } else {
-      addSaathiMessage("Please fill the quick form below; our executive will call you back.", "bot");
-    }
-    cbForm.style.display = "flex";
-    awaitingCallbackConfirmation = false;
+    // 6. Lightweight Rule-Based Helpful Fallback (Zero External Dependency)
+    const fallbackText = isHindi
+      ? "माफ़ कीजिए, मैं आपका सवाल पूरी तरह समझ नहीं पाया। आप नीचे दिए बटन चुन सकते हैं या सीधा कॉल/व्हाट्सएप कर सकते हैं:"
+      : "Is sawaal par accurate guidance ke liye neeche se option chunein ya humein seedha Call / WhatsApp karein (+91 94138 34194):";
+    addSaathiMessage(fallbackText, "bot", [
+      { label: "📞 Call Now", href: "tel:+919413834194" },
+      { label: "💬 WhatsApp", href: "https://wa.me/919413834194", external: true, secondary: true },
+      { label: "📝 Contact Form", href: "contact.html", secondary: true }
+    ]);
+    setQuickChips(MAIN_MENU_CHIPS);
   }
 
   if (cbSubmit) {
@@ -1374,7 +1916,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // B. Scroll-Reveal Animations via IntersectionObserver
   const revealTargets = document.querySelectorAll(
-    ".section-heading, .trust-card, .big-action-card, .fintech-stat-card, .ins-trust-badge-card, .loan-solution-card, .loan-eligibility-bar, .mini-estimator-card, .claim-step-card, .blog-article-card, .why-compare-card, .why-review-card, .why-hero-scorecard, .process-step, details.faq-item, .cta-banner-inner"
+    ".section-heading, .ins-trust-header, .why-us-wrapper, .why-us-trust-badges, .why-mini-stat-item, .why-match-footer-row, .uf-carousel, .ins-option-card, .ba-slider-card, .plan-compare-card, .trust-card, .big-action-card, .fintech-stat-card, .ins-trust-badge-card, .loan-solution-card, .loan-eligibility-bar, .mini-estimator-card, .claim-step-card, .blog-article-card, .why-compare-card, .why-review-card, .why-hero-scorecard, .process-step, details.faq-item, .cta-banner-inner"
   );
   if (!prefersReducedMotion && "IntersectionObserver" in window && revealTargets.length) {
     const revealObserver = new IntersectionObserver(
@@ -1390,8 +1932,9 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     revealTargets.forEach(function (el, idx) {
+      if (el.classList.contains("uf-slide")) return;
       el.classList.add("reveal-ready");
-      if (el.matches(".trust-card, .process-step, .ins-trust-badge-card, .why-review-card, .fintech-stat-card")) {
+      if (el.matches(".trust-card, .process-step, .ins-trust-badge-card, .why-review-card, .fintech-stat-card, .why-mini-stat-item")) {
         el.style.transitionDelay = Math.min((idx % 6) * 55, 220) + "ms";
       }
       revealObserver.observe(el);
@@ -1399,7 +1942,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // C. Animated Stat Counters (Integer & Decimal) When in View
-  const statValues = document.querySelectorAll(".fintech-stat-value[data-count], .rating-text[data-count-decimal]");
+  const statValues = document.querySelectorAll("[data-count], .rating-text[data-count-decimal]");
   if (statValues.length) {
     function runCounter(el) {
       if (el.dataset.counted === "1") return;
@@ -1456,7 +1999,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.addEventListener(
       "pointermove",
       function (e) {
-        const card = e.target.closest ? e.target.closest(".card, .why-us-card, .why-compare-card") : null;
+        const card = e.target.closest ? e.target.closest(".card, .why-us-card, .why-compare-card, .ins-trust-badge-card, .ins-option-card") : null;
         if (!card) return;
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mx", e.clientX - rect.left + "px");
@@ -1851,5 +2394,753 @@ document.addEventListener("DOMContentLoaded", function () {
       soundBtn.addEventListener("click", toggleSound);
     }
     syncVideoAudioUI();
+  });
+});
+
+/* ==========================================
+   18. UNIFIED RESPONSIVE AUTO-CAROUSELS ([data-uf-carousel])
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  const carousels = document.querySelectorAll("[data-uf-carousel]");
+  if (!carousels.length) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  carousels.forEach(function (root) {
+    const track = root.querySelector(".uf-carousel-track");
+    const dotsWrap = root.querySelector(".uf-carousel-dots");
+    const prevBtn = root.querySelector(".uf-prev");
+    const nextBtn = root.querySelector(".uf-next");
+    const controlsWrap = root.querySelector(".uf-carousel-controls");
+    if (!track) return;
+
+    const slides = Array.from(track.querySelectorAll(".uf-slide"));
+    if (!slides.length) return;
+
+    const desktopCols = parseInt(root.getAttribute("data-desktop-cols") || "3", 10);
+    const intervalMs = parseInt(root.getAttribute("data-interval") || "3500", 10);
+    let activeIdx = 0;
+    let autoTimer = null;
+    let resumeTimer = null;
+
+    function getVisibleCols() {
+      if (window.innerWidth <= 768) return 1;
+      if (window.innerWidth <= 960) return 2;
+      return desktopCols;
+    }
+
+    function syncActiveUI(idx) {
+      activeIdx = ((idx % slides.length) + slides.length) % slides.length;
+      slides.forEach(function (s, i) {
+        s.classList.toggle("is-active-slide", i === activeIdx);
+      });
+      if (dotsWrap) {
+        const dots = dotsWrap.querySelectorAll(".uf-carousel-dot");
+        dots.forEach(function (d, i) {
+          d.classList.toggle("active", i === activeIdx);
+        });
+      }
+      if (controlsWrap) {
+        const fitsAllDesktop = window.innerWidth > 960 && slides.length <= desktopCols;
+        controlsWrap.classList.toggle("is-hidden-desktop", fitsAllDesktop);
+      }
+    }
+
+    function scrollToSlide(idx) {
+      const targetIdx = ((idx % slides.length) + slides.length) % slides.length;
+      syncActiveUI(targetIdx);
+
+      const visibleCols = getVisibleCols();
+      if (window.innerWidth > 960 && slides.length <= visibleCols) {
+        return;
+      }
+
+      const maxScrollIndex = Math.max(0, slides.length - visibleCols);
+      const scrollIdx = targetIdx > maxScrollIndex ? 0 : targetIdx;
+      const targetSlide = slides[scrollIdx];
+      if (!targetSlide) return;
+
+      track.scrollTo({
+        left: targetSlide.offsetLeft - track.offsetLeft,
+        behavior: "smooth"
+      });
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      if (resumeTimer) {
+        clearTimeout(resumeTimer);
+        resumeTimer = null;
+      }
+    }
+
+    function startAuto() {
+      stopAuto();
+      if (prefersReduced || slides.length < 2) return;
+      autoTimer = setInterval(function () {
+        const visibleCols = getVisibleCols();
+        const maxScrollIdx = Math.max(0, slides.length - visibleCols);
+        const nextIdx = (window.innerWidth > 768 && slides.length > visibleCols && activeIdx >= maxScrollIdx)
+          ? 0
+          : activeIdx + 1;
+        scrollToSlide(nextIdx);
+      }, intervalMs);
+    }
+
+    function pauseAndResume() {
+      stopAuto();
+      if (prefersReduced) return;
+      resumeTimer = setTimeout(function () {
+        startAuto();
+      }, 4500);
+    }
+
+    if (dotsWrap) {
+      dotsWrap.innerHTML = "";
+      slides.forEach(function (_, idx) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "uf-carousel-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "Go to slide " + (idx + 1));
+        dot.addEventListener("click", function () {
+          scrollToSlide(idx);
+          pauseAndResume();
+        });
+        dotsWrap.appendChild(dot);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        scrollToSlide(activeIdx - 1);
+        pauseAndResume();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        scrollToSlide(activeIdx + 1);
+        pauseAndResume();
+      });
+    }
+
+    track.addEventListener("scroll", function () {
+      if (track.scrollWidth <= track.clientWidth + 4) return;
+      const sl = track.scrollLeft;
+      let closest = 0;
+      let minDiff = Infinity;
+      slides.forEach(function (slide, idx) {
+        const diff = Math.abs((slide.offsetLeft - track.offsetLeft) - sl);
+        if (diff < minDiff) {
+          minDiff = diff;
+          closest = idx;
+        }
+      });
+      syncActiveUI(closest);
+    }, { passive: true });
+
+    track.addEventListener("touchstart", pauseAndResume, { passive: true });
+    track.addEventListener("touchend", pauseAndResume, { passive: true });
+    track.addEventListener("pointerdown", pauseAndResume, { passive: true });
+    root.addEventListener("mouseenter", stopAuto);
+    root.addEventListener("mouseleave", startAuto);
+
+    window.addEventListener("resize", function () {
+      syncActiveUI(activeIdx);
+      if (window.innerWidth > 960 && slides.length <= desktopCols) {
+        track.scrollLeft = 0;
+      }
+    }, { passive: true });
+
+    syncActiveUI(0);
+    startAuto();
+  });
+});
+
+/* ==========================================
+   19. MULTI-LANGUAGE TOGGLE (ENGLISH / HINDI - PERSISTENT)
+   ========================================== */
+(function () {
+  const UI_TRANSLATIONS = {
+    // Header & Nav
+    "Har Zarurat Mein Aapke Saath": "हर ज़रूरत में आपके साथ",
+    "LOAN": "लोन",
+    "INSURANCE": "इंश्योरेंस",
+    "CLAIMS": "क्लेम",
+    "EMI CALCULATOR": "EMI कैलकुलेटर",
+    "COMPANY": "कंपनी",
+    "Call Now": "कॉल करें",
+    "Personal Loan": "पर्सनल लोन",
+    "Home Loan": "होम लोन",
+    "Home Loans": "होम लोन",
+    "Vehicle Loan": "व्हीकल लोन",
+    "Vehicle Loans": "व्हीकल लोन",
+    "Business Loan": "बिज़नेस लोन",
+    "Gold Loan": "गोल्ड लोन",
+    "Education Loan": "एजुकेशन लोन",
+    "Two Wheeler Loan": "टू-व्हीलर लोन",
+    "New Car Loan": "नई कार लोन",
+    "Pre-Owned Car Loan": "पुरानी कार लोन",
+    "Marriage Loan": "शादी का लोन",
+    "Loan Against Property": "प्रॉपर्टी पर लोन",
+    "Loan Against Car": "कार पर लोन",
+    "Loan Against Securities": "सिक्योरिटीज़ पर लोन",
+    "Loan Against Insurance Policy": "पॉलिसी पर लोन",
+    "Digital Loan Against Mutual Funds": "म्यूचुअल फंड पर लोन",
+    "All Loans": "सभी लोन",
+    "All Loan Solutions": "सभी लोन विकल्प",
+    "Two-Wheeler Insurance": "टू-व्हीलर इंश्योरेंस",
+    "Four-Wheeler Insurance": "फोर-व्हीलर इंश्योरेंस",
+    "Motor Insurance Hub": "मोटर इंश्योरेंस हब",
+    "IRDAI 4-Layer Cover": "IRDAI 4-लेयर कवर",
+    "Cashless Claim Guide": "कैशलेस क्लेम गाइड",
+    "Car Claim Settlement": "कार क्लेम सेटलमेंट",
+    "Bike Claim Settlement": "बाइक क्लेम सेटलमेंट",
+    "24x7 Claim Support": "24x7 क्लेम सपोर्ट",
+    "Why Us": "हम क्यों",
+    "Why Choose Us": "उमंग फिनकेयर ही क्यों?",
+    "Why Choose UmangFinCare": "उमंग फिनकेयर क्यों चुनें?",
+    "Why Insure With Us?": "हमारे साथ बीमा क्यों करवाएं?",
+    "About Us": "हमारे बारे में",
+    "About Umang FinCare": "उमंग फिनकेयर के बारे में",
+    "Blog & Guides": "ब्लॉग व गाइड",
+    "All Rajasthan Guides": "राजस्थान गाइड्स",
+    "Contact Us": "संपर्क करें",
+    "Privacy Policy": "प्राइवेसी पॉलिसी",
+    "Loans": "लोन",
+    "Insurance": "इंश्योरेंस",
+    "Claims": "क्लेम",
+    "Blog": "ब्लॉग",
+    "About": "जानकारी",
+    "Contact": "संपर्क",
+
+    // Common Buttons & Actions
+    "Apply Now": "अभी आवेदन करें",
+    "Get Quote": "कोटेशन पाएं",
+    "Check EMI": "EMI चेक करें",
+    "Quick Eligibility & EMI": "पात्रता व EMI जांचें",
+    "Explore Details →": "विवरण देखें →",
+    "Details →": "विवरण →",
+    "Guide →": "गाइड →",
+    "Get a Free Quote": "फ्री कोटेशन लें",
+    "Talk to Our Experts": "हमारे एक्सपर्ट से बात करें",
+    "Talk to Umang FinCare": "उमंग फिनकेयर से बात करें",
+    "Explore Why Umang FinCare →": "क्यों चुनें उमंग फिनकेयर →",
+    "Explore Two-Wheeler": "बाइक बीमा देखें",
+    "Explore Four-Wheeler": "कार बीमा देखें",
+
+    // Hero, Vehicle Insurance Banner & Major Section Headings
+    "Aapke Sapnon Ko Mile Nayi Udaan": "आपके सपनों को मिले नई उड़ान",
+    "Check Vehicle Insurance": "वाहन बीमा जांचें",
+    "Compare & save upto 91%+ on Car insurance": "कार व बाइक इंश्योरेंस पर 91%+ तक बचत कम्पेयर करें",
+    "Loan Solutions Tailored for Every Goal": "हर ज़रूरत के लिए सही लोन समाधान",
+    "Loans for Salaried / Individual": "नौकरीपेशा व व्यक्तिगत लोन",
+    "Housing Loans": "हाउसिंग लोन",
+    "Non-Housing Loans": "नॉन-हाउसिंग लोन",
+    "Loans for Self-Employed": "व्यापारी व स्व-रोज़गार लोन",
+    "Loans Against Assets": "संपत्ति व पॉलिसी पर लोन",
+    "How It Works": "यह कैसे काम करता है?",
+    "4-Step Cashless Claim Process": "4-स्टेप कैशलेस क्लेम प्रक्रिया",
+    "Notify Insurer": "इंश्योरर को सूचित करें",
+    "Documentation & Survey": "कागज़ात व सर्वे",
+    "Repair at Network Garage": "नेटवर्क गैराज में रिपेयर",
+    "Cashless Settlement": "कैशलेस सेटलमेंट",
+    "What our users say?": "हमारे ग्राहक क्या कहते हैं?",
+    "Quick EMI Calculator": "त्वरित EMI कैलकुलेटर",
+    "Quick EMI & Cover Estimator": "त्वरित EMI व बीमा अनुमान",
+    "Confused about which loan to choose? Talk to our experts.": "सही लोन चुनने में मदद चाहिए? हमारे एक्सपर्ट से बात करें।",
+    "Need help choosing the right cover or add-ons?": "सही बीमा कवर या ऐड-ऑन चुनने में सहायता चाहिए?",
+    "Har zarurat ke liye hum taiyar hain": "हर ज़रूरत के लिए हम तैयार हैं",
+    "Unsure About Eligibility or Low CIBIL Score (<650)?": "पात्रता या कम सिबिल स्कोर (<650) की चिंता है?",
+
+    // Calculator Labels
+    "Loan Amount": "लोन राशि",
+    "Interest Rate (% p.a.)": "ब्याज दर (% वार्षिक)",
+    "Loan Tenure (Years)": "लोन अवधि (वर्ष)",
+    "Tenure (Months)": "अवधि (महीने)",
+    "Monthly EMI": "मासिक EMI",
+    "Estimated Monthly EMI": "अनुमानित मासिक EMI",
+    "Principal Amount": "मूल राशि",
+    "Total Interest": "कुल ब्याज",
+    "Total Interest Payable": "कुल देय ब्याज",
+    "Total Amount": "कुल देय राशि",
+    "Total Repayment": "कुल भुगतान",
+
+    // Footer Credit Prefix
+    "Tech Support & Development by": "टेक सपोर्ट व डेवलपमेंट:"
+  };
+
+  const PLACEHOLDER_TRANSLATIONS = {
+    "Enter car number (eg. DL-10-CB-1234)": "वाहन नंबर दर्ज करें (उदा. RJ-14-AB-1234)",
+    "Apna sawaal likhein...": "अपना सवाल लिखें...",
+    "Your Name": "आपका नाम",
+    "Mobile Number": "मोबाइल नंबर",
+    "Email": "ईमेल"
+  };
+
+  function getStoredLang() {
+    try {
+      const saved = localStorage.getItem("umangLang");
+      return saved === "hi" ? "hi" : "en";
+    } catch (e) {
+      return "en";
+    }
+  }
+
+  function storeLang(lang) {
+    try {
+      localStorage.setItem("umangLang", lang);
+    } catch (e) {}
+  }
+
+  function swapDirectText(el, lang) {
+    if (!el || el.hasAttribute("data-count") || el.hasAttribute("data-count-decimal") || el.hasAttribute("data-no-i18n")) return;
+    // Handle pure-text element or single text node alongside SVG icons
+    const textNodes = [];
+    for (let i = 0; i < el.childNodes.length; i++) {
+      const n = el.childNodes[i];
+      if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim().length > 1) {
+        textNodes.push(n);
+      }
+    }
+    if (!textNodes.length) return;
+
+    textNodes.forEach(function (node) {
+      const norm = node.nodeValue.replace(/\s+/g, " ").trim();
+      if (!node._i18nEn && Object.prototype.hasOwnProperty.call(UI_TRANSLATIONS, norm)) {
+        node._i18nEn = node.nodeValue;
+        node._i18nKey = norm;
+      }
+      if (node._i18nKey) {
+        if (lang === "hi") {
+          const translated = UI_TRANSLATIONS[node._i18nKey];
+          node.nodeValue = node._i18nEn.replace(node._i18nEn.trim(), translated);
+        } else {
+          node.nodeValue = node._i18nEn;
+        }
+      }
+    });
+  }
+
+  function applyLanguage(lang) {
+    window.umangCurrentLang = lang;
+    document.documentElement.lang = lang === "hi" ? "hi" : "en";
+
+    // Sync all toggle buttons (mobile + desktop)
+    const toggles = document.querySelectorAll("[data-lang-toggle]");
+    toggles.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(lang === "hi"));
+      const enOpt = btn.querySelector('[data-lang-opt="en"]');
+      const hiOpt = btn.querySelector('[data-lang-opt="hi"]');
+      if (enOpt) enOpt.classList.toggle("active", lang === "en");
+      if (hiOpt) hiOpt.classList.toggle("active", lang === "hi");
+    });
+
+    // Translate matching text nodes safely without touching dynamic JS/SVG containers
+    const targets = document.querySelectorAll(
+      ".brand-tagline, .nav-link, .dropdown-menu a, .btn, h1, h2, h3, h4, label, .hero-tagline, .footer-links a, .privacy-link, .explore-cta, .ligree-credit-text, .check-banner-badge, .ins-trust-sub, .loan-card-actions a, .loan-eligibility-bar p, .mini-est-emi-label, .mini-est-row span, .calc-results .result-label"
+    );
+    targets.forEach(function (el) {
+      swapDirectText(el, lang);
+    });
+
+    // Translate known safe input placeholders
+    const inputs = document.querySelectorAll("input[placeholder]");
+    inputs.forEach(function (inp) {
+      if (!inp.dataset.phEn && Object.prototype.hasOwnProperty.call(PLACEHOLDER_TRANSLATIONS, inp.placeholder)) {
+        inp.dataset.phEn = inp.placeholder;
+      }
+      if (inp.dataset.phEn) {
+        inp.placeholder = lang === "hi" ? PLACEHOLDER_TRANSLATIONS[inp.dataset.phEn] : inp.dataset.phEn;
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const initialLang = getStoredLang();
+    window.umangCurrentLang = initialLang;
+    applyLanguage(initialLang);
+
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest ? e.target.closest("[data-lang-toggle]") : null;
+      if (!btn) return;
+      e.preventDefault();
+      const clickedOpt = e.target.closest ? e.target.closest("[data-lang-opt]") : null;
+      const nextLang = clickedOpt
+        ? clickedOpt.getAttribute("data-lang-opt")
+        : (window.umangCurrentLang === "hi" ? "en" : "hi");
+      storeLang(nextLang);
+      applyLanguage(nextLang);
+    });
+  });
+})();
+
+/* ==========================================
+   20. CTA RIPPLE, BEFORE/AFTER SLIDER, LIVE TICKER & PLAN COMPARE (LIGHT MODE ONLY)
+   ========================================== */
+document.addEventListener("DOMContentLoaded", function () {
+  // Force light mode & clear any legacy stored dark preference
+  try {
+    localStorage.removeItem("umangTheme");
+  } catch (e) {}
+  document.documentElement.removeAttribute("data-theme");
+
+  // 1. Primary CTA Touch/Click Ripple Micro-Interaction
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion) {
+    document.addEventListener("pointerdown", function (e) {
+      const btn = e.target.closest ? e.target.closest(".btn, .btn-glow-apply, .hdfc-apply-btn, .new-apply-btn, .quote-glow-cta-btn") : null;
+      if (!btn || btn.disabled) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const wave = document.createElement("span");
+      wave.className = "uf-ripple-wave";
+      wave.style.width = size + "px";
+      wave.style.height = size + "px";
+      wave.style.left = (e.clientX - rect.left - size / 2) + "px";
+      wave.style.top = (e.clientY - rect.top - size / 2) + "px";
+      btn.appendChild(wave);
+      setTimeout(function () {
+        if (wave.parentNode) wave.parentNode.removeChild(wave);
+      }, 600);
+    }, { passive: true });
+  }
+
+  // 3. Before / After Motor Insurance Benefit Slider (Pointer + Touch + Range)
+  const baSliders = document.querySelectorAll("[data-before-after-slider]");
+  baSliders.forEach(function (slider) {
+    const stage = slider.querySelector(".ba-stage");
+    const range = slider.querySelector(".ba-range-input");
+    const beforeLayer = slider.querySelector(".ba-before");
+    const divider = slider.querySelector(".ba-divider");
+    const handle = slider.querySelector(".ba-handle");
+    if (!stage || !beforeLayer || !divider) return;
+
+    if (range) {
+      range.min = "0";
+      range.max = "100";
+    }
+
+    function updatePosition(pct) {
+      const clamped = Math.min(Math.max(Number(pct), 0), 100);
+      const safePct = Number.isFinite(clamped) ? clamped : 50;
+      const clipVal = "inset(0 " + (100 - safePct).toFixed(2) + "% 0 0)";
+      beforeLayer.style.webkitClipPath = clipVal;
+      beforeLayer.style.clipPath = clipVal;
+      divider.style.left = safePct.toFixed(2) + "%";
+      if (range) {
+        range.value = String(Math.round(safePct));
+      }
+    }
+
+    function getPercentFromClientX(clientX) {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return 50;
+      return ((clientX - rect.left) / rect.width) * 100;
+    }
+
+    let isDragging = false;
+    let dragMode = "idle"; // "idle" | "pending" | "horizontal" | "vertical"
+    let startX = 0;
+    let startY = 0;
+    let activePointerId = null;
+
+    function startedOnHandle(target, clientX) {
+      if (handle && (target === handle || handle.contains(target))) return true;
+      const rect = stage.getBoundingClientRect();
+      const dividerLeft = rect.left + (parseFloat(divider.style.left || "50") / 100) * rect.width;
+      return Math.abs(clientX - dividerLeft) <= 24;
+    }
+
+    if (window.PointerEvent) {
+      stage.addEventListener("pointerdown", function (e) {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        isDragging = true;
+        activePointerId = e.pointerId;
+        startX = e.clientX;
+        startY = e.clientY;
+        const onHandle = e.pointerType === "mouse" || startedOnHandle(e.target, e.clientX);
+        dragMode = onHandle ? "horizontal" : "pending";
+        if (onHandle) {
+          stage.classList.add("is-dragging");
+          updatePosition(getPercentFromClientX(e.clientX));
+          if (stage.setPointerCapture) {
+            try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        }
+      });
+
+      stage.addEventListener("pointermove", function (e) {
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        const dx = Math.abs(e.clientX - startX);
+        const dy = Math.abs(e.clientY - startY);
+
+        if (dragMode === "pending") {
+          if (dx < 6 && dy < 6) return;
+          if (dx >= dy) {
+            dragMode = "horizontal";
+            stage.classList.add("is-dragging");
+            if (stage.setPointerCapture) {
+              try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+          } else {
+            dragMode = "vertical";
+            isDragging = false;
+            return;
+          }
+        }
+
+        if (dragMode === "horizontal") {
+          updatePosition(getPercentFromClientX(e.clientX));
+        }
+      });
+
+      function endPointerDrag(e) {
+        if (!isDragging) return;
+        if (dragMode === "pending" && Math.abs(e.clientX - startX) < 8 && Math.abs(e.clientY - startY) < 8) {
+          updatePosition(getPercentFromClientX(e.clientX));
+        }
+        isDragging = false;
+        dragMode = "idle";
+        activePointerId = null;
+        stage.classList.remove("is-dragging");
+      }
+
+      stage.addEventListener("pointerup", endPointerDrag);
+      stage.addEventListener("pointercancel", endPointerDrag);
+    } else {
+      stage.addEventListener("mousedown", function (e) {
+        isDragging = true;
+        stage.classList.add("is-dragging");
+        updatePosition(getPercentFromClientX(e.clientX));
+      });
+      window.addEventListener("mousemove", function (e) {
+        if (!isDragging) return;
+        updatePosition(getPercentFromClientX(e.clientX));
+      });
+      window.addEventListener("mouseup", function () {
+        if (!isDragging) return;
+        isDragging = false;
+        stage.classList.remove("is-dragging");
+      });
+    }
+
+    // Dedicated TouchEvent fallback to prevent vertical page scroll during horizontal drag on mobile browsers
+    stage.addEventListener("touchstart", function (e) {
+      if (!e.touches || !e.touches[0]) return;
+      const t = e.touches[0];
+      isDragging = true;
+      startX = t.clientX;
+      startY = t.clientY;
+      const onHandle = startedOnHandle(e.target, t.clientX);
+      dragMode = onHandle ? "horizontal" : "pending";
+      if (onHandle) {
+        stage.classList.add("is-dragging");
+        updatePosition(getPercentFromClientX(t.clientX));
+      }
+    }, { passive: true });
+
+    stage.addEventListener("touchmove", function (e) {
+      if (!isDragging || !e.touches || !e.touches[0]) return;
+      const t = e.touches[0];
+      const dx = Math.abs(t.clientX - startX);
+      const dy = Math.abs(t.clientY - startY);
+
+      if (dragMode === "pending") {
+        if (dx < 6 && dy < 6) return;
+        if (dx >= dy) {
+          dragMode = "horizontal";
+          stage.classList.add("is-dragging");
+        } else {
+          dragMode = "vertical";
+          isDragging = false;
+          return;
+        }
+      }
+
+      if (dragMode === "horizontal") {
+        if (e.cancelable) e.preventDefault();
+        updatePosition(getPercentFromClientX(t.clientX));
+      }
+    }, { passive: false });
+
+    stage.addEventListener("touchend", function (e) {
+      if (dragMode === "pending" && e.changedTouches && e.changedTouches[0]) {
+        const t = e.changedTouches[0];
+        if (Math.abs(t.clientX - startX) < 8 && Math.abs(t.clientY - startY) < 8) {
+          updatePosition(getPercentFromClientX(t.clientX));
+        }
+      }
+      isDragging = false;
+      dragMode = "idle";
+      stage.classList.remove("is-dragging");
+    }, { passive: true });
+
+    stage.addEventListener("touchcancel", function () {
+      isDragging = false;
+      dragMode = "idle";
+      stage.classList.remove("is-dragging");
+    }, { passive: true });
+
+    if (range) {
+      range.addEventListener("input", function () {
+        updatePosition(range.value);
+      });
+    }
+    updatePosition((range && range.value) || 50);
+  });
+
+  // 4. Live "Recently Approved" Local Ticker (75 Mixed Realistic Entries: Tonk -> Rajasthan)
+  const tickers = document.querySelectorAll("[data-approval-ticker]");
+  if (tickers.length) {
+    const tickerMessages = [
+      // Recent Minutes & Hours (31 entries)
+      "Rahul Sharma (Tonk) got ₹4.5L Personal Loan approved • 2 mins ago",
+      "मुकेश सैनी (निवाई) की कार Zero-Dep इंश्योरेंस पॉलिसी रिन्यू हुई • 6 mins ago",
+      "Deepak Verma (Malpura) got Bike Insurance policy in 8 mins • 11 mins ago",
+      "राजेश गुर्जर (देवली) को ₹12L होम लोन सैंक्शन मिला • 19 mins ago",
+      "Anita Jain (Tonk City) saved ₹4,200 on Car Insurance renewal • 27 mins ago",
+      "पवन कुमावत (उनियारा) got MSME Business Loan approved • 35 mins ago",
+      "Suresh Meena (Newai) renewed WagonR Comprehensive cover • 48 mins ago",
+      "दिनेश चौधरी (पीपलू) को ₹6.8L यूज्ड कार लोन पास हुआ • 1 hour ago",
+      "Priya Agarwal (Tonk) got ₹3.2L instant Personal Loan without hassle • 1 hour ago",
+      "महेन्द्र सिंह (टोडारायसिंह) की Swift Dzire का कैशलेस क्लेम पास • 2 hours ago",
+      "Imran Khan (Tonk City) got ₹8.5L Commercial Vehicle Loan approved • 2 hours ago",
+      "सोनू प्रजापत (निवाई) को ₹2.5L गोल्ड लोन तुरंत मिला • 3 hours ago",
+      "Kavita Sharma (Deoli) saved ₹3,850 on Creta 4-Wheeler policy • 4 hours ago",
+      "हनुमान जाट (मालपुरा) got ₹18L Home Construction Loan approved • 5 hours ago",
+      "Vikas Sahu (Vanasthali) renewed Honda Activa Zero-Dep policy • 6 hours ago",
+      "अशोक वैष्णव (उनियारा) को ₹5L शॉप विस्तार बिज़नेस लोन मिला • 7 hours ago",
+      "Manish Tailor (Tonk) saved 45% NCB on Brezza Insurance renewal • 9 hours ago",
+      "सीमा गुप्ता (निवाई) got ₹15L Home Balance Transfer approved • 11 hours ago",
+      "Rohitash Yogi (Aligarh) renewed Splendor Plus 3rd Party + PA cover • 13 hours ago",
+      "कमल मीणा (देवली) को ₹7.4L न्यू कार लोन सैंक्शन मिला • 15 hours ago",
+      "Neha Rathore (Tonk City) got ₹3.8L Personal Loan for wedding • 17 hours ago",
+      "रविन्द्र खंडेलवाल (मालपुरा) saved ₹5,100 on Innova Crysta policy • 19 hours ago",
+      "Gopal Bairwa (Peeplu) got Tractor / Farm Vehicle Loan approved • 21 hours ago",
+      "लक्ष्मी नारायण (टोडारायसिंह) की कार का Engine Protect प्लान एक्टिव हुआ • 22 hours ago",
+      "Salman Qureshi (Tonk) got ₹4L Business Working Capital loan • 23 hours ago",
+      "सुनीता शर्मा (निवाई) को ₹2.8L महिला उद्यमी लोन सहायता मिली • 4 mins ago",
+      "Tarun Pareek (Jaipur) compared 9 insurers & saved ₹3,400 on Baleno • 14 mins ago",
+      "बबलू गुर्जर (सवाई माधोपुर) को ₹9L पिकअप कमर्शियल लोन पास • 3 hours ago",
+      "Farhan Ali (Tonk City) renewed Royal Enfield Classic 350 policy • 8 hours ago",
+      "राकेश सोनी (देवली) got ₹1.9L Loan Against LIC Policy approved • 12 hours ago",
+      "Pooja Mishra (Newai) got ₹6L Personal Loan approved • 16 hours ago",
+
+      // Within the Last Month - Varied Days (32 entries)
+      "Harish Chaudhary (Tonk) got ₹22L Home Loan approved • 2 days ago",
+      "मुकेश धाकड़ (उनियारा) की Maruti Ertiga इंश्योरेंस 10 मिनट में रिन्यू • 2 days ago",
+      "Sanjay Goyal (Newai) got ₹10L MSME Business Loan disbursed • 3 days ago",
+      "रेखा जैन (मालपुरा) को ₹3.5L पर्सनल लोन बिना सैलरी स्लिप गाइडेंस से मिला • 4 days ago",
+      "Devendra Singh (Deoli) saved ₹4,900 on Scorpio-N Zero-Dep policy • 4 days ago",
+      "गिर्राज शर्मा (टोडारायसिंह) got ₹14L Home Renovation Loan • 5 days ago",
+      "Nitin Khandelwal (Tonk City) renewed Hyundai i20 with Roadside Assist • 6 days ago",
+      "शबाना बानो (टोंक) को ₹2.2L टेलरिंग शॉप बिज़नेस लोन पास हुआ • 7 days ago",
+      "Pankaj Mali (Newai) got ₹6.5L New Car Loan for Tata Punch • 8 days ago",
+      "ओमप्रकाश मीणा (पीपलू) की Pulsar 150 पॉलिसी एक्सपायरी के बाद रिन्यू हुई • 9 days ago",
+      "Ankit Bansal (Malpura) got ₹11L Loan Against Property sanctioned • 10 days ago",
+      "सुमित्रा देवी (देवली) को ₹16L होम लोन कम ब्याज दर पर मिला • 11 days ago",
+      "Yogesh Vijay (Tonk) saved ₹3,150 on Kia Sonet NCB Transfer • 12 days ago",
+      "रामफूल बैरवा (अलीगढ़) got ₹5.2L Dairy & Agri Business Loan • 13 days ago",
+      "Kiran Sahu (Vanasthali) got ₹4.8L Education Loan for B.Tech • 14 days ago",
+      "विजय शर्मा (टोंक सिटी) की Honda City का कैशलेस रिपेयर क्लेम सेटल • 15 days ago",
+      "Arjun Chauhan (Sawai Madhopur) got ₹8L Used Car Loan approved • 16 days ago",
+      "प्रेमलता जांगिड़ (निवाई) को ₹3.6L पर्सनल लोन 24 घंटे में मिला • 17 days ago",
+      "Deepanshu Garg (Dausa) renewed Mahindra Thar Comprehensive cover • 18 days ago",
+      "सत्यनारायण शर्मा (मालपुरा) got ₹15L Warehouse Business Loan • 19 days ago",
+      "Ritu Rajawat (Tonk) saved ₹2,950 on Grand i10 Nios renewal • 20 days ago",
+      "मोनू सेन (उनियारा) की Hero HF Deluxe पॉलिसी रिन्यू • 21 days ago",
+      "Ashish Patni (Newai) got ₹25L Dream Home Loan approved • 22 days ago",
+      "हंसराज गुर्जर (देवली) को ₹7L कमर्शियल वाहन फाइनेंस मिला • 23 days ago",
+      "Shalini Mathur (Ajmer) got ₹5.5L Personal Loan Balance Transfer • 24 days ago",
+      "बाबूलाल जाट (टोडारायसिंह) की Bolero Zero-Dep पॉलिसी रिन्यू हुई • 25 days ago",
+      "Gaurav Tiwari (Tonk City) got ₹9.5L Machinery Business Loan • 26 days ago",
+      "अनिता राठौड़ (निवाई) saved 50% NCB on Maruti Fronx Insurance • 27 days ago",
+      "Mahesh Yogi (Bundi) got ₹4.2L Two-Wheeler Fleet Loan • 28 days ago",
+      "रमेश चंद जैन (टोंक) को ₹2.4L गोल्ड लोन तुरंत सैंक्शन मिला • 28 days ago",
+      "Vivek Saxena (Kota) got ₹13L Home Extension Loan approved • 29 days ago",
+      "कमलेश कुमावत (मालपुरा) की Alto K10 इंश्योरेंस 10 मिनट में जारी • 29 days ago",
+
+      // 1 to 2 Months Ago (12 entries)
+      "Rajendra Tak (Tonk) got ₹28L Home Purchase Loan disbursed • 1 month ago",
+      "साधना शर्मा (निवाई) को ₹6.2L पर्सनल लोन कम EMI पर मिला • 1 month ago",
+      "Pradeep Kasliwal (Malpura) got ₹14L MSME Shop Loan approved • 5 weeks ago",
+      "भंवर सिंह (देवली) की XUV700 Zero-Dep + Return-to-Invoice पॉलिसी बनी • 5 weeks ago",
+      "Kailash Chand Sahu (Tonk City) got ₹7.8L Car Loan at 8.95% p.a. • 6 weeks ago",
+      "निर्मला गुप्ता (उनियारा) को ₹19L होम कंस्ट्रक्शन लोन सैंक्शन हुआ • 6 weeks ago",
+      "Jitendra Rajpoot (Kishangarh) renewed Tata Nexon EV Insurance • 7 weeks ago",
+      "सुरेन्द्र मीणा (पीपलू) को ₹5.4L ट्रैक्टर व कृषि वाहन लोन पास • 7 weeks ago",
+      "Suman Lata (Tonk) got ₹3.9L Medical Emergency Personal Loan • 2 months ago",
+      "दिलीप खंडेलवाल (निवाई) की Maruti Brezza का कैशलेस क्लेम ₹42,000 पास • 2 months ago",
+      "Mohit Khandelwal (Jaipur) got ₹32L Home Loan approved smoothly • 2 months ago",
+      "प्रहलाद गुर्जर (टोडारायसिंह) got ₹11L Transport Business Loan • 2 months ago"
+    ];
+
+    function shuffleEntries(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    tickers.forEach(function (ticker) {
+      const textEl = ticker.querySelector(".live-ticker-text");
+      if (!textEl) return;
+      let playlist = shuffleEntries(tickerMessages.slice());
+      let tIdx = 0;
+      textEl.textContent = playlist[0];
+      if (!prefersReducedMotion) {
+        setInterval(function () {
+          tIdx += 1;
+          if (tIdx >= playlist.length) {
+            const lastShown = playlist[playlist.length - 1];
+            playlist = shuffleEntries(tickerMessages.slice());
+            if (playlist.length > 1 && playlist[0] === lastShown) {
+              const swap = playlist[0];
+              playlist[0] = playlist[1];
+              playlist[1] = swap;
+            }
+            tIdx = 0;
+          }
+          const nextMsg = playlist[tIdx];
+          textEl.classList.add("is-fading");
+          setTimeout(function () {
+            textEl.textContent = nextMsg;
+            textEl.classList.remove("is-fading");
+          }, 260);
+        }, 3800);
+      }
+    });
+  }
+
+  // 5. Interactive Plan Comparison Toggle & Mobile Scroll Sync
+  const compareBlocks = document.querySelectorAll("[data-plan-compare]");
+  compareBlocks.forEach(function (block) {
+    const tabBtns = block.querySelectorAll(".plan-compare-tab-btn");
+    const track = block.querySelector(".plan-compare-track");
+    const cards = block.querySelectorAll(".plan-compare-card");
+    if (!tabBtns.length || !cards.length) return;
+
+    tabBtns.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () {
+        tabBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        cards.forEach(function (c, cIdx) {
+          c.classList.toggle("is-highlighted", cIdx === idx);
+        });
+        if (track && window.innerWidth <= 768 && cards[idx]) {
+          track.scrollTo({
+            left: cards[idx].offsetLeft - track.offsetLeft,
+            behavior: "smooth"
+          });
+        }
+      });
+    });
   });
 });

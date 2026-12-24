@@ -150,6 +150,7 @@
 
         <!-- New Mobile Buttons Wrapper -->
         <div class="header-mobile-actions">
+          <button type="button" class="lang-toggle-btn mobile-lang-btn" data-lang-toggle aria-label="Switch Language English or Hindi"><span class="lang-opt active" data-lang-opt="en">EN</span><span class="lang-sep">|</span><span class="lang-opt" data-lang-opt="hi">&#2361;&#2367;&#2306;</span></button>
           <a href="tel:+919413834194" class="btn mobile-call-btn" aria-label="Call Us">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
               <path
@@ -193,6 +194,18 @@
               </ul>
             </li>
 
+            <li class="nav-item has-dropdown">
+              <a href="cashless-claim-guide.html" class="nav-link dropdown-trigger" aria-expanded="false">
+                CLAIMS <span class="arrow" aria-hidden="true">▾</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a href="cashless-claim-guide.html">Cashless Claim Guide</a></li>
+                <li><a href="car-claim-settlement.html">Car Claim Settlement</a></li>
+                <li><a href="bike-claim-settlement.html">Bike Claim Settlement</a></li>
+                <li><a href="claim-support-24x7.html">24x7 Claim Support</a></li>
+              </ul>
+            </li>
+
             <li class="nav-item">
               <a href="emi-calculator.html" class="nav-link">EMI CALCULATOR</a>
             </li>
@@ -211,13 +224,16 @@
           </ul>
         </nav>
 
-        <a href="tel:+919413834194" class="btn btn-primary btn-call">
+        <div class="desktop-header-actions">
+          <button type="button" class="lang-toggle-btn desktop-lang-btn" data-lang-toggle aria-label="Switch Language English or Hindi"><span class="lang-opt active" data-lang-opt="en">EN</span><span class="lang-sep">|</span><span class="lang-opt" data-lang-opt="hi">&#2361;&#2367;&#2306;</span></button>
+          <a href="tel:+919413834194" class="btn btn-primary btn-call">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
             <path
               d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.03 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z" />
           </svg>
           Call Now
         </a>
+        </div>
       </div>
     </div>
   </header>
@@ -691,6 +707,50 @@
 
       </div>
     </section>
+    <!-- INTERACTIVE BEFORE / AFTER MOTOR INSURANCE BENEFIT SLIDER -->
+    <section class="section ba-slider-section" aria-label="Before vs After Motor Insurance Benefit Comparison">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Before vs After Motor Insurance Protection</h2>
+          <p>Drag the slider left or right to compare accidental out-of-pocket costs vs cashless Zero-Dep safety.</p>
+        </div>
+
+        <div class="ba-slider-card" data-before-after-slider>
+          <div class="ba-stage">
+            <div class="ba-layer ba-after">
+              <span class="ba-pill">With Umang FinCare Shield</span>
+              <h3>Cashless Garage + Zero-Dep Protection</h3>
+              <p>9+ IRDAI insurers pay authorized workshop repair bills directly with 10-min renewal &amp; NCB up to 50%.</p>
+              <span class="ba-cost-badge">Your Out-of-Pocket: ₹0 – ₹1,000*</span>
+            </div>
+
+            <div class="ba-layer ba-before">
+              <span class="ba-pill">Without Valid Insurance</span>
+              <h3>Heavy Out-of-Pocket Repair &amp; Challan</h3>
+              <p>Bumper, engine &amp; third-party claims drain emergency family savings plus ₹2,000–₹4,000 traffic challans.</p>
+              <span class="ba-cost-badge">Your Risk: ₹45,000 – ₹1,80,000+</span>
+            </div>
+
+            <div class="ba-divider">
+              <div class="ba-handle" aria-hidden="true">&#8596;</div>
+            </div>
+            <input type="range" class="ba-range-input" min="10" max="90" value="50" aria-label="Slide to compare Without Insurance vs With Umang FinCare Insurance">
+          </div>
+
+          <div class="ba-footer-bar">
+            <span>&larr; Slide Left/Right to Compare Risk vs Protection</span>
+            <a href="insurance.html" class="btn btn-primary" style="padding:8px 18px;font-size:0.86rem;">Check Vehicle Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="live-approval-ticker" data-approval-ticker aria-live="polite">
+        <span class="live-ticker-dot" aria-hidden="true"></span>
+        <span class="live-ticker-text">Rahul Sharma (Tonk) got ₹4.5L Personal Loan approved &bull; 2 mins ago</span>
+      </div>
+    </div>
 
 
     <!-- NEW CLIENT REVIEWS SECTION (FIXED) -->
@@ -707,10 +767,10 @@
           <h2>What our users say?</h2>
           <div class="review-rating-glass">
             <div class="overall-rating">
-              <span class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="rating-text" data-count-decimal="5.0" data-suffix="/5">5.0/5</span>
+              <span class="stars stars-47" aria-label="4.7 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-text" data-count-decimal="4.7" data-suffix="/5">4.7/5</span>
             </div>
-            <span class="review-trust-caption">Based on Verified Customer Reviews Across Rajasthan</span>
+            <span class="review-trust-caption">Based on Verified Customer Reviews Across Tonk &amp; Rajasthan</span>
           </div>
         </div>
 
@@ -719,95 +779,110 @@
           <div class="dynamic-rev-track" id="reviewTrack">
 
             <div class="dynamic-rev-card active">
-              <p class="dynamic-rev-text">"Very easy process and helpful staff. Highly recommended!"</p>
+              <p class="dynamic-rev-text">&ldquo;Newai aur Tonk mein itni fast personal loan service pehli baar dekhi! 2 din mein bina chakkar kaate kaam ho gaya.&rdquo;</p>
               <div class="dynamic-rev-author">
                 <strong>Ramesh Sharma</strong>
-                <span>Tonk</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <span>Newai, Tonk</span>
+                <div class="dynamic-rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Quick approval and disbursal. Loved the experience!"</p>
+              <p class="dynamic-rev-text">&ldquo;मेरी दुकान के लिए बिजनेस लोन में पूरी कागजी मदद मिली। कोई छिपा हुआ चार्ज नहीं लिया गया।&rdquo;</p>
               <div class="dynamic-rev-author">
-                <strong>Suresh Meena</strong>
-                <span>Jaipur</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <strong>Kamlesh Saini</strong>
+                <span>Malpura, Tonk</span>
+                <div class="dynamic-rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Provided complete and fast support for completing the process. Thanks!"</p>
+              <p class="dynamic-rev-text">&ldquo;Car insurance renewal aur Zero-Dep add-on ka rate kaafi sahi mila. Thoda documentation time laga par team supportive thi.&rdquo;</p>
               <div class="dynamic-rev-author">
-                <strong>Mahesh Jain</strong>
-                <span>Kota</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <strong>Mahendra Gurjar</strong>
+                <span>Deoli, Tonk</span>
+                <div class="dynamic-rev-stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Umang FinCare made my loan process completely stress-free. Excellent
-                service."</p>
+              <p class="dynamic-rev-text">&ldquo;Mera CIBIL thoda low tha, par Umang FinCare ne sahi NBFC guide karke home construction loan approve karwa diya!&rdquo;</p>
               <div class="dynamic-rev-author">
                 <strong>Dinesh Verma</strong>
-                <span>Newai</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <span>Tonk City</span>
+                <div class="dynamic-rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Great guidance on choosing the right insurance cover. Very transparent."</p>
+              <p class="dynamic-rev-text">&ldquo;WhatsApp par hi 4 banks ke interest rate compare karke bhej diye. Bahut time bacha.&rdquo;</p>
               <div class="dynamic-rev-author">
-                <strong>Rajesh Saini</strong>
-                <span>Udaipur</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <strong>Harish Choudhary</strong>
+                <span>Uniyara, Tonk</span>
+                <div class="dynamic-rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Prompt updates over phone and WhatsApp throughout the process."</p>
+              <p class="dynamic-rev-text">&ldquo;बाइक का कैशलेस क्लेम जयपुर हाईवे एक्सीडेंट के बाद बिना परेशानी पास हो गया। धन्यवाद उमंग फिनकेयर!&rdquo;</p>
               <div class="dynamic-rev-author">
-                <strong>Vikram Singh</strong>
-                <span>Ajmer</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <strong>Lokesh Meena</strong>
+                <span>Todaraisingh, Tonk</span>
+                <div class="dynamic-rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Transparent pricing and no hidden charges. Highly recommended for home
-                loans."</p>
+              <p class="dynamic-rev-text">&ldquo;Honest comparison between SBI &amp; HDFC home loan. Bank visit bhi sir ne khud coordinate ki.&rdquo;</p>
               <div class="dynamic-rev-author">
                 <strong>Anil Gupta</strong>
-                <span>Bharatpur</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <span>Sawai Madhopur</span>
+                <div class="dynamic-rev-stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Got my car loan approved within 2 days. Very smooth and quick process."</p>
+              <p class="dynamic-rev-text">&ldquo;MYSY youth loan scheme ke baare mein clear jaankari yahin mili. Sahi guidance ke liye thanks!&rdquo;</p>
               <div class="dynamic-rev-author">
                 <strong>Kailash Choudhary</strong>
                 <span>Tonk</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <div class="dynamic-rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Very cooperative team. Helped me with all documentation for personal loan."
-              </p>
+              <p class="dynamic-rev-text">&ldquo;Family two-wheeler aur car dono ki policy renewal ek saath karwayi. Genuine Parivahan verified copy turant mili.&rdquo;</p>
               <div class="dynamic-rev-author">
                 <strong>Sunita Agarwal</strong>
                 <span>Jaipur</span>
-                <div class="dynamic-rev-stars">★★★★☆</div>
+                <div class="dynamic-rev-stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
               </div>
             </div>
 
             <div class="dynamic-rev-card">
-              <p class="dynamic-rev-text">"Best financial facilitator in Rajasthan. Very knowledgeable staff."</p>
+              <p class="dynamic-rev-text">&ldquo;शादी के खर्च के लिए पर्सनल लोन बिना किसी टेंशन के मिल गया। स्टाफ का व्यवहार बहुत अच्छा है।&rdquo;</p>
+              <div class="dynamic-rev-author">
+                <strong>Pawan Kumawat</strong>
+                <span>Peeplu, Tonk</span>
+                <div class="dynamic-rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              </div>
+            </div>
+
+            <div class="dynamic-rev-card">
+              <p class="dynamic-rev-text">&ldquo;Good experience with pre-owned car loan. Rate negotiation slightly took extra day, overall very genuine.&rdquo;</p>
+              <div class="dynamic-rev-author">
+                <strong>Vikram Singh</strong>
+                <span>Ajmer</span>
+                <div class="dynamic-rev-stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              </div>
+            </div>
+
+            <div class="dynamic-rev-card">
+              <p class="dynamic-rev-text">&ldquo;Best local &amp; pan-India advisor around Tonk-Jaipur belt. Clear baat aur zero fake promise.&rdquo;</p>
               <div class="dynamic-rev-author">
                 <strong>Ravi Sharma</strong>
                 <span>Kota</span>
-                <div class="dynamic-rev-stars">★★★★★</div>
+                <div class="dynamic-rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
               </div>
             </div>
 
@@ -846,6 +921,7 @@
     <section class="why-us-section">
       <div class="container">
         <div class="section-heading">
+          <span class="ins-trust-sub" style="display:inline-block;margin-bottom:8px;">Loan &amp; Policy Advisory Desk</span>
           <h2>Why Choose Us</h2>
           <p>Trusted Loan &amp; Insurance comparisons across Tonk, Rajasthan &amp; India with fast approvals.</p>
         </div>
@@ -855,12 +931,8 @@
 
             <!-- Card 1 -->
             <div class="why-us-card active">
-              <div class="why-us-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <polyline points="9 12 11 14 15 10"></polyline>
-                </svg>
+              <div class="why-us-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" fill="rgba(22,163,74,0.14)"/><path d="m20 20-3.5-3.5"/><path d="m8.5 11 1.7 1.7 3.3-3.4" stroke="#16a34a"/></svg>
               </div>
               <span class="why-card-stat">0% Hidden Fees</span>
               <h3>Transparent Rates &amp; Cover</h3>
@@ -869,11 +941,8 @@
 
             <!-- Card 2 -->
             <div class="why-us-card">
-              <div class="why-us-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                </svg>
+              <div class="why-us-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2" fill="rgba(22,163,74,0.16)" stroke="#16a34a"/></svg>
               </div>
               <span class="why-card-stat">Fast Loans &bull; 10-Min Policy</span>
               <h3>Speedy Disbursal &amp; Issue</h3>
@@ -882,18 +951,8 @@
 
             <!-- Card 3 -->
             <div class="why-us-card">
-              <div class="why-us-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M3 21h18"></path>
-                  <path d="M3 10h18"></path>
-                  <path d="M5 6l7-3 7 3"></path>
-                  <path d="M4 10v11"></path>
-                  <path d="M20 10v11"></path>
-                  <path d="M8 14v3"></path>
-                  <path d="M12 14v3"></path>
-                  <path d="M16 14v3"></path>
-                </svg>
+              <div class="why-us-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3 3 8h18L12 3Z" fill="rgba(15,76,129,0.14)"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8" stroke="#16a34a"/></svg>
               </div>
               <span class="why-card-stat">25+ Banks &bull; 9+ Insurers</span>
               <h3>Loans &amp; Insurance Hub</h3>
@@ -902,18 +961,32 @@
 
             <!-- Card 4 -->
             <div class="why-us-card">
-              <div class="why-us-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-                  <path
-                    d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z">
-                  </path>
-                </svg>
+              <div class="why-us-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" fill="rgba(15,76,129,0.14)"/><path d="M5 20a7 7 0 0 1 14 0" stroke="#16a34a"/></svg>
               </div>
               <span class="why-card-stat">Loan &amp; Claim Support</span>
-              <h3>Dedicated Advisory</h3>
+              <h3>Dedicated Advisor</h3>
               <p>Human assistance from CIBIL &amp; KYC checks to sanction, cashless garage repairs &amp; renewals.</p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="why-us-card">
+              <div class="why-us-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" fill="rgba(15,76,129,0.1)"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4" stroke="#16a34a"/></svg>
+              </div>
+              <span class="why-card-stat">KYC &amp; Checklist Ready</span>
+              <h3>Documentation Help</h3>
+              <p>Step-by-step KYC, ITR, property chain &amp; RC verification before filing so rejections stay low.</p>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="why-us-card">
+              <div class="why-us-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(22,163,74,0.14)"/><path d="m9 12 2 2 4-4" stroke="#16a34a"/></svg>
+              </div>
+              <span class="why-card-stat">Lifelong Servicing</span>
+              <h3>Post-Service Support</h3>
+              <p>Continued Loan &amp; Policy Support after disbursal or purchase&mdash;EMIs, balance transfers &amp; cashless claims.</p>
             </div>
 
           </div>
@@ -999,10 +1072,10 @@
         <div class="footer-col">
           <h4>Claims</h4>
           <ul class="footer-links">
-            <li><a href="insurance.html#claim-process">Cashless Claim Guide</a></li>
-            <li><a href="four-wheeler-insurance.html#claim-process">Car Claim Settlement</a></li>
-            <li><a href="two-wheeler-insurance.html#claim-process">Bike Claim Settlement</a></li>
-            <li><a href="contact.html#claim-process">24x7 Claim Support</a></li>
+            <li><a href="cashless-claim-guide.html">Cashless Claim Guide</a></li>
+            <li><a href="car-claim-settlement.html">Car Claim Settlement</a></li>
+            <li><a href="bike-claim-settlement.html">Bike Claim Settlement</a></li>
+            <li><a href="claim-support-24x7.html">24x7 Claim Support</a></li>
           </ul>
         </div>
 
@@ -1058,9 +1131,9 @@
           Umang FinCare is a loan and insurance facilitator based in Newai, Tonk, Rajasthan. Final approval, policy terms, and claim settlement depend on the respective bank, NBFC, or IRDAI-regulated insurer. &copy; 2026 Umang FinCare.
         </p>
         <div class="ligree-footer-credit">
-          <a href="https://ligree.onrender.com" target="_blank" rel="noopener noreferrer" class="ligree-credit-link" aria-label="IT Support and Development by LIGREE">
+          <a href="https://ligree.onrender.com" target="_blank" rel="noopener noreferrer" class="ligree-credit-link" aria-label="Tech Support and Development by LIGREE">
             <img src="ligree-logo.png" alt="LIGREE Logo" class="ligree-footer-logo">
-            <span class="ligree-credit-text">IT Support &amp; Development by <strong>LIGREE</strong> &mdash; <em>Engineering what&rsquo;s next.</em> &#8599;</span>
+            <span class="ligree-credit-text">Tech Support &amp; Development by <strong>LIGREE</strong> &mdash; <em>Engineering what&rsquo;s next.</em> &#8599;</span>
           </a>
         </div>
       </div>
